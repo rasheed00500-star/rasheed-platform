@@ -3596,7 +3596,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261129000759';
+const APPV18='20261129001533';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5812,10 +5812,10 @@ const NUMW46={'واحد':1,'وحده':1,'ثنتين':2,'اثنين':2,'ثنين'
 /* v56 · مطابقة الموظف: الاسم المركّب (عبد المنعم = عبدالمنعم) · وزن الأسماء النادرة أعلى من الشائعة (محمد، أحمد) */
 const vcJoin46=s=>(' '+s+' ').replace(/ (عبد|ابو|ابن|بن) (ال)?(?=[^ ])/g,(m,a,b)=>' '+a+(b||'')).trim();
 function vcEmp46(t){const E=(S.employees||[]).filter(e=>e.status!=='منتهي');if(!E.length)return{emp:null,cands:[]};
- const T=new Set(vcJoin46(t).split(' ').map(w=>w.replace(/^(و|ل|ب|لل|بال|وال)(?=..)/,'')).concat(vcJoin46(t).split(' ')));
+ const TM=new Set(Object.values(PEOPLE).map(p=>nz46(p.name)));const T=new Set(vcJoin46(t).split(' ').map(w=>w.replace(/^(و|ل|ب|لل|بال|وال)(?=..)/,'')).concat(vcJoin46(t).split(' ')).filter(w=>!TM.has(w)));
  const toks=e=>[...new Set(vcJoin46(nz46(e.name)).split(' ').filter(x=>x.length>1))];const df={};E.forEach(e=>toks(e).forEach(x=>{df[x]=(df[x]||0)+1}));const N=E.length;
  const tl=vcJoin46(t);const sc=E.map(e=>{const k=toks(e);const m=k.filter(x=>T.has(x)||T.has('ال'+x)||T.has(x.replace(/^ال/,'')));let v=m.reduce((a,x)=>a+Math.log(1+N/df[x]),0);
-  for(let i=0;i+1<k.length;i++)if(tl.includes(k[i]+' '+k[i+1]))v+=1.5;const rare=m.some(x=>df[x]===1&&x.length>=4);return{e,v,n:m.length,ok:m.length>=2||rare,cur:typeof isCur44==='function'?isCur44(e.co):true}}).filter(x=>x.ok&&x.v>0)
+  const q=vcJoin46(nz46(e.name)).split(' ').filter(x=>x.length>1);const tl2=' '+tl.split(' ').map(w=>w.replace(/^(و|ل|ب|لل)(?=...)/,'')).join(' ')+' ';for(let i=0;i+1<q.length;i++)if(tl2.includes(' '+q[i]+' '+q[i+1]+' '))v+=1.5;for(let i=0;i+2<q.length;i++)if(tl2.includes(' '+q[i]+' '+q[i+2]+' '))v+=0.8;const rare=m.some(x=>df[x]===1&&x.length>=4);return{e,v,n:m.length,ok:m.length>=2||rare,cur:typeof isCur44==='function'?isCur44(e.co):true}}).filter(x=>x.ok&&x.v>0)
   .sort((a,b)=>(b.v+(b.cur?.3:0))-(a.v+(a.cur?.3:0)));
  if(!sc.length)return{emp:null,cands:[]};const top=sc[0];const amb=sc[1]&&sc[1].v>top.v-0.6;return{emp:top.e,cands:sc.slice(0,4).map(x=>x.e),ambig:amb}}
 /* الأولوية حسب أقرب وثيقة تنتهي للموظف */
