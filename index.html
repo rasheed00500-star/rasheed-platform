@@ -1308,6 +1308,7 @@ b.kk35.b{color:#2364AA}b.kk35.v{color:#6B4FA8}b.kk35.t{color:#0F7C86}
 .vc46u{display:flex;gap:8px;align-items:flex-start;background:#FFF6E8;border:1px solid #F1DDB8;color:#7A5212;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.7}
 .vc46k{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
 .vc46s small{font-size:12px;color:var(--mute)}
+.vc46w{display:block;color:#B4690E;font-size:12px;margin-top:4px}
 /* v54 · تعديل وإلغاء */
 .btn.dg54{color:#C23B32;border-color:#F0C9C5}.btn.dg54 svg{stroke:#C23B32}
 tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through;font-weight:600}tr.cx54 .sub{color:#9AA39E}
@@ -3595,7 +3596,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261128202800';
+const APPV18='20261129000759';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5808,6 +5809,20 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
 const nz46=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim();
 const WD46=['الاحد','الاثنين','الثلاثاء','الاربعاء','الخميس','الجمعه','السبت'];
 const NUMW46={'واحد':1,'وحده':1,'ثنتين':2,'اثنين':2,'ثنين':2,'ثلاث':3,'ثلاثه':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'ثمانيه':8,'ثمنيه':8,'تسع':9,'تسعه':9,'عشر':10,'عشره':10,'احدعشر':11,'احدى عشر':11,'حداش':11,'اثنعشر':12,'اثنا عشر':12,'اثني عشر':12,'طنعش':12};
+/* v56 · مطابقة الموظف: الاسم المركّب (عبد المنعم = عبدالمنعم) · وزن الأسماء النادرة أعلى من الشائعة (محمد، أحمد) */
+const vcJoin46=s=>(' '+s+' ').replace(/ (عبد|ابو|ابن|بن) (ال)?(?=[^ ])/g,(m,a,b)=>' '+a+(b||'')).trim();
+function vcEmp46(t){const E=(S.employees||[]).filter(e=>e.status!=='منتهي');if(!E.length)return{emp:null,cands:[]};
+ const T=new Set(vcJoin46(t).split(' ').map(w=>w.replace(/^(و|ل|ب|لل|بال|وال)(?=..)/,'')).concat(vcJoin46(t).split(' ')));
+ const toks=e=>[...new Set(vcJoin46(nz46(e.name)).split(' ').filter(x=>x.length>1))];const df={};E.forEach(e=>toks(e).forEach(x=>{df[x]=(df[x]||0)+1}));const N=E.length;
+ const tl=vcJoin46(t);const sc=E.map(e=>{const k=toks(e);const m=k.filter(x=>T.has(x)||T.has('ال'+x)||T.has(x.replace(/^ال/,'')));let v=m.reduce((a,x)=>a+Math.log(1+N/df[x]),0);
+  for(let i=0;i+1<k.length;i++)if(tl.includes(k[i]+' '+k[i+1]))v+=1.5;const rare=m.some(x=>df[x]===1&&x.length>=4);return{e,v,n:m.length,ok:m.length>=2||rare,cur:typeof isCur44==='function'?isCur44(e.co):true}}).filter(x=>x.ok&&x.v>0)
+  .sort((a,b)=>(b.v+(b.cur?.3:0))-(a.v+(a.cur?.3:0)));
+ if(!sc.length)return{emp:null,cands:[]};const top=sc[0];const amb=sc[1]&&sc[1].v>top.v-0.6;return{emp:top.e,cands:sc.slice(0,4).map(x=>x.e),ambig:amb}}
+/* الأولوية حسب أقرب وثيقة تنتهي للموظف */
+function vcUrg46(e,dk){if(!e)return null;const L=[['الإقامة','iq'],['رخصة العمل','wp'],['جواز السفر','pp'],['عقد العمل','ce'],['التأمين الطبي','med']].filter(([n,k])=>e[k]).map(([n,k])=>({n,k,d:e[k],left:days(e[k])})).filter(o=>o.left!==null);
+ let pick=dk?L.find(o=>o.k===dk):null;if(!pick)pick=L.filter(o=>o.left<=30).sort((a,b)=>a.left-b.left)[0];if(!pick||pick.left>30)return null;
+ const note=pick.left<0?`${pick.n} للموظف ${e.name} منتهية منذ ${dd29(-pick.left)}`:pick.left===0?`${pick.n} للموظف ${e.name} تنتهي اليوم`:`${pick.n} للموظف ${e.name} تنتهي بعد ${dd29(pick.left)} (${pick.d})`;
+ const today=ymd35(new Date(TODAY));return{note,date:pick.left<0?today:pick.d.split('/').reverse().join('-'),left:pick.left}}
 function vcParse46(raw){const t=nz46(raw);const me=S.me;const R={raw,type:'task',who:me,date:'',time:'',co:'',emp:null,title:''};
  const now=new Date(TODAY);const add=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd35(d)};
  /* النوع */
@@ -5827,9 +5842,7 @@ function vcParse46(raw){const t=nz46(raw);const me=S.me;const R={raw,type:'task'
  if((m=t.match(/الساعه (\d{1,2})(?::(\d{2}))?|الساعه ([^ ]+(?: عشر)?)/))){let h=m[1]?+m[1]:NUMW46[m[3]]||NUMW46[(m[3]||'').split(' ')[0]]||0;let mi=m[2]?+m[2]:/ونص|و نص|ونصف/.test(t)?30:/وربع/.test(t)?15:0;
   if(h){if(/(العصر|المغرب|العشا|الليل|مساء|بالليل|الظهر)/.test(t)&&h<12)h+=h===12?0:12;else if(!/(الصبح|صباحا|الفجر)/.test(t)&&h>=1&&h<=6)h+=12;R.time=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}}
  /* الموظف */
- let best=null,bs=0;const tk=new Set(t.split(' '));(S.employees||[]).forEach(e=>{const w=nz46(e.name).split(' ').filter(x=>x.length>1);let sc=0;w.forEach((x,i)=>{if(tk.has(x)||tk.has('ل'+x)||tk.has('و'+x))sc+=i===0?1.2:1});if(sc>bs){bs=sc;best=e}});
- if(best&&bs>=2.2)R.emp=best;
- else{const one=[...tk].filter(a=>a.length>2).map(a=>a.replace(/^(ل|و)/,'')).map(a=>(S.employees||[]).filter(e=>nz46(e.name).split(' ')[0]===a)).find(L=>L.length===1);if(one&&!/^(موعد|اجتماع)$/.test(nz46(one[0].name).split(' ')[0]))R.emp=one[0]}
+ {const EM=vcEmp46(t);R.emp=EM.emp;R.cands=EM.cands;R.ambig=EM.ambig}
  /* الشركة أو العميل */
  const cos=[...new Set([...HRS44(),'أركان',...((S.clients||[]).map(c=>c.name))])];let co=cos.filter(c=>t.includes(nz46(c).replace(/^(شركه|مؤسسه) /,''))).sort((a,b)=>b.length-a.length)[0];
  R.co=co||(R.emp?R.emp.co:(S.me==='k'?'':CUR44()));
@@ -5850,6 +5863,7 @@ function vcPolish46(R){try{
  let x=String(R.title||'').trim();
  /* حذف الحشو في البداية والنهاية */
  x=x.replace(/^\s*(يا\s+)?(انه|إنه|انها|إنها|بانه|بأنه|بانها|بأنها|ان|أن)?\s*(لازم|ضروري|المفروض|يبي|يبغى|تبي|تبغى|ابيه|ابيها)?\s*(انه|إنه|ان|أن)?\s*/,'').replace(/\s*(أنا\s+)?(خلصت|انتهيت|بس|شكرا|شكراً|الله يعافيك|الله يعطيك العافيه|الله يعطيك العافية)\s*[.!]?\s*$/,'').trim();
+ x=x.replace(/^((طيب|طيف|اوكي|أوكي|الحين|يعني|خلاص|تمام)[،,]?\s+)+/,'').replace(/^(مهمه|مهمة|تذكير)\s+(لل|ل)?(شيخه|شيخة|خالد|رشيد)?\s*/,'');
  const fill=v=>v.replace(/^\s*(يا\s+)?(انه|إنه|انها|إنها|بانه|بأنه|ان|أن)?\s*(لازم|ضروري|المفروض|يبي|يبغى|تبي|تبغى)?\s*(انه|إنه|ان|أن)?\s*/,'');x=fill(fill(x).replace(/^(ل?شيخة|ل?خالد|ل?رشيد)\s+/,''));
  const t=nz46(R.raw||x);const e=R.emp;
  /* تجديد وثيقة */
@@ -5863,10 +5877,7 @@ function vcPolish46(R){try{
  }
  x=x.replace(/\s+/g,' ').replace(/^[،,.\s]+|[،,.\s]+$/g,'').trim();if(x)R.title=x;
  /* الأولوية: وثيقة الموظف تنتهي خلال 30 يوماً أو منتهية */
- if(e){const L=[['الإقامة','iq'],['رخصة العمل','wp'],['جواز السفر','pp'],['عقد العمل','ce'],['التأمين الطبي','med']].filter(([n,k])=>e[k]).map(([n,k])=>({n,k,d:e[k],left:days(e[k])})).filter(o=>o.left!==null);
-  let pick=doc&&doc[2]?L.find(o=>o.k===doc[2]):null;if(!pick)pick=L.filter(o=>o.left<=30).sort((a,b)=>a.left-b.left)[0];
-  if(pick&&pick.left<=30){R.urgent=true;R.urgNote=pick.left<0?`${pick.n} للموظف ${e.name} منتهية منذ ${dd29(-pick.left)}`:pick.left===0?`${pick.n} للموظف ${e.name} تنتهي اليوم`:`${pick.n} للموظف ${e.name} تنتهي بعد ${dd29(pick.left)} (${pick.d})`;
-   const ex=pick.d.split('/').reverse().join('-');const today=ymd35(new Date(TODAY));if(pick.left<0){if(!R.date||R.date>today)R.date=today}else if(!R.date||R.date>ex)R.date=ex}}
+ R.docKey=doc&&doc[2]||'';const U=vcUrg46(e,R.docKey);if(U){R.urgent=true;R.urgNote=U.note;if(!R.date||R.date>U.date)R.date=U.date}
  }catch(err){console.warn(err)}return R}
 
 
@@ -5884,14 +5895,16 @@ function vcOpen46(){vcKill46();const can=!!SR46();
 /*FUSHA-OFF*/
 /* v51 · تسجيل مستمر: لا يتوقف عند السكوت · ينتهي فقط بزر «انتهيت» أو بقول «أنا خلصت» */
 let VCS46=null;
+/* حذف الكلمات المكررة المتتالية التي تضيفها بعض الجوالات (مثل «محمد محمد») */
+const vcDedup46=s=>{const w=String(s).split(/\s+/).filter(Boolean);const o=[];for(let i=0;i<w.length;i++){if(o.length&&o[o.length-1]===w[i])continue;if(i+1<w.length&&o.length>=2&&o[o.length-2]===w[i]&&o[o.length-1]===w[i+1]){i++;continue}o.push(w[i])}return o.join(' ')};
 function vcUi46(on){const st=document.getElementById('vc46s'),p=document.querySelector('[data-act="vc46p"]'),x=document.getElementById('vc46x'),m=document.querySelector('.vc46m');
  if(m)m.classList.toggle('on',on);if(p)p.style.display=on?'none':'';if(x)x.style.display=on?'':'none';
  if(st)st.innerHTML=on?'أستمع إليك… خذ وقتك في الكلام<br><small>عند الانتهاء اضغط «انتهيت» أو قل «أنا خلصت»</small> <b id="vc46c" style="font-variant-numeric:tabular-nums">0:00</b>':'اضغط الميكروفون وتحدّث بشكل طبيعي'}
 function vcRec46(btn){const C=SR46();if(!C)return;if(VCS46&&VCS46.on){vcStop46();return}
  const ta=document.getElementById('vc46t');VCS46={on:true,done:false,base:ta&&ta.value.trim()?ta.value.trim()+' ':'',t0:Date.now()};vcUi46(true);
  VCS46.timer=setInterval(()=>{const c=document.getElementById('vc46c');if(!c||!VCS46){return}const sec=Math.floor((Date.now()-VCS46.t0)/1000);c.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},500);vcStart46()}
-function vcStart46(){const C=SR46();const s=VCS46;if(!C||!s||!s.on)return;const r=new C();VC46=r;r.lang='ar-SA';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
- r.onresult=e=>{let cur='';for(let i=0;i<e.results.length;i++)cur+=e.results[i][0].transcript+' ';const ta=document.getElementById('vc46t');let full=(s.base+cur).replace(/\s+/g,' ').trim();
+function vcStart46(){const C=SR46();const s=VCS46;if(!C||!s||!s.on)return;const r=new C();VC46=r;r.lang='ar-SA';r.interimResults=true;r.continuous=!/Android/i.test(navigator.userAgent);r.maxAlternatives=1;
+ r.onresult=e=>{const P=[];for(let i=0;i<e.results.length;i++){const x=String(e.results[i][0].transcript||'').trim();if(!x)continue;const l=P[P.length-1];if(l&&x.startsWith(l))P[P.length-1]=x;else if(l&&l.startsWith(x))continue;else P.push(x)}let cur=vcDedup46(P.join(' '))+' ';const ta=document.getElementById('vc46t');let full=(s.base+cur).replace(/\s+/g,' ').trim();
   const stop=/(^|\s)(أنا\s+خلصت|انا\s+خلصت|خلاص\s+انتهيت|انتهيت)\s*[.!،]?$/;
   if(stop.test(full)){full=full.replace(stop,'').trim();if(ta)ta.value=full;s.base=full?full+' ':'';vcStop46();return}if(ta)ta.value=full};
  r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){s.on=false;const st=document.getElementById('vc46s');if(st)st.textContent='الميكروفون غير مسموح · اسمح به من إعدادات المتصفح، أو استخدم ميكروفون لوحة المفاتيح'}};
@@ -5913,19 +5926,26 @@ function vcShow46(R){const who=PPL50().filter(p=>PEOPLE[p]);const cos=[...new Se
  <div class="field"><label for="vc46d">التاريخ</label><input id="vc46d" class="inp" type="date" value="${R.date}"></div>
  <div class="field" id="vc46tf"><label for="vc46h">الوقت</label><input id="vc46h" class="inp" type="time" value="${R.time}"></div>
  <div class="field"><label for="vc46c">الشركة أو العميل</label><input id="vc46c" class="inp" list="vc46cl" value="${esc(R.co||'')}"><datalist id="vc46cl">${cos.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
- ${R.emp?`<div class="field"><label>مرتبط بالموظف</label><div class="vc46e">${esc(R.emp.name)}</div></div>`:''}
- ${R.urgNote?`<div class="vc46u" style="grid-column:1/-1">${ic('alert',16,'#B4690E')}<span>${esc(R.urgNote)}</span></div>`:''}
+ <div class="field"><label for="vc46m">مرتبط بالموظف</label><select id="vc46m" class="inp"><option value="">بدون موظف</option>${(()=>{const C=R.cands||[];const all=(typeof visEmp==='function'?visEmp():S.employees).slice().sort((a,b)=>a.name.localeCompare(b.name,'ar'));const o=x=>`<option value="${x.id}" ${R.emp&&R.emp.id===x.id?'selected':''}>${esc(x.name)}</option>`;return (C.length>1?`<optgroup label="الأقرب لكلامك">${C.map(o).join('')}</optgroup><optgroup label="كل الموظفين">${all.filter(x=>!C.includes(x)).map(o).join('')}</optgroup>`:all.map(o).join(''))})()}</select>${R.ambig?'<small class="vc46w">تأكد من اسم الموظف · يوجد أكثر من اسم قريب</small>':''}</div>
+ <div class="vc46u" id="vc46un" style="grid-column:1/-1;${R.urgNote?'':'display:none'}">${ic('alert',16,'#B4690E')}<span>${esc(R.urgNote||'')}</span></div>
  <label class="vc46k" style="grid-column:1/-1"><input type="checkbox" id="vc46g" ${R.urgent?'checked':''}> أولوية عاجلة</label>
  </div><p class="mini" style="margin:12px 2px 0">تُحفظ باسمك (${PEOPLE[S.me].name}) مثل ما تضيفها بيدك · عدّل أي خانة قبل الحفظ</p></div>
  <div class="mf"><button class="btn pri" type="submit">${ic('tick',15,'#fff')}احفظ</button><button class="btn" type="button" data-act="vc46b">${ic('mic46',15)}سجّل من جديد</button></div></form>`);
  ui.vc46=R;vcType46()}
 function vcType46(){const y=(document.getElementById('vc46y')||{}).value;const wf=document.getElementById('vc46wf'),tf=document.getElementById('vc46tf');if(wf)wf.style.display=y==='appt'?'none':'';if(tf)tf.style.display=y==='appt'?'':'none'}
 document.addEventListener('change',e=>{if(e.target.id==='vc46y')vcType46()},true);
+/* تغيير الموظف من القائمة: يتحدّث المطلوب والشركة والأولوية */
+document.addEventListener('change',e=>{if(e.target.id!=='vc46m')return;const R=ui.vc46||{};const old=R.emp;const ne=S.employees.find(x=>x.id==e.target.value)||null;R.emp=ne;
+ const n=document.getElementById('vc46n');if(n){let v=n.value;if(old&&v.includes(old.name))v=ne?v.split(old.name).join(ne.name):v.replace(' · '+old.name,'').replace(old.name,'').trim();else if(ne&&!v.includes(ne.name))v=v+' · '+ne.name;n.value=v}
+ const c=document.getElementById('vc46c');if(c&&ne&&ne.co)c.value=ne.co;
+ const U=vcUrg46(ne,R.docKey);const un=document.getElementById('vc46un');if(un){un.style.display=U?'':'none';const sp=un.querySelector('span');if(sp)sp.textContent=U?U.note:''}
+ const g=document.getElementById('vc46g');if(g)g.checked=!!U;const d=document.getElementById('vc46d');if(d&&U&&(!d.value||d.value>U.date))d.value=U.date;
+ const w=e.target.parentElement.querySelector('.vc46w');if(w)w.remove()},true);
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form="vc46"]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();const V=id=>((document.getElementById(id)||{}).value||'').trim();
  const y=V('vc46y'),t=V('vc46n'),d=V('vc46d'),h=V('vc46h'),co=V('vc46c');const R=ui.vc46||{};if(!t){toast('اكتب المطلوب');return}
  if(y==='appt'){if(!d){toast('حدّد تاريخ الموعد');return}act(async()=>{await apSave35(L=>{L.push({id:Date.now(),t,d,tm:h,n:'أُضيف بالصوت',with:'',by:S.me,at:new Date().toISOString()})});closeModal()},'تم حفظ الموعد ✓');return}
  const who=V('vc46w')||S.me;
- act(async()=>{const chain=[S.me].concat(who!==S.me?[who]:[]);const f={Title:t,AssignedTo:PEOPLE[who].name,AssignedBy:PEOPLE[S.me].name,DueDate:d?d+'T12:00:00Z':null,Company:co,Status:'مفتوحة',Notes:'أُضيفت بالصوت: «'+(R.raw||t)+'»',Chain:chain.join(',')};if(y==='rem')f.ReqType='تذكير';f.Priority=(document.getElementById('vc46g')||{}).checked?'عاجل':'عادي';if(R.emp)f.EmpName=R.emp.name;
+ act(async()=>{const chain=[S.me].concat(who!==S.me?[who]:[]);const f={Title:t,AssignedTo:PEOPLE[who].name,AssignedBy:PEOPLE[S.me].name,DueDate:d?d+'T12:00:00Z':null,Company:co,Status:'مفتوحة',Notes:'أُضيفت بالصوت: «'+(R.raw||t)+'»',Chain:chain.join(',')};if(y==='rem')f.ReqType='تذكير';f.Priority=(document.getElementById('vc46g')||{}).checked?'عاجل':'عادي';{const me=S.employees.find(x=>x.id==((document.getElementById('vc46m')||{}).value||''));if(me)f.EmpName=me.name}
   let it;try{it=await spCreate('Tasks',f)}catch(x){if(f.EmpName){delete f.EmpName;it=await spCreate('Tasks',f)}else throw x}RAW.Tasks.push(it);
   if(who!==S.me)await notify(PEOPLE[who].name,`${PEOPLE[S.me].name} ${S.me==='s'?'أعطتك':'أعطاك'} ${y==='rem'?'تذكيراً':'مهمة'}: ${t}`,d?'الموعد '+d.split('-').reverse().join('/'):'',`task-${it.id}`,'check');closeModal()},y==='rem'?'تم حفظ التذكير ✓':'تمت إضافة المهمة ✓')},true);
 window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="vc46"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.act;
