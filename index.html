@@ -1314,6 +1314,33 @@ b.kk35.b{color:#2364AA}b.kk35.v{color:#6B4FA8}b.kk35.t{color:#0F7C86}
 tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through;font-weight:600}tr.cx54 .sub{color:#9AA39E}
 .cxb54{background:#FDECEA;border:1px solid #F5C9C4;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#8E2A23;line-height:1.8}
 .btn.danger54{background:#C23B32;color:#fff;border-color:#C23B32}
+/* v60 · النقل والتراخيص */
+.tr60c{overflow:hidden;border:1.5px solid #F3C9C5}
+.tr60c .ch h3,.tr60b .ch h3{display:flex;align-items:center;gap:8px}
+.tr60i{display:flex;align-items:center;gap:12px;padding:12px 20px;width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:start;font:inherit;color:inherit;cursor:pointer}
+.tr60i b{font-size:14px;font-weight:600}
+.tr60i:hover{background:var(--bg)}
+.tr60b{overflow:hidden}
+.tr60row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 20px 16px}
+.tr60n{display:flex;gap:10px;align-items:flex-start;margin:0 20px 14px;padding:12px 14px;border-radius:12px;background:#F4F8FD;border:1px solid #CFE0F3;font-size:13px;line-height:1.8}
+.tr60x{padding:0 20px 14px}
+.tr60x .lnk{background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--mute);text-decoration:underline;cursor:pointer}
+.tr60p{margin:4px 20px 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.tr60p.red{background:#FFF6F5;border-color:#F3C9C5}
+.tr60p.amb{background:#FFF9EE;border-color:#F1D9A8}
+.tr60k{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 0}
+.tr60k.no{color:#A8322A;font-weight:600}
+.tr60k.wa{color:#8A5A12}
+.tr60d{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.tr60d b{font-weight:600}
+.tr60t td{vertical-align:middle}
+.tr60t tr.tr60e{background:#FFF8F7}
+.tr60r{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.tr60r.o{color:var(--br)}.tr60r.s{color:var(--amb)}.tr60r.e{color:var(--red)}
+.tr60go{position:relative}
+.tr60cnt{background:#C23B32;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-inline-start:6px;line-height:18px}
+.tr60bar{display:flex;justify-content:flex-end;margin-bottom:-6px}
+@media (max-width:640px){.tr60row{padding:6px 14px 14px}.tr60p{margin:4px 14px 14px}.tr60n{margin:0 14px 14px}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -1364,7 +1391,7 @@ const iso2=s=>{if(!s)return '';const d=new Date(s);return fmt(new Date(d.getFull
 const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T12:00:00Z`;
 const days=s=>s?Math.round((D(s)-TODAY)/864e5):null;
 /* v58 · نافذة «قريب الانتهاء»: الإقامات والجوازات 35 يوماً · بقية الوثائق 60 يوماً */
-const SOON56={iq:35,pp:35};const win56=k=>SOON56[k]||60;
+const SOON56={iq:35,pp:35,op:45,dc:45};const win56=k=>SOON56[k]||60;
 const dstat=(s,k)=>{if(!s)return['—','gray'];const n=days(s);return n<0?['منتهي','exp']:n<=win56(k)?[`متبقٍ ${n} يوم`,'soon']:['ساري','ok']};
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MONN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const todayLong=()=>`${DAYN[TODAY.getDay()]} ${TODAY.getDate()} ${MONN[TODAY.getMonth()]} ${TODAY.getFullYear()}`;
@@ -1469,7 +1496,7 @@ const vehAlert=()=>visVeh().filter(v=>vehIssues(v).some(x=>['reg','insp','ins','
 const DOCT=[['iq','الإقامات','idc','الإقامة'],['wp','رخص العمل','brief','رخصة العمل'],['pp','جوازات السفر','pass','جواز السفر'],['med','التأمين الطبي','heart','التأمين الطبي']];
 const docsAlert=()=>visEmp().reduce((a,e)=>a+DOCT.filter(d=>e[d[0]]&&days(e[d[0]])<=30).length,0);
 const st=(s,dk)=>{if(!s)return`<span class="mini">—</span>`;let[a,k]=dstat(s,dk);const n=days(s);if(n<0&&typeof ago31==='function')a='منتهي '+ago31(-n);const h=typeof hj31==='function'?hj31(s):'';return `${pill(a,k)}<span class="sub" style="margin-top:3px">${s}</span>${h?`<span class="hj31">${h}</span>`:''}`};
-const rnT27='<span class="sub" style="margin-top:3px;color:var(--blu);font-weight:600">قيد التجديد</span>';const vst=(v,k)=>{if(k==='ins')return pill(v.ins,v.ins==='ساري'?'ok':v.ins==='قيد التجديد'?'info':'exp')+(v.ins==='منتهي'&&v.insRn?rnT27:'');if(k==='op'){if(!v.op)return pill('لا ينطبق','gray');if(v.op==='none')return pill('لا يوجد كرت','exp');return st(v.op)}const d=v[k];if(k==='reg'&&v.regRn&&!v.regR)return st(d)+rnT27;if(k==='reg'&&v.regR)return `${pill('قيد التجديد','info')}<span class="sub" style="margin-top:3px">${d}</span>`;return st(d)};
+const rnT27='<span class="sub" style="margin-top:3px;color:var(--blu);font-weight:600">قيد التجديد</span>';const vst=(v,k)=>{if(k==='ins')return pill(v.ins,v.ins==='ساري'?'ok':v.ins==='قيد التجديد'?'info':'exp')+(v.ins==='منتهي'&&v.insRn?rnT27:'');if(k==='op'){if(!v.op)return pill('لا ينطبق','gray');if(v.op==='none')return pill('لا يوجد كرت','exp');return st(v.op,'op')}const d=v[k];if(k==='reg'&&v.regRn&&!v.regR)return st(d)+rnT27;if(k==='reg'&&v.regR)return `${pill('قيد التجديد','info')}<span class="sub" style="margin-top:3px">${d}</span>`;return st(d)};
 const plate=v=>`<span class="plate">${esc(v.l)}<small>${esc(v.n)}</small></span>`;
 const card=(title,sub,link,inner,style='',linkAct='')=>`<section class="card" style="display:flex;flex-direction:column;overflow:hidden;${style}"><div class="ch"><h3>${title}</h3>${sub?`<span class="s">${sub}</span>`:''}${link?`<button class="r" data-go="${linkAct}">${link} ${ic('left',15)}</button>`:''}</div>${inner}</section>`;
 const kpi=(i,k,t,n,f,go)=>`<button class="card kpi" style="text-align:right" ${go?`data-go="${go}"`:''}><div class="t"><span class="ico t-${k}">${ic(i,18)}</span>${t}</div><b style="${k==='exp'&&n?'color:var(--red)':''}">${n}</b><div class="f">${f}</div></button>`;
@@ -3524,11 +3551,11 @@ const _expiryV17=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV17(prm);const f=u
  return h.slice(0,i+7)+out+h.slice(j)};
 
 /* ===================== v18 · لوحة التحكم (الخيار أ): كروت ← تنبيهات + وثائق + إقامات ← جدول بتبويبات ===================== */
-const W18=30;/* v58 · الإقامات والجوازات: نافذة 35 يوماً · البقية 30 */const W18k=k=>k==='iq'||k==='pp'?Math.max(W18,win56(k)):W18;
+const W18=30;/* v58 · الإقامات والجوازات: نافذة 35 يوماً · البقية 30 */const W18k=k=>SOON56[k]?Math.max(W18,SOON56[k]):W18;
 ui.d18=ui.d18||{tab:'iq',q:'',st:'',nat:'',pg:1};
 const kc18=(i,c,bg,t,n,f,a)=>`<button class="kc18" style="--c:${c};--bg:${bg}" ${a}><span class="ic">${ic(i,24)}</span><span class="tx"><small>${t}</small><b>${n}</b><span class="f">${f}</span></span></button>`;
 function alerts18(X){const L=[];EXT.forEach(x=>{const k=x[0];const R=X.filter(r=>r.k===k);const ex=R.filter(r=>r.n<0).length,so=R.filter(r=>r.n>=0&&r.n<=W18k(k)).length;const lb=PL17[k]||x[1];
-  const no=R.filter(r=>r.n<0&&!r.date).length,ex2=ex-no;if(ex||so)L.push([ex?'e':'s',x[3],`${lb}: ${[ex2?ex2+' منتهية':'',no?(no===1?(k==='op'?'شاحنة بدون كرت':'وحدة غير مسجلة'):no+(k==='op'?' شاحنات بدون كرت':' غير مسجلة')):'',so?so+' قريبة':''].filter(Boolean).join(' · ')}`,`dx17:${k}:both`,ex?-ex*100-so:-so])});
+  const no=R.filter(r=>r.n<0&&!r.date).length,ex2=ex-no;if(ex||so)L.push([ex?'e':'s',x[3],`${lb}: ${[ex2?ex2+' منتهية':'',no?(no===1?(k==='op'?'شاحنة بدون كرت':k==='dc'?'سائق بدون بطاقة':'وحدة غير مسجلة'):no+(k==='op'?' شاحنات بدون كرت':k==='dc'?' سائقين بدون بطاقة':' غير مسجلة')):'',so?so+' قريبة':''].filter(Boolean).join(' · ')}`,`dx17:${k}:both`,ex?-ex*100-so:-so])});
  const va=vehAlert().length;if(va&&!L.some(a=>/:reg:|:insp:|:ins:|:op:/.test(a[3]+':')))L.push(['e','car',`${va} سيارات بها عناصر منتهية`,'kx16:veh',0]);
  L.sort((a,b)=>a[4]-b[4]);const more=L.length>6;
  return `<div class="cd18"><div class="h18">${ic('bell',18,'#CF3F35')}<b>أهم التنبيهات</b><small>اضغط للانتقال إليها</small></div><div class="al18">${L.slice(0,6).map(a=>`<button class="${a[0]}" data-act="${a[3]}">${ic(a[1],17)}<span>${a[2]}</span>${ic('left',15)}</button>`).join('')||`<div class="empty" style="padding:24px">${ic('ok',22,'var(--br)')}<div style="margin-top:6px">لا توجد تنبيهات · جميع البيانات سليمة</div></div>`}</div>${more?`<button class="lnk18" data-act="kx16:exp">كل التنبيهات (${L.length}) ${ic('left',14)}</button>`:''}</div>`}
@@ -3598,7 +3625,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261129223044';
+const APPV18='20261130123042';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -4091,7 +4118,7 @@ async function mk23(t,{emp,veh,link,title}){const start=new Date(TODAY);const s0
  if(KEY[steps[0].w])await notify(steps[0].w,`بدأ إجراء جديد: ${title}`,'الخطوة 1: '+steps[0].t,'proc-'+it.id,'layers');return it}
 async function engine23(){if(!['r','s'].includes(S.realMe))return 0;await new Promise(r=>setTimeout(r,2500));let made=0;const has=lr=>RAW.Tasks.some(t=>(t.LinkRef||'')===lr);const T=tpls21();
  for(const [k,bk,lab,lim,kind] of AUTO23){if(!auOn23(k))continue;const t=T.find(x=>x.bk===bk);if(!t)continue;
-  const L=kind==='veh'?S.vehicles.map(v=>[v,v[k]]):S.employees.filter(e=>!e.saudi).map(e=>[e,e[k]]);
+  const L=kind==='veh'?S.vehicles.map(v=>[v,v[k]]):S.employees.filter(e=>k==='dc'||!e.saudi).map(e=>[e,e[k]]);
   for(const [o,dt] of L){if(!dt||!/\//.test(dt))continue;const n=days(dt);if(n>lim)continue;if(kind==='veh'&&k==='reg'&&(o.regR||o.regRn))continue;
    const key=`AUTO:${k}:${kind==='veh'?'V':'E'}${o.id}-${dt.split('/').reverse().join('')}`;if(has(key))continue;
    if(S.procs.some(p=>(kind==='veh'?p.veh===o.id:p.emp===o.id)&&p.task&&p.task.curStep&&kwA23[k].test(p.title)))continue;
@@ -6130,6 +6157,153 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form^
  act(async()=>{await spPatch('Requests',r.id,fl,{label:r.Title||'سلفة'});Object.assign(r,fl);if(S.me!=='r'&&r.Status==='قيد التنفيذ')await notify('رشيد',`عدّلت ${PEOPLE[S.me].name} سلفة ${r.EmployeeName}`,`${amount.toLocaleString('en')} ريال على ${d.months} ${d.months===1?'دفعة':'أشهر'}`,'forms','wallet');closeModal();ui.ft='adv';if(pr){const a=advRows().find(q=>q.id===r.id);if(a)printAdv(a)}},'تم حفظ التعديل')},true);
 /* أيقونة القلم إن لم تكن موجودة */
 try{if(!P.edit)P.edit="<path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/>"}catch(e){}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v60 · كروت التشغيل وبطاقات السائقين (وزارة النقل) =====================
+   - بطاقة السائق وثيقة من وثائق الموظف (DocType «بطاقة سائق»)
+   - مطلوبة تلقائياً لكل سائق مربوط بسيارة نقل تحتاج كرت تشغيل · مع استثناء يدوي
+   - كرت التشغيل مطلوب لكل سيارة نقل · مع استثناء يدوي «لا تحتاج كرت تشغيل»
+   - التنبيه قبل 45 يوماً · تنبيهات لرشيد وشيخة · بطاقة «النقل والتراخيص» في لوحة التحكم و«يومي»
+   - صفحة «النقل والتراخيص» · شروط تجديد الكرت في ملف السيارة · الخطوات الجديدة في الإجراءات */
+const NZ60=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const opx60=()=>SET10&&SET10.opx60&&typeof SET10.opx60==='object'?SET10.opx60:{};
+const dcx60=()=>SET10&&SET10.dcx60&&typeof SET10.dcx60==='object'?SET10.dcx60:{};
+const isD60=s=>!!s&&/\//.test(s);
+const W60=45;
+function post60(){try{const DOCS=RAW.Documents||[];const ox=opx60(),dx=dcx60();
+ (S.vehicles||[]).forEach(v=>{v.opx=!!ox[v.id];if(v.opx)v.op=''});
+ (S.employees||[]).forEach(e=>{const a=DOCS.filter(d=>d.DocType==='بطاقة سائق'&&NZ60(d.BelongsTo)===NZ60(e.name)).sort((x,y)=>new Date(y.ExpiryDate||0)-new Date(x.ExpiryDate||0));const doc=a[0];
+  if(e._d)e._d.dc=doc;e.drv60=(S.vehicles||[]).filter(v=>v.op&&v.user&&NZ60(v.user)===NZ60(e.name));e.dcx=!!dx[e.id];e.dcReq=e.drv60.length>0&&!e.dcx;
+  e.dc=doc&&doc.ExpiryDate?iso2(doc.ExpiryDate):(e.dcReq?'none':'');e.dcNo=doc?(doc.DocNo||''):''})}catch(err){console.warn('post60',err)}}
+{const o=build;build=function(){const r=o.apply(this,arguments);post60();return r}}
+/* الأنواع والتسميات */
+try{if(!EXT.some(x=>x[0]==='dc'))EXT.push(['dc','بطاقة سائق','emp','idc'])}catch(e){}
+try{PL17.dc='بطاقات السائقين'}catch(e){}try{DT18.dc='بطاقة سائق'}catch(e){}
+try{DOCMAP.emp.dc='بطاقة سائق'}catch(e){}try{DOCFILE.dc='بطاقة السائق'}catch(e){}
+try{if(!UPT.emp.includes('بطاقة السائق'))UPT.emp.splice(2,0,'بطاقة السائق')}catch(e){}
+/* صفوف الانتهاءات */
+{const o=expRows;expRows=function(){const L=o.apply(this,arguments);try{visEmp().forEach(e=>{if(!e.dc)return;const none=e.dc==='none';
+ L.push({k:'dc',owner:e.name,sub:e.job,date:none?'':e.dc,n:none?-1:days(e.dc),note:none?'لا توجد بطاقة':'',go:'emp-'+e.id,upd:`doc:emp:${e.id}:dc`,eid:e.id})})}catch(x){}return L}}
+/* فحص الشروط: هل الاستمارة والفحص ساريين وقت تجديد الكرت؟ */
+function opPre60(v){const ref=isD60(v.op)?D(v.op):new Date(TODAY);const chk=(d,lab)=>{if(!isD60(d))return{lab,ok:false,txt:`${lab} غير مسجل`,d:''};const n=days(d);
+  if(n<0)return{lab,ok:false,txt:`${lab} منتهٍ منذ ${dd29(-n)}`,d,exp:1};const ok=D(d)>=ref;return{lab,ok,txt:ok?`${lab} ساري حتى ${d}`:`${lab} ينتهي ${d} · قبل كرت التشغيل`,d}};
+ const reg=v.regR?{lab:'الاستمارة',ok:true,txt:'الاستمارة قيد التجديد',d:v.reg}:chk(v.reg,'الاستمارة');const insp=chk(v.insp,'الفحص الدوري');
+ const e=v.user?S.employees.find(x=>NZ60(x.name)===NZ60(v.user)):null;let dc;
+ if(!v.user)dc={lab:'السائق',ok:true,txt:'بدون سائق مسجل',none:1};else if(!e)dc={lab:'بطاقة السائق',ok:true,txt:`السائق: ${v.user}`,none:1};
+ else if(e.dcx)dc={lab:'بطاقة السائق',ok:true,txt:`${e.name} · لا يحتاج بطاقة سائق`};
+ else if(!isD60(e.dc))dc={lab:'بطاقة السائق',ok:false,txt:`${e.name} · لا توجد لديه بطاقة سائق`,e};
+ else{const n=days(e.dc);dc={lab:'بطاقة السائق',ok:n>W60,txt:n<0?`بطاقة ${e.name} منتهية منذ ${dd29(-n)}`:n<=W60?`بطاقة ${e.name} تنتهي ${e.dc} · بعد ${dd29(n)}`:`بطاقة ${e.name} سارية حتى ${e.dc}`,e,d:e.dc}}
+ return{reg,insp,dc,e}}
+/* قائمة المشاكل (للوحة التحكم والتنبيهات) */
+function issues60(){const L=[];try{
+ visVeh().forEach(v=>{if(!v.op)return;const P=opPre60(v);
+  if(v.op==='none'){L.push({c:'e',i:'alert',t:`سيارة نقل بدون كرت تشغيل · ${v.title}`,s:`${v.m||''}${v.t?' · '+v.t:''} · يجب إصدار كرت لها`,go:'veh-'+v.id,d:'',w:-999});return}
+  const n=days(v.op);if(n<=W60){const pre=[P.reg,P.insp].filter(x=>!x.ok).map(x=>x.lab);
+   L.push({c:n<0?'e':'s',i:'truck',nt:n<0?`كرت التشغيل منتهٍ · ${v.title}`:`كرت التشغيل ينتهي قريباً · ${v.title}`,t:n<0?`كرت التشغيل منتهٍ · ${v.title}`:`كرت التشغيل ينتهي بعد ${dd29(n)} · ${v.title}`,s:pre.length?`يجب تجديد ${pre.join(' و')} أولاً · لا يُجدَّد الكرت إلا وهي سارية`:`ينتهي ${v.op} · ابدأ التجديد`,go:'veh-'+v.id,d:v.op,w:n})}
+  else if(P.insp.exp||P.reg.exp)L.push({c:'e',i:'tool',t:`${P.insp.exp?'الفحص الدوري منتهٍ':'الاستمارة منتهية'} لسيارة نقل · ${v.title}`,s:'يجب تجديده قبل موعد كرت التشغيل',go:'veh-'+v.id,d:(P.insp.exp?P.insp.d:P.reg.d)||'',w:-50})});
+ visEmp().forEach(e=>{if(!e.dc)return;if(e.dc==='none'){L.push({c:'e',i:'idc',t:`سائق بدون بطاقة سائق · ${e.name}`,s:`يقود ${e.drv60.map(v=>v.title).join('، ')} · تُصدر من منصة لوجستي`,go:'emp-'+e.id,d:'',w:-900});return}
+  const n=days(e.dc);if(n<=W60)L.push({c:n<0?'e':'s',i:'idc',nt:n<0?`بطاقة السائق منتهية · ${e.name}`:`بطاقة السائق تنتهي قريباً · ${e.name}`,t:n<0?`بطاقة السائق منتهية · ${e.name}`:`بطاقة السائق تنتهي بعد ${dd29(n)} · ${e.name}`,s:`تنتهي ${e.dc} · تُجدَّد سنوياً من منصة لوجستي`,go:'emp-'+e.id,d:e.dc,w:n})})}catch(x){console.warn('issues60',x)}
+ return L.sort((a,b)=>a.w-b.w)}
+function card60(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return '';const L=issues60();if(!L.length)return '';
+ return `<section class="card tr60c"><div class="ch"><h3>${ic('truck',18,'#C23B32')} النقل والتراخيص</h3><span class="s">انتهاء كرت التشغيل أو بطاقة السائق تترتب عليه غرامة · التنبيه قبل ${W60} يوماً</span><button class="r" data-go="transport">التفاصيل ${ic('left',15)}</button></div>
+ ${L.slice(0,5).map(x=>`<button class="li tr60i" data-go="${x.go}"><span class="ico ${x.c==='e'?'t-exp':'t-soon'}">${ic(x.i,18)}</span><div style="flex:1;min-width:0"><b>${esc(x.t)}</b><div class="mini">${esc(x.s)}</div></div>${ic('left',16,'var(--mute)')}</button>`).join('')}
+ ${L.length>5?`<button class="lnk18" data-go="transport">كل التنبيهات (${L.length}) ${ic('left',14)}</button>`:''}</section>`}
+/* لوحة التحكم و«يومي» */
+{const o=PAGES.dash;if(o)PAGES.dash=function(){let h=o.apply(this,arguments);try{const c=card60();if(c){const i=h.indexOf('<div class="g36');h=i>=0?h.slice(0,i)+c+h.slice(i):c+h}}catch(e){}return h}}
+{const o=PAGES.home;if(o)PAGES.home=function(){let h=o.apply(this,arguments);try{const c=card60();if(c){const i=h.indexOf('<div class="g35');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){}return h}}
+/* تنبيهات (الجرس) لرشيد وشيخة · مرة وحدة لكل حالة */
+async function notify60(){if(!['r','s'].includes(S.realMe))return 0;if(typeof presOn50==='function'&&presOn50())return 0;let n=0;
+ const to=['رشيد','شيخة'].concat(PEOPLE.k&&typeof grants8==='function'&&grants8('k').foresta?[PEOPLE.k.name]:[]);
+ for(const it of issues60()){const title=((it.nt||it.t)+(it.d?' · '+it.d:'')).slice(0,250);for(const u of to){if((RAW.Notifications||[]).some(x=>x.Title===title&&x.ToUser===u))continue;
+  try{const r=await spCreate('Notifications',{Title:title,ToUser:u,Sub:it.s||'',Link:it.go,Icon:'truck',IsRead:false});if(r)RAW.Notifications.push(r);n++}catch(e){console.warn('notify60',e)}}}return n}
+{const o=autoEngine;autoEngine=async function(){let n=0;try{n=await o.apply(this,arguments)||0}catch(e){console.warn(e)}try{const c=await notify60();if(c){build();render()}}catch(e){console.warn('notify60',e)}return n}}
+/* ملف الموظف: بطاقة السائق */
+function dcCard60(e){const can=['r','s'].includes(S.me);const vs=e.drv60||[];
+ if(e.dcx){const why=(dcx60()[e.id]||{}).why||'';return `<section class="card tr60b"><div class="ch"><h3>${ic('idc',18)} بطاقة السائق · وزارة النقل</h3><span class="s">مستثنى</span></div><div class="tr60row">${pill('لا يحتاج بطاقة سائق','gray',0)}<span class="mini">${why?'السبب: '+esc(why):''}</span>${can?`<button class="btn sm" data-act="dcx60u:${e.id}" style="margin-inline-start:auto">${ic('repeat',15)}إلغاء الاستثناء</button>`:''}</div></section>`}
+ const none=e.dc==='none';const st=none?pill('لا توجد بطاقة','exp'):pill(...dstat(e.dc,'dc'));
+ return `<section class="card tr60b"><div class="ch"><h3>${ic('idc',18)} بطاقة السائق · وزارة النقل</h3><span class="s">${vs.length?'مطلوبة لأنه يقود: '+vs.map(v=>esc(v.title)).join('، '):'مسجلة له'}</span></div>
+ <div class="tr60row"><div style="flex:1;min-width:200px"><b style="font-size:15px">${none?'غير مسجلة':esc(e.dc)}</b><div class="mini">${e.dcNo?'رقم البطاقة '+esc(e.dcNo)+' · ':''}تُجدَّد سنوياً من منصة لوجستي</div></div>${st}${can?btn('تحديث','edit','sm',`doc:emp:${e.id}:dc`)+docRowBtns('emp',e.id,'dc'):''}</div>
+ ${e.dcReq?`<div class="tr60n">${ic('info',17,'#2364AA')}<span>يتطلب تجديد إقامته أولاً <b>خطاب تجديد من منصة لوجستي</b>، وبعد التجديد تُصدر له <b>بطاقة سائق سنوية</b> · تُضاف الخطوتان تلقائياً إلى إجراء تجديد إقامته.</span></div>`:''}
+ ${can&&e.dcReq?`<div class="tr60x"><button class="lnk" data-act="dcx60:${e.id}">لا يحتاج بطاقة سائق؟</button></div>`:''}</section>`}
+{const o=PAGES.emp;PAGES.emp=function(prm){let h=o.apply(this,arguments);try{if(S.me==='k')return h;const e=S.employees.find(x=>x.id==prm.id);if(!e||(!e.dc&&!e.dcx))return h;
+ const i=h.indexOf('<h1');const j=i>=0?h.indexOf('</section>',i):-1;if(j<0)return h+dcCard60(e);return h.slice(0,j+10)+dcCard60(e)+h.slice(j+10)}catch(x){return h}}}
+/* ملف السيارة: شروط تجديد كرت التشغيل */
+function opBox60(v){const can=['r','s'].includes(S.me);
+ if(v.opx){const why=(opx60()[v.id]||{}).why||'';return `<section class="card tr60b"><div class="ch"><h3>${ic('truck',18)} كرت التشغيل</h3><span class="s">مستثناة</span></div><div class="tr60row">${pill('لا تحتاج كرت تشغيل','gray',0)}<span class="mini">${why?'السبب: '+esc(why):''}</span>${can?`<button class="btn sm" data-act="opx60u:${v.id}" style="margin-inline-start:auto">${ic('repeat',15)}إلغاء الاستثناء</button>`:''}</div></section>`}
+ if(!v.op)return '';const P=opPre60(v);const none=v.op==='none';const bad=[P.reg,P.insp,P.dc].filter(x=>!x.ok);const n=none?null:days(v.op);
+ const head=none?'لا يوجد كرت تشغيل · يجب إصدار كرت للسيارة':n<0?`كرت التشغيل منتهٍ منذ ${dd29(-n)}`:`كرت التشغيل ينتهي ${v.op} · بعد ${dd29(n)}`;
+ const urg=none||n<=W60;const line=x=>{const red=!x.ok&&(urg||x.exp||x.lab==='بطاقة السائق');return `<div class="tr60k ${x.ok?'ok':red?'no':'wa'}">${ic(x.ok?'ok':red?'x':'clock',16,x.ok?'#12705E':red?'#C23B32':'#B4690E')}<span>${esc(x.txt)}</span></div>`};
+ const cls=none||n<0?'red':bad.length&&n<=W60?'red':[P.reg,P.insp].some(x=>x.exp)||!P.dc.ok?'red':bad.length?'amb':'';
+ return `<section class="card tr60b"><div class="ch"><h3>${ic('truck',18)} كرت التشغيل · شروط التجديد</h3><span class="s">${esc(v._d.op&&v._d.op.DocNo?'رقم '+v._d.op.DocNo:'')}</span></div>
+ <div class="tr60p ${cls}"><b>${head}</b><div class="mini" style="margin:2px 0 8px">لا يُجدَّد الكرت إلا إذا كانت الاستمارة والفحص الدوري ساريين${bad.filter(x=>x.lab!=='بطاقة السائق').length?' · عند التجديد: '+bad.filter(x=>x.lab!=='بطاقة السائق').map(x=>'تجديد '+x.lab+' أولاً').join(' · '):''}</div>${line(P.reg)}${line(P.insp)}${line(P.dc)}</div>
+ ${can?`<div class="tr60x"><button class="lnk" data-act="opx60:${v.id}">هذه السيارة لا تحتاج كرت تشغيل؟</button></div>`:''}</section>`}
+{const o=PAGES.veh;PAGES.veh=function(prm){let h=o.apply(this,arguments);try{if(S.me==='k')return h;const v=S.vehicles.find(x=>x.id==prm.id);if(!v||(!v.op&&!v.opx))return h;
+ const i=h.indexOf('<h1');const j=i>=0?h.indexOf('</section>',i):-1;const b=opBox60(v);if(!b)return h;if(j<0)return h+b;return h.slice(0,j+10)+b+h.slice(j+10)}catch(x){return h}}}
+/* صفحة «النقل والتراخيص» */
+PAGES.transport=function(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return noAccess();
+ const V=visVeh().filter(v=>v.op||v.opx);const R=V.filter(v=>v.op);const X=V.filter(v=>v.opx);const E=visEmp().filter(e=>e.dc||e.dcx);
+ const opOk=R.filter(v=>isD60(v.op)&&days(v.op)>W60).length,opNone=R.filter(v=>v.op==='none').length;const dcReq=E.filter(e=>e.dcReq),dcOk=dcReq.filter(e=>isD60(e.dc)&&days(e.dc)>W60).length;
+ const soon=R.filter(v=>isD60(v.op)&&days(v.op)<=W60).length+E.filter(e=>isD60(e.dc)&&days(e.dc)<=W60).length;
+ const lic=(RAW.Documents||[]).filter(d=>d.DocType==='ترخيص نقل'&&isCur44(d.Company||'فوريستا')).sort((a,b)=>new Date(b.ExpiryDate||0)-new Date(a.ExpiryDate||0))[0];
+ const cell=(d,k,none)=>none?pill(none,'exp'):isD60(d)?`<div class="tr60d"><b>${d}</b>${pill(...dstat(d,k))}</div>`:pill('غير مسجل','gray',0);
+ const rd=v=>{const P=opPre60(v);if(v.op==='none')return['e','يحتاج إلى كرت'];const n=days(v.op);if(n<0)return['e','الكرت منتهٍ'];if(P.reg.exp||P.insp.exp)return['e',P.insp.exp?'الفحص منتهٍ':'الاستمارة منتهية'];
+  if(P.dc.e&&!P.dc.ok&&(!isD60(P.dc.e.dc)||days(P.dc.e.dc)<0))return['e','بطاقة السائق'];if(n<=W60&&(!P.reg.ok||!P.insp.ok))return['s','تجديد '+(!P.insp.ok?'الفحص':'الاستمارة')+' أولاً'];
+  if(n<=W60)return['s','الكرت قريب الانتهاء'];if(!P.dc.ok)return['s','بطاقة السائق تقترب من الانتهاء'];return['o','جاهزة']};
+ const kp=(i,c,l,val,red)=>`<div class="mk"><span class="ico t-${c}">${ic(i,20)}</span><div><div class="mini" style="font-weight:600">${l}</div><b style="${red?'color:var(--red)':''}">${val}</b></div></div>`;
+ const can=['r','s'].includes(S.me);
+ return `<div class="ph"><div><h1>النقل والتراخيص</h1><p>كروت التشغيل وبطاقات السائقين · ${esc(CUR44())}${lic?` · ترخيص النقل ${esc(lic.DocNo||'')} ساري حتى ${iso2(lic.ExpiryDate)||'—'}`:''}</p></div><div class="acts">${btn('السيارات','car','sm','go:vehicles')}</div></div>
+ <div class="grid g4">${kp('truck','ok','كروت تشغيل سارية',`${opOk} من ${R.length}`)}${kp('alert','exp','سيارة نقل بدون كرت',opNone,opNone>0)}${kp('idc','info','بطاقات السائقين سارية',`${dcOk} من ${dcReq.length}`)}${kp('clock','soon',`تنتهي خلال ${W60} يوماً`,soon)}</div>
+ <section class="card" style="overflow:hidden"><div class="ch"><h3>سيارات النقل وسائقيها</h3><span class="s">كرت التشغيل يحتاج استمارة وفحص دوري ساريين · بطاقة السائق مطلوبة لكل من يقود سيارة نقل</span></div>
+ <div class="tbl"><table class="tr60t"><thead><tr><th>السيارة</th><th>السائق</th><th>كرت التشغيل</th><th>الاستمارة</th><th>الفحص الدوري</th><th>بطاقة السائق</th><th>الجاهزية</th></tr></thead><tbody>
+ ${R.map(v=>{const P=opPre60(v);const e=P.dc.e||null;const r=rd(v);return `<tr class="click ${r[0]==='e'?'tr60e':''}" data-go="veh-${v.id}"><td><b style="font-weight:600">${esc(v.title)}</b><span class="sub">${esc(v.m||'')}${v.t?' · '+esc(v.t):''}</span></td><td>${v.user?esc(v.user):'<span class="mini">بدون سائق</span>'}</td>
+  <td>${cell(v.op,'op',v.op==='none'?'لا يوجد كرت':'')}</td><td>${v.regR?pill('قيد التجديد','info'):cell(v.reg,'reg')}</td><td>${cell(v.insp,'insp')}</td>
+  <td>${!v.user?pill('لا يوجد سائق','gray',0):!e?'<span class="mini">—</span>':e.dcx?pill('لا يحتاج','gray',0):cell(e.dc,'dc',e.dc==='none'?'لا توجد بطاقة':'')}</td>
+  <td><span class="tr60r ${r[0]}">${ic(r[0]==='o'?'ok':'alert',15)}${r[1]}</span></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">لا توجد سيارات نقل</td></tr>'}
+ </tbody></table></div></section>
+ ${E.filter(e=>!e.drv60.length).length?`<section class="card"><div class="ch"><h3>سائقون لديهم بطاقة سائق</h3><span class="s">مسجلة لهم ولا يقودون سيارة نقل حالياً</span></div>${E.filter(e=>!e.drv60.length).map(e=>`<button class="li tr60i" data-go="emp-${e.id}"><div style="flex:1"><b>${esc(e.name)}</b><div class="mini">${esc(e.job||'')}</div></div>${e.dcx?pill('لا يحتاج','gray',0):isD60(e.dc)?pill(...dstat(e.dc,'dc')):pill('غير مسجلة','gray',0)}</button>`).join('')}</section>`:''}
+ <section class="card"><div class="ch"><h3>سيارات معلّمة «لا تحتاج كرت تشغيل»</h3><span class="s">لا تظهر لها تنبيهات الكرت · يمكن إلغاء الاستثناء في أي وقت</span></div>${X.length?X.map(v=>`<div class="li tr60i"><div style="flex:1"><b>${esc(v.title)}</b><div class="mini">${esc((opx60()[v.id]||{}).why||'')}</div></div>${can?`<button class="btn sm" data-act="opx60u:${v.id}">إلغاء الاستثناء</button>`:''}</div>`).join(''):'<div class="li" style="padding:12px 20px"><span class="mini">لا توجد · جميع سيارات النقل مشمولة</span></div>'}</section>`};
+try{Object.assign(CR,{transport:['السيارات','النقل والتراخيص']});Object.assign(SECT,{transport:'b'});Object.assign(PAGEI,{transport:'truck'});Object.assign(ROUTEBASE,{transport:'vehicles'})}catch(e){}
+/* زر في صفحة السيارات */
+{const o=PAGES.vehicles;PAGES.vehicles=function(){let h=o.apply(this,arguments);try{if(S.me==='k')return h;const R=visVeh().filter(v=>v.op);if(!R.length&&!visVeh().some(v=>v.opx))return h;const bad=issues60().length;
+ const b=`<button class="btn sm tr60go" data-go="transport">${ic('truck',16)}النقل والتراخيص${bad?`<span class="tr60cnt">${bad}</span>`:''}</button>`;const i=h.indexOf('<div class="acts">');return i>=0?h.slice(0,i+18)+b+h.slice(i+18):`<div class="tr60bar">${b}</div>`+h}catch(x){return h}}}
+/* الاستثناءات (مع السبب) */
+function exModal60(kind,id){const isV=kind==='v';const o=isV?S.vehicles.find(x=>x.id==id):S.employees.find(x=>x.id==id);if(!o)return;
+ modal(`<div class="mh"><b>${isV?'سيارة لا تحتاج كرت تشغيل':'سائق لا يحتاج بطاقة سائق'}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
+ <div class="mini" style="margin-bottom:10px">${esc(isV?o.title+' · '+(o.m||''):o.name)} · لن تظهر ${isV?'لها تنبيهات كرت التشغيل':'له تنبيهات بطاقة السائق'}، ويمكن إلغاء الاستثناء في أي وقت.</div>
+ <div class="field"><label for="ex60">السبب</label><input id="ex60" class="inp" placeholder="${isV?'مثال: تُستخدم داخل الموقع فقط':'مثال: يقود سيارة خاصة فقط'}"></div></div>
+ <div class="mf"><button class="btn pri" data-act="ex60ok:${kind}:${id}">${ic('tick',16)}حفظ</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="opx60"],[data-act^="dcx60"],[data-act^="ex60ok:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
+ if(!['r','s'].includes(S.me))return;const p=b.dataset.act.split(':');const a=p[0];
+ if(a==='opx60'){exModal60('v',+p[1]);return}if(a==='dcx60'){exModal60('e',+p[1]);return}
+ const save=(kind,id,on,why)=>act(async()=>{await updSet10(s=>{const key=kind==='v'?'opx60':'dcx60';s[key]=s[key]&&typeof s[key]==='object'?s[key]:{};if(on)s[key][id]={why:why||'',by:PEOPLE[S.me].name,on:ymd(TODAY)};else delete s[key][id]});closeModal();build()},on?'تم الحفظ ✓':'تم إلغاء الاستثناء ✓');
+ if(a==='opx60u'){save('v',+p[1],false);return}if(a==='dcx60u'){save('e',+p[1],false);return}
+ if(a==='ex60ok'){const why=((document.getElementById('ex60')||{}).value||'').trim();if(!why){toast('يُرجى كتابة السبب');return}save(p[1],+p[2],true,why)}},true);
+/* الإجراءات: خطوات تجديد كرت التشغيل حسب طريقة العمل */
+try{const b=BT21.find(x=>x[0]==='op');if(b)b[5]=[['التأكد إن الاستمارة والفحص الدوري ساريين','شيخة',0],['رسالة لأحمد شبراوي: السيارة تحتاج فحص دوري','شيخة',0],['إبلاغ الإدارة وأيهم بالفحص الدوري','شيخة',0],['استلام بلاغ أحمد شبراوي بإنهاء الفحص','شيخة',5],['إرسال طلب سداد رسوم الاستمارة لأيهم','شيخة',5],['تجديد الاستمارة من منصة تم','شيخة',7],['التأكد إن بطاقة السائق سارية','شيخة',7],['طلب كرت التشغيل من منصة هيئة النقل','شيخة',8],['إرسال طلب سداد رسوم كرت التشغيل لأيهم','شيخة',8],['التأكد إن أيهم سدد','شيخة',10],['إصدار الكرت وتحميله ورفعه في ملف السيارة','شيخة',11],['تحديث تاريخ كرت التشغيل في المنصة','شيخة',11]];
+ if(!BT21.some(x=>x[0]==='dc'))BT21.push(['dc','emp','بطاقة سائق','idc','منصة لوجستي (وزارة النقل)',[['إصدار بطاقة السائق السنوية من منصة لوجستي','شيخة',0],['تحميل البطاقة ورفعها في ملف السائق','شيخة',1],['تحديث تاريخ بطاقة السائق في المنصة','شيخة',1]]])}catch(e){}
+try{AUTO23.forEach(a=>{if(a[0]==='op')a[3]=W60});if(!AUTO23.some(a=>a[0]==='dc'))AUTO23.push(['dc','dc','بطاقة السائق',W60,'emp']);kwA23.dc=/بطاقة سائق|بطاقة السائق/}catch(e){}
+/* تجديد إقامة سائق: خطاب لوجستي في البداية + بطاقة السائق في النهاية */
+function drvSteps60(f){try{if(!f||!f.Steps||!/^تجديد إقامة/.test(String(f.Title||'').trim()))return f;const nm=f.EmpName||(String(f.Title).split('·')[1]||'').trim();
+ const e=S.employees.find(x=>NZ60(x.name)===NZ60(nm));if(!e||!e.dcReq)return f;const st=JSON.parse(f.Steps);if(!Array.isArray(st)||!st.length||st.some(s=>/لوجستي/.test(s.t||'')))return f;
+ const mk=(base,t)=>{const s={...base,t,ok:false,by:'',on:''};delete s.v;delete s.nt;return s};const last=st[st.length-1];
+ st.unshift(mk(st[0],'إصدار خطاب تجديد الإقامة من منصة لوجستي (وزارة النقل)'));st.push(mk(last,'إصدار بطاقة السائق السنوية من منصة لوجستي'),mk(last,'تحديث تاريخ بطاقة السائق في المنصة'));st.forEach((s,i)=>{if('n' in s||i===0)s.n=i+1});
+ return {...f,Steps:JSON.stringify(st)}}catch(x){return f}}
+{const o=spCreate;spCreate=function(list,f,...rest){if(list==='Tasks')f=drvSteps60(f);return o.call(this,list,f,...rest)}}
+/* الرسائل الجاهزة للخطوات الجديدة */
+{const o=stepMsg;stepMsg=function(p,title,v){try{const veh=p.veh?S.vehicles.find(x=>x.id===p.veh):null;const op=veh&&isD60(veh.op)?veh.op:'—';
+ if(veh&&/شبراوي/.test(title)&&/فحص/.test(title)&&!/استلام/.test(title))return {to:'أحمد شبراوي',m:`أستاذ أحمد، السلام عليكم\nالسيارة ${veh.title}${veh.m?' ('+veh.m+')':''} تحتاج فحص دوري${isD60(veh.insp)?'، والفحص الحالي ينتهي بتاريخ '+veh.insp:''}.\nكرت التشغيل للسيارة ينتهي بتاريخ ${op}، وما يمكن تجديده إلا والفحص والاستمارة ساريين.\nنرجو إرسال السيارة للفحص الدوري وإبلاغ شيخة بعد الانتهاء. وشكراً لكم.`};
+ if(veh&&/استلام بلاغ/.test(title)&&/شبراوي/.test(title))return {to:'أحمد شبراوي',m:`أستاذ أحمد، السلام عليكم\nهل تم الفحص الدوري للسيارة ${veh.title}؟ نرجو تزويدنا بالنتيجة لنكمل تجديد الاستمارة ثم كرت التشغيل. وشكراً.`};
+ if(veh&&/الإدارة وأيهم/.test(title))return {to:'الإدارة وأيهم',m:`السلام عليكم،\nللعلم: السيارة ${veh.title}${veh.m?' ('+veh.m+')':''} تحتاج فحص دوري قبل تجديد كرت التشغيل اللي ينتهي بتاريخ ${op}.\nتم إبلاغ أحمد شبراوي بإرسالها للفحص، وبعدها نجدد الاستمارة من منصة تم ثم كرت التشغيل.\nانتهاء كرت التشغيل تترتب عليه غرامات، فنرجو التعاون لإنهائه قبل الموعد. وشكراً.`};
+ if(veh&&/رسوم الاستمارة/.test(title))return {to:'أيهم',m:`أستاذ أيهم، السلام عليكم\nتم الفحص الدوري للسيارة ${veh.title}، ونرجو سداد رسوم تجديد الاستمارة وإرسال الإيصال، لنكمل بعدها تجديد كرت التشغيل. وشكراً لكم.`};
+ if(veh&&/رسوم كرت التشغيل/.test(title))return {to:'أيهم',m:`أستاذ أيهم، السلام عليكم\nنرجو سداد رسوم تجديد كرت التشغيل للسيارة ${veh.title} (الحالي ينتهي ${op})، وإرسال الإيصال. وشكراً لكم.`}}catch(x){}
+ return o.apply(this,arguments)}}
+/* دليل الخطوات */
+try{G26.unshift([/شبراوي/,null,{w:'واتساب',s:['أرسل الرسالة الجاهزة لأحمد شبراوي','لما يبلغ شيخة إن الفحص خلص: اضغط «تمّت الخطوة»'],t:'كرت التشغيل ما يتجدد إلا والفحص والاستمارة ساريين'}],
+ [/الإدارة وأيهم/,null,{w:'واتساب',s:['أرسل الرسالة الجاهزة لقروب الإدارة وأيهم'],t:''}],
+ [/منصة لوجستي/,null,{w:'منصة لوجستي',s:['ادخل منصة لوجستي (وزارة النقل) بحساب المنشأة','اختر السائق وأصدر الخطاب أو البطاقة','حمّل الملف وارفعه في ملف السائق'],t:'بطاقة السائق سنوية · لازم تكون سارية طول ما هو يقود سيارة نقل'}],
+ [/تحديث تاريخ بطاقة السائق/,null,{w:'المنصة',s:['اختر التاريخ الجديد','اضغط «حدّث في المنصة»','بعدها «تمّت الخطوة»'],t:''}])}catch(e){}
+{const o=upd21;upd21=function(p,cur){try{const t=cur&&cur.t||'';if(/تحديث تاريخ بطاقة السائق/.test(t)){const e=p.emp?S.employees.find(x=>x.id===p.emp):null;if(e){const old=isD60(e.dc)?e.dc:'';return{kind:'emp',id:e.id,k:'dc',lab:'بطاقة السائق',old,def:addY21(old,1)}}}}catch(x){}return o.apply(this,arguments)}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
