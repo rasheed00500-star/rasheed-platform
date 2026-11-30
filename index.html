@@ -3743,7 +3743,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130161123';
+const APPV18='20261130162501';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6939,7 +6939,7 @@ function fix72(root){if(!root||!root.querySelectorAll)return;const els=root.matc
 {const o=modal;modal=function(){const r=o.apply(this,arguments);try{fix72(document.getElementById('layer'))}catch(e){}return r}}
 {let pend=false;const mo=new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;try{fix72(document.getElementById('layer'));const np=document.querySelector('.np,.notif,[class*=notifPop]');if(np)fix72(np)}catch(e){}})});const st=()=>{try{const l=document.getElementById('layer');if(l)mo.observe(l,{childList:true,subtree:true})}catch(e){}};if(document.readyState!=='loading')setTimeout(st,0);else document.addEventListener('DOMContentLoaded',st)}
 /* «مهامي»: عنوان واضح · وعدّاد المتأخر في الشريط يوضّح أنه يشمل خطوات الإجراءات والمتابعات */
-{const o=PAGES.tasks;PAGES.tasks=function(){let h=o.apply(this,arguments);try{h=h.replace(/<p>لديك (\d+) مفتوحة((?: · \d+ (?:متأخرة|اليوم))*)/,(m,a,rest)=>`<p>مهامك المفتوحة: ${a}`+rest.replace(/ · (\d+) متأخرة/,' · المتأخرة منها: $1').replace(/ · (\d+) اليوم/,' · المستحقة اليوم: $1'))}catch(x){}return h}}
+{const o=PAGES.tasks;PAGES.tasks=function(){let h=o.apply(this,arguments);try{h=h.replace(/<p>لديك (\d+) مفتوحة((?: · \d+ (?:متأخرة|اليوم))*)/,(m,a,rest)=>`<p>مهامك المفتوحة: ${a}`+rest.replace(/ · (\d+) متأخرة/,' · المتأخرة منها: $1').replace(/ · (\d+) اليوم/,' · المستحقة اليوم: $1'));h=h.replace(/(مهامك المفتوحة: \d+ · (?:<[^>]+>)?)(\d+) متأخرة/,'$1المتأخرة منها: $2').replace(/(مهامك المفتوحة: \d+ · (?:<[^>]+>)?)(\d+) اليوم/,'$1المستحقة اليوم: $2')}catch(x){}return h}}
 {const o=tabs35;tabs35=function(){let h=o.apply(this,arguments);try{let n=0;try{n=agenda(S.me).late.length}catch(e){}if(n)h=h.replace(/(<div class="ta35"><span class="mini">)[^<]*(<\/span>)/,`$1كل المتأخر عليك: ${n} <small style="opacity:.8">(مهام وخطوات إجراءات ومتابعات)</small>$2`)}catch(x){}return h}}
 /*FUSHA-ON*/
 
