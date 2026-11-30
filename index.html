@@ -1464,6 +1464,19 @@ tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through
 .en73{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#FAFBFA}
 .en73l{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
 th.n73,td.n73{width:36px;text-align:center}
+/* v74 · رجوع · بطاقة الموظف في الإجراء */
+.bk74{margin:-4px 0 8px}
+.bk74 .lnk{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:3px 0;font:inherit;font-size:13.5px;color:var(--br);cursor:pointer;font-weight:600}
+.bk74 .lnk:hover{text-decoration:underline}
+.ec74{padding:16px 18px;margin-bottom:16px}
+.ec74h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ec74h .av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.ec74h b{font-size:16px;display:block}.ec74h small{font-size:12.5px;color:var(--mute)}
+.ec74g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
+.kv74{background:#F7F8F7;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kv74 small{font-size:11.5px;color:var(--mute)}
+.kv74>span{font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kv74 b{font-weight:600}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3748,7 +3761,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130210015';
+const APPV18='20261201015025';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6965,6 +6978,33 @@ const EN73={all:'الكل',sa:'السعوديون',fo:'غير السعوديين
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="en73:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ui.en73=b.dataset.act.split(':')[1];render()},true);
 /* بعد ترتيب الجدول بالضغط على عنوان عمود: يبقى الترقيم 1، 2، 3… */
 document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('thead th');if(!th||!th.closest('table')||!th.closest('table').querySelector('td.n73'))return;setTimeout(()=>{let i=0;th.closest('table').querySelectorAll('tbody tr').forEach(tr=>{const c=tr.querySelector('td.n73');if(c)c.textContent=++i})},0)},false);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v74 · زر «رجوع» إلى الصفحة السابقة · بطاقة بيانات الموظف أو السيارة في صفحة الإجراء ===================== */
+let HIST74=[];let BACK74=false;
+const rk74=()=>view.route+(view.params&&view.params.id!=null?'-'+view.params.id:'');
+{const o=go;go=function(r){try{const cur=rk74();if(!BACK74&&String(r)!==cur&&S.loaded){HIST74.push(cur);if(HIST74.length>30)HIST74.shift()}}catch(e){}return o.apply(this,arguments)}}
+function lab74(k){const m=String(k).match(/^([a-z0-9]+)-(\d+)$/);
+ if(m){const [,r,id]=m;if(r==='emp'){const e=S.employees.find(x=>x.id==id);return e?e.name:'ملف الموظف'}if(r==='veh'){const v=S.vehicles.find(x=>x.id==id);return v?'السيارة '+v.l+' '+v.n:'ملف السيارة'}
+  if(r==='proc'){const p=S.procs.find(x=>x.id==id);return p?String(p.title).split('·')[0].trim():'الإجراء'}if(r==='task')return 'المهمة';if(r==='client'){const c=(S.clients||[]).find(x=>x.id==id);return c?c.name:'العميل'}return (CR[r]||['الصفحة السابقة']).slice(-1)[0]}
+ if(k==='dash')return 'الرئيسية';const c=CR[k];if(c&&c.length)return c[c.length-1];const n=(NAV[S.me]||[]).find(x=>Array.isArray(x)&&x[2]===k);return n?(typeof n[1]==='function'?n[1]():n[1]):'الصفحة السابقة'}
+function back74(){let k=HIST74.pop();while(k&&k===rk74())k=HIST74.pop();if(!k){BACK74=true;try{go('dash')}finally{BACK74=false}return}BACK74=true;try{go(k)}finally{BACK74=false}}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="back74"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();back74()},true);
+/* يظهر الزر أعلى كل صفحة لها صفحة سابقة */
+{const o=render;render=function(){const r=o.apply(this,arguments);try{const m=document.getElementById('main');if(!m)return r;const prev=[...HIST74].reverse().find(k=>k!==rk74());if(!prev||view.route==='dash')return r;
+ const old=m.querySelector('.bk71');const html=`<div class="bk74"><button class="lnk" data-act="back74" title="رجوع إلى الصفحة السابقة">${ic('right',15)}رجوع إلى «${esc(lab74(prev))}»</button></div>`;
+ if(old)old.outerHTML=html;else m.insertAdjacentHTML('afterbegin',html)}catch(x){console.warn('v74 back',x)}return r}}
+/* بطاقة الموظف / السيارة في صفحة الإجراء */
+const d74=(d,k)=>{if(!d)return `<span class="mini">غير مسجل</span>`;if(d==='none')return pill('لا يوجد','exp',0);const n=days(d);return `<b>${esc(d)}</b> ${n<0?pill('منتهٍ','exp',0):n<=(typeof win56==='function'&&k?win56(k):30)?pill('قريب','soon',0):pill('ساري','ok',0)}`};
+const kv74=(l,v,ltr)=>`<div class="kv74"><small>${l}</small><span ${ltr?'dir="ltr"':''}>${v}</span></div>`;
+function empCard74(e){const r=(RAW.Employees||[]).find(x=>x.id===e.id)||{};const id=String(r.IdNo||(e._d&&e._d.iq&&e._d.iq.DocNo)||'');const pp=e._d&&e._d.pp&&e._d.pp.DocNo;const ce=iso2(r.ContractEnd);
+ return `<section class="card ec74"><div class="ec74h"><span class="av" style="background:${e.c}">${esc(e.name[0])}</span><div style="flex:1;min-width:0"><b>${esc(e.name)}</b><small>${esc(e.job||'')}${e.co?' · '+esc(e.co):''}</small></div><button class="btn sm" data-go="emp-${e.id}">${ic('user',14)}ملف الموظف</button></div>
+ <div class="ec74g">${kv74(e.saudi?'رقم الهوية':'رقم الإقامة',id?`<b>${esc(id)}</b>`:'<span class="mini">غير مسجل</span>',1)}${kv74('الجنسية',esc(e.nat||'—'))}${e.saudi?'':kv74('الإقامة',d74(e.iq,'iq'))}${e.saudi?'':kv74('رخصة العمل',d74(e.wp,'wp'))}${e.saudi?'':kv74('الجواز',d74(e.pp,'pp')+(pp?`<small class="mini" dir="ltr"> ${esc(pp)}</small>`:''))}${kv74('العقد (قوى)',d74(ce,'ce'))}${kv74('التأمين الطبي',d74(e.med,'med'))}${kv74('تاريخ المباشرة',e.start?`<b>${esc(e.start)}</b>`:'<span class="mini">غير مسجل</span>')}${kv74('الجوال',e.phone?`<b>${esc(e.phone)}</b>`:'<span class="mini">غير مسجل</span>',1)}${kv74('الموقع',e.loc==='خارج'?pill('خارج المملكة','vio',0):'داخل المملكة')}</div></section>`}
+function vehCard74(v){return `<section class="card ec74"><div class="ec74h"><span class="av" style="background:#4E5C56">${ic('car',18,'#fff')}</span><div style="flex:1;min-width:0"><b>${esc(v.l+' '+v.n)}</b><small>${esc([v.m,v.t].filter(Boolean).join(' · '))}${v.co?' · '+esc(v.co):''}</small></div><button class="btn sm" data-go="veh-${v.id}">${ic('car',14)}ملف السيارة</button></div>
+ <div class="ec74g">${kv74('الاستمارة',d74(v.reg,'reg'))}${kv74('الفحص الدوري',d74(v.insp,'insp'))}${kv74('التأمين',esc(v.ins||'—'))}${v.op!==''?kv74('كرت التشغيل',d74(v.op,'op')):''}${kv74('المستخدم',esc(v.user||'—'))}${kv74('التفويض',v.auth?d74(v.auth,'auth'):'<span class="mini">غير مسجل</span>')}</div></section>`}
+{const o=PAGES.proc;PAGES.proc=function(prm){let h=o.apply(this,arguments);try{const p=S.procs.find(x=>x.id==prm.id);if(!p||/ليس لديك صلاحية|ما عندك صلاحية/.test(h))return h;
+ const e=p.emp!=null?S.employees.find(x=>x.id==p.emp):null;const v=!e&&p.veh!=null?S.vehicles.find(x=>x.id==p.veh):null;if(!e&&!v)return h;return tplIns19(h,'.ph',e?empCard74(e):vehCard74(v))}catch(x){console.warn('v74 card',x);return h}}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
