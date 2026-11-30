@@ -1460,6 +1460,10 @@ tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through
 .st71t b{font-size:14.5px}.st71t small{font-size:12px;color:var(--mute)}
 .bk71{margin:-4px 0 8px}
 .bk71 .lnk{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:2px 0;font:inherit;font-size:13px;color:var(--br);cursor:pointer;font-weight:600}
+/* v73 · الموظفين */
+.en73{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#FAFBFA}
+.en73l{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+th.n73,td.n73{width:36px;text-align:center}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3744,7 +3748,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130171816';
+const APPV18='20261130210015';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6944,6 +6948,25 @@ function fix72(root){if(!root||!root.querySelectorAll)return;const els=root.matc
 {const o=tabs35;tabs35=function(){let h=o.apply(this,arguments);try{let n=0;try{n=agenda(S.me).late.length}catch(e){}if(n)h=h.replace(/(<div class="ta35"><span class="mini">)[^<]*(<\/span>)/,`$1كل المتأخر عليك: ${n} <small style="opacity:.8">(مهام وخطوات إجراءات ومتابعات)</small>$2`)}catch(x){}return h}}
 /*FUSHA-ON*/
 
+/*FUSHA-OFF*/
+/* ===================== v73 · الموظفين: السعوديون أولاً ثم غير السعوديين · فلتر الجنسية · ترقيم تسلسلي ===================== */
+const EN73={all:'الكل',sa:'السعوديون',fo:'غير السعوديين'};
+{const o=PAGES.employees;PAGES.employees=function(prm){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return o.apply(this,arguments);if(ui.ee19==='end')return o.apply(this,arguments);
+ const f=EN73[ui.en73]?ui.en73:'all';const all=visEmp();const nS=all.filter(e=>e.saudi).length,nF=all.length-nS;
+ const E0=S.employees;const sa=E0.filter(e=>e.saudi),fo=E0.filter(e=>!e.saudi);S.employees=f==='sa'?sa:f==='fo'?fo:sa.concat(fo);
+ let h;try{h=o.apply(this,arguments)}finally{S.employees=E0}
+ try{if(/ليس لديك صلاحية|ما عندك صلاحية/.test(h))return h;const t=document.createElement('template');t.innerHTML=h;
+  const seg=`<div class="en73" role="group" aria-label="تصفية حسب الجنسية"><span class="en73l">${ic('filter' in P?'filter':'users',15)}الجنسية:</span>${[['all',all.length],['sa',nS],['fo',nF]].map(([k,n])=>`<button class="chip ${f===k?'on':''}" data-act="en73:${k}" aria-pressed="${f===k}">${EN73[k]} <span class="c">${n}</span></button>`).join('')}</div>`;
+  const tb=t.content.querySelector('.tbl table');const sec=tb&&tb.closest('section');
+  if(sec){const bar=sec.firstElementChild;if(bar&&bar.querySelector('.chip'))bar.insertAdjacentHTML('beforebegin',seg);else sec.insertAdjacentHTML('afterbegin',seg)}
+  if(tb){const hr=tb.querySelector('thead tr');if(hr)hr.insertAdjacentHTML('afterbegin','<th class="n73">#</th>');let i=0;tb.querySelectorAll('tbody tr').forEach(tr=>{i++;tr.insertAdjacentHTML('afterbegin',`<td class="sq18 n73">${i}</td>`)})}
+  const p=t.content.querySelector('.ph p');if(p&&f!=='all')p.textContent=`${EN73[f]}: ${f==='sa'?nS:nF} من ${all.length}`;
+  return t.innerHTML}catch(x){console.warn('v73',x);return h}}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="en73:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ui.en73=b.dataset.act.split(':')[1];render()},true);
+/* بعد ترتيب الجدول بالضغط على عنوان عمود: يبقى الترقيم 1، 2، 3… */
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('thead th');if(!th||!th.closest('table')||!th.closest('table').querySelector('td.n73'))return;setTimeout(()=>{let i=0;th.closest('table').querySelectorAll('tbody tr').forEach(tr=>{const c=tr.querySelector('td.n73');if(c)c.textContent=++i})},0)},false);
+/*FUSHA-ON*/
+
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
 var PRESR50=false;
@@ -7042,6 +7065,14 @@ try{if(!P.eye)P.eye="<path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/
  finally{RAW.Accounts=A0}return h}}
 /* روابط المنصات الحكومية: حساب الشركة المختارة أولاً */
 {const o=gov36;gov36=function(){const A0=RAW.Accounts||[];const C=CUR44();const H0=HRS44()[0];let r;try{RAW.Accounts=A0.slice().sort((a,b)=>(String(b.Company||H0).trim()===C)-(String(a.Company||H0).trim()===C));r=o.apply(this,arguments)}finally{RAW.Accounts=A0}return r}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v73z · الصفحة لا ترجع لأعلى عند الضغط على تبويب أو فلتر داخل نفس الصفحة ===================== */
+{let last='';const o=render;render=function(){const key=view.route+':'+JSON.stringify(view.params||{});const same=key===last;let ms=0,ws=0;
+ if(same){const m=document.getElementById('main');ms=m?m.scrollTop:0;ws=window.scrollY||document.documentElement.scrollTop||0}
+ const r=o.apply(this,arguments);last=key;
+ if(same&&(ms||ws)){const m=document.getElementById('main');if(m&&ms)m.scrollTop=ms;if(ws)window.scrollTo(0,ws)}return r}}
 /*FUSHA-ON*/
 
 /* ===================== boot ===================== */
