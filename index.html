@@ -3678,7 +3678,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130144457';
+const APPV18='20261130145953';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6640,6 +6640,7 @@ const dd65=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+'
  t.content.querySelectorAll('.tg22').forEach(b=>{const m=b.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const sv=b.querySelector('svg');b.textContent='';if(sv)b.appendChild(sv);b.appendChild(document.createTextNode(`الإجراء جارٍ: الخطوة ${m[1]} من ${m[2]}`))});
  t.content.querySelectorAll('.fl22 .mini').forEach(x=>{if(/القريب\s*=/.test(x.textContent))x.textContent='القريب: خلال'});
  return t.innerHTML}catch(x){console.warn('v65 exp',x);return h}}}
+try{if(!COT30.includes('شهادة تسجيل علامة تجارية'))COT30.push('شهادة تسجيل علامة تجارية')}catch(e){}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
