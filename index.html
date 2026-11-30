@@ -3761,7 +3761,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201020157';
+const APPV18='20261201021713';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5740,7 +5740,7 @@ function install38(){if(BIP38){BIP38.prompt();BIP38.userChoice.then(r=>{if(r&&r.
  <div class="${ios?'on':''}"><b>آيفون (Safari)</b><ol><li>افتح رابط المنصة في متصفح Safari</li><li>اضغط زر المشاركة <span class="kb38">⬆︎</span> أسفل الشاشة</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»</li></ol></div>
  <div class="${ios?'':'on'}"><b>أندرويد (Chrome)</b><ol><li>افتح رابط المنصة في Chrome</li><li>اضغط القائمة <span class="kb38">⋮</span> أعلى الشاشة</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li></ol></div>
  <div class="mini">بعدها تظهر أيقونة «منصة رشيد» على الشاشة وتفتح المنصة مباشرة دون شريط المتصفح.</div></div><div class="mf"><button class="btn pri" data-act="closeov">تم</button></div>`)}
-{const o=side;side=function(){const h=o.apply(this,arguments);if(STANDALONE38())return h;return h.replace('<button class="nav" data-act="reload"',`<button class="nav nv35t" data-act="ins38">${ic('upl',19)}<span>ثبّت المنصة على الجوال</span></button><button class="nav" data-act="reload"`)}}
+{const o=side;side=function(){const h=o.apply(this,arguments);if(STANDALONE38())return h;return h.replace('<button class="nav" data-act="reload"',`<button class="nav nv35t" data-act="ins38">${ic('upl',19)}<span>تثبيت المنصة على الجوال</span></button><button class="nav" data-act="reload"`)}}
 
 /* ---------- الأزرار ---------- */
 window.addEventListener('click',e=>{const el=e.target.closest('[data-act^="mt38"],[data-act^="emp38p:"],[data-act="mr38now"],[data-act="ins38"],#idle38 .btn');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
@@ -6907,7 +6907,7 @@ const MAP71={home:'dash',fortasks:'tasks',obl:'codocs'};
  const hide=new Set(['home','obl'].concat(R.slice(1),SET71));
  NAV[me]=keep.filter(n=>!(Array.isArray(n)&&hide.has(n[2]))).map(n=>{if(!Array.isArray(n))return n;if(n[2]==='dash')return ['home','الرئيسية',n[2],n[3],n[4]];if(n[2]===entry)return ['chart','التقارير',n[2]];return n});
  let h;try{h=o.apply(this,arguments)}finally{NAV[me]=keep}
- try{h=h.replace(/<button class="nav nv35t" data-act="ins38">[\s\S]*?<\/button>/,'');
+ try{
   const r=view.route;const tgt=MAP71[r]||(R.includes(r)?entry:SET71.includes(r)?'set71':null);
   if(tgt&&tgt!==r)h=h.replace(new RegExp(`class="nav\\s*" data-go="${tgt}"`),`class="nav on" data-go="${tgt}"`)}catch(x){}
  return h}}
@@ -6927,7 +6927,7 @@ REP71.forEach(k=>{const o=PAGES[k];if(!o)return;PAGES[k]=function(){const h=o.ap
 PAGES.set71=function(){const L=setR71();const ins=typeof STANDALONE38==='function'&&!STANDALONE38();
  const card=(k,i,t,d,attr)=>`<button type="button" class="st71" ${attr}><span class="st71i">${ic(i,19,'var(--br)')}</span><span class="st71t"><b>${esc(t)}</b><small>${esc(d||'')}</small></span></button>`;
  return `<div class="ph"><div><h1>الإعدادات</h1><p>كل الإعدادات والمراجعة في مكان واحد</p></div></div>
- <div class="st71w">${L.map(k=>{const n=navIt71(k);return card(k,n[0],lab71(n),SETD71[k],`data-go="${k}"`)}).join('')}${ins?card('ins','upl','ثبّت المنصة على الجوال','أيقونة على الشاشة الرئيسية','data-act="ins38"'):''}</div>`};
+ <div class="st71w">${L.map(k=>{const n=navIt71(k);return card(k,n[0],lab71(n),SETD71[k],`data-go="${k}"`)}).join('')}${ins?card('ins','upl','تثبيت المنصة على الجوال','أيقونة على الشاشة الرئيسية','data-act="ins38"'):''}</div>`};
 /* صفحات الإعدادات: رجوع إلى «الإعدادات» */
 SET71.forEach(k=>{const o=PAGES[k];if(!o)return;PAGES[k]=function(){const h=o.apply(this,arguments);try{if(!navIt71(k))return h;return `<div class="bk71"><button class="lnk" data-go="set71">${ic('right',14)}الإعدادات</button></div>`+h}catch(x){return h}}});
 /*FUSHA-ON*/
