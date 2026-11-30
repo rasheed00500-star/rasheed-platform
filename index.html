@@ -1341,6 +1341,12 @@ tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through
 .tr60cnt{background:#C23B32;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-inline-start:6px;line-height:18px}
 .tr60bar{display:flex;justify-content:flex-end;margin-bottom:-6px}
 @media (max-width:640px){.tr60row{padding:6px 14px 14px}.tr60p{margin:4px 14px 14px}.tr60n{margin:0 14px 14px}}
+
+/* v61 */
+.fm61{flex-wrap:wrap;row-gap:6px}
+.li.cx61{background:#FAFAF7}
+.li.cx61 b{color:var(--mute)}
+.tr61n{background:#FDECEA;color:#C23B32;border-radius:9px;font-size:11.5px;font-weight:700;padding:0 7px;margin-inline-start:4px;line-height:19px}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3625,7 +3631,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130123042';
+const APPV18='20261130131708';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6082,7 +6088,7 @@ async function lvSet47(id,st){const l=S.leaves.find(q=>q.id==id);if(!l)return;if
 
 /* ===================== v54 · تعديل وإلغاء الإنذارات والسلف ===================== */
 /*FUSHA-OFF*/
-const CXR54=['صدر بالخطأ','تم التظلم وقُبل','بيانات غير صحيحة','أخرى'];
+const CXR54=['صدر بالخطأ','تجربة','تم التظلم وقُبل','بيانات غير صحيحة','أخرى'];
 const det54=r=>{try{return JSON.parse(r.Details||'{}')||{}}catch(e){return {}}};
 /* الإنذار الملغى لا يُحسب في أي مكان (العدد، درجة الإنذار التالي، ملف الموظف) */
 const warnRowsAll54=warnRows;
@@ -6092,7 +6098,7 @@ warnRows=function(){return warnAll54().filter(w=>!w.cx)};
 /* السلفة الملغاة */
 AST['ملغي']=['ملغاة','gray'];
 {const o=advRows;advRows=function(){return o.apply(this,arguments).map(a=>{const r=(RAW.Requests||[]).find(q=>q.id===a.id);const d=r?det54(r):{};if(d.cancelled)a.cx=d.cancelled;return a})}}
-const cxTxt54=c=>`أُلغي بواسطة ${esc(c.by||'')} · ${esc(c.on||'')}${c.reason?' · السبب: '+esc(c.reason):''}`;
+const cxTxt54=c=>`أُلغي بواسطة ${esc(c.by||'')} · ${esc(c.on||'')}${c.reason?' · السبب: '+esc(c.reason):''}${c.hide?' · حُذف من سجل الموظف':''}`;
 const canEd54=()=>S.me==='r'||S.me==='s';
 /* أزرار التعديل والإلغاء + الصفوف الملغاة في جدول «النماذج والخطابات» */
 {const o=PAGES.forms;PAGES.forms=function(){const h=o.apply(this,arguments);try{if(!canEd54())return h;const tab=ui.ft||'adv';const t=document.createElement('template');t.innerHTML=h;
@@ -6133,14 +6139,16 @@ function cxModal54(kind,id){const isW=kind==='w';const it=isW?warnAll54().find(q
  modal(`<div class="mh"><b>${isW?'إلغاء الإنذار · '+esc(it.no||''):'إلغاء السلفة'}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
  <div class="cxb54">سيُلغى ${what}.<br>${isW?'يبقى في السجل باللون الرمادي ولا يُحسب في عدد الإنذارات ولا في درجة الإنذار التالي.':'تتوقف أقساطها من رسالة الرواتب لأيهم، وتبقى في السجل باللون الرمادي.'}</div>
  <div class="mini" style="font-weight:600;margin:14px 2px 6px">سبب الإلغاء</div><div style="display:flex;gap:6px;flex-wrap:wrap">${CXR54.map((r,i)=>`<label class="pk"><input type="radio" name="cx54r" value="${r}" ${i===0?'checked':''}><span style="padding:7px 10px"><b style="font-size:12.5px">${r}</b></span></label>`).join('')}</div>
- <input id="cx54o" class="inp" style="margin-top:8px;display:none" placeholder="اكتب السبب"></div>
+ <input id="cx54o" class="inp" style="margin-top:8px;display:none" placeholder="اكتب السبب">
+ <div class="mini" style="font-weight:600;margin:14px 2px 6px">في ملف الموظف</div><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="pk"><input type="radio" name="cx54h" value="0" checked><span style="padding:7px 10px"><b style="font-size:12.5px">يبقى ظاهراً باللون الرمادي «ملغى»</b></span></label><label class="pk"><input type="radio" name="cx54h" value="1"><span style="padding:7px 10px"><b style="font-size:12.5px">يُحذف من ملف الموظف</b></span></label></div>
+ <div class="mini" style="margin:6px 2px 0">في الحالتين لا يُحسب، ويبقى أثره في صفحة «النماذج والخطابات» وسجل التعديلات.</div></div>
  <div class="mf"><button class="btn danger54" data-act="cxok54:${kind}:${id}">تأكيد الإلغاء</button><button class="btn" data-act="closeov">رجوع</button></div>`)}
 document.addEventListener('change',e=>{if(e.target.name==='cx54r'){const o=document.getElementById('cx54o');if(o){o.style.display=e.target.value==='أخرى'?'':'none';if(e.target.value==='أخرى')o.focus()}}},true);
 window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="we54:"],[data-act^="wc54:"],[data-act^="ae54:"],[data-act^="ac54:"],[data-act^="cxok54:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(!canEd54())return;
  const p=b.dataset.act.split(':');const k=p[0],id=+p[p.length-1];
  if(k==='we54'){warnEdit54(id);return}if(k==='ae54'){advEdit54(id);return}if(k==='wc54'){cxModal54('w',id);return}if(k==='ac54'){cxModal54('a',id);return}
  if(k==='cxok54'){const kind=p[1];let reason=(document.querySelector('input[name=cx54r]:checked')||{}).value||'';if(reason==='أخرى'){const o=((document.getElementById('cx54o')||{}).value||'').trim();if(!o){toast('اكتب سبب الإلغاء');return}reason=o}
-  const cx={by:PEOPLE[S.me].name,on:fmt(new Date()),at:new Date().toISOString(),reason};
+  const cx={by:PEOPLE[S.me].name,on:fmt(new Date()),at:new Date().toISOString(),reason,hide:(document.querySelector('input[name=cx54h]:checked')||{}).value==='1'};
   if(kind==='w'){const r=(RAW.LettersLog||[]).find(q=>q.id==id);if(!r)return;const d=det54(r);d.cancelled=cx;const f={Details:JSON.stringify(d)};
    act(async()=>{await spPatch('LettersLog',r.id,f,{label:'إلغاء '+(r.Title||'إنذار')});r.Details=f.Details;if(S.me!=='r')await notify('رشيد',`ألغت ${PEOPLE[S.me].name} ${r.LetterType||'إنذاراً'} · ${r.EmployeeName}`,'السبب: '+reason,'forms','alert');closeModal();ui.ft='warn'},'تم إلغاء الإنذار')}
   else{const r=(RAW.Requests||[]).find(q=>q.id==id);if(!r)return;const d=det54(r);d.cancelled=cx;d.prevStatus=r.Status;const f={Status:'ملغي',Details:JSON.stringify(d)};
@@ -6304,6 +6312,31 @@ try{G26.unshift([/شبراوي/,null,{w:'واتساب',s:['أرسل الرسال
  [/منصة لوجستي/,null,{w:'منصة لوجستي',s:['ادخل منصة لوجستي (وزارة النقل) بحساب المنشأة','اختر السائق وأصدر الخطاب أو البطاقة','حمّل الملف وارفعه في ملف السائق'],t:'بطاقة السائق سنوية · لازم تكون سارية طول ما هو يقود سيارة نقل'}],
  [/تحديث تاريخ بطاقة السائق/,null,{w:'المنصة',s:['اختر التاريخ الجديد','اضغط «حدّث في المنصة»','بعدها «تمّت الخطوة»'],t:''}])}catch(e){}
 {const o=upd21;upd21=function(p,cur){try{const t=cur&&cur.t||'';if(/تحديث تاريخ بطاقة السائق/.test(t)){const e=p.emp?S.employees.find(x=>x.id===p.emp):null;if(e){const old=isD60(e.dc)?e.dc:'';return{kind:'emp',id:e.id,k:'dc',lab:'بطاقة السائق',old,def:addY21(old,1)}}}}catch(x){}return o.apply(this,arguments)}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v61 · إلغاء الإنذار والسلفة من ملف الموظف · أنواع وثائق الشركة · زر «النقل والتراخيص» ===================== */
+/* ملف الموظف ← «النماذج والخطابات»: تعديل وإلغاء · والملغى يظهر رمادياً (إلا إذا اختير حذفه من ملف الموظف) */
+{const o=PAGES.emp;PAGES.emp=function(prm){const h=o.apply(this,arguments);try{if(S.me==='k'||/ليس لديك صلاحية|ما عندك صلاحية/.test(h))return h;const e=S.employees.find(x=>x.id==prm.id);if(!e)return h;
+ const t=document.createElement('template');t.innerHTML=h;const sec=[...t.content.querySelectorAll('section.card')].find(s=>{const x=s.querySelector('.ch h3');return x&&x.textContent.trim()==='النماذج والخطابات'});if(!sec)return h;
+ const B=(lab,icn,act,cls)=>`<button class="btn sm ${cls||''}" data-act="${act}">${ic(icn,14)}${lab}</button>`;const can=canEd54();
+ if(can){sec.querySelectorAll('[data-act^="warnprint:"]').forEach(b=>{const id=b.dataset.act.split(':')[1];b.insertAdjacentHTML('afterend',' '+B('تعديل','edit',`we54:${id}`)+' '+B('إلغاء','x',`wc54:${id}`,'dg54'));b.parentElement.classList.add('fm61')});
+  sec.querySelectorAll('[data-act^="advprint:"]').forEach(b=>{const id=+b.dataset.act.split(':')[1];const a=advRows().find(q=>q.id===id);if(!a||a.cx||a.status==='ملغي'||a.status==='مكتمل')return;b.insertAdjacentHTML('afterend',' '+B('تعديل','edit',`ae54:${id}`)+' '+B('إلغاء','x',`ac54:${id}`,'dg54'));b.parentElement.classList.add('fm61')})}
+ /* السلف الملغاة: رمادي أو حذف */
+ sec.querySelectorAll('[data-act^="advprint:"]').forEach(b=>{const id=+b.dataset.act.split(':')[1];const a=advRows().find(q=>q.id===id);if(!a||!(a.cx||a.status==='ملغي'))return;const row=b.closest('.li');if(!row)return;if(a.cx&&a.cx.hide){row.remove();return}
+  row.classList.add('cx61');const m=row.querySelector('.mini');if(m&&a.cx)m.insertAdjacentHTML('afterend',`<div class="mini">${cxTxt54(a.cx)}</div>`);const p=row.querySelector('.pill');if(p)p.outerHTML=pill('ملغاة','gray',0);b.remove()});
+ /* الإنذارات الملغاة */
+ const cx=warnAll54().filter(w=>w.cx&&!w.cx.hide&&w.emp===e.name);
+ if(cx.length){const html=cx.map(w=>`<div class="li cx61" style="padding:10px 20px">${ic('alert',16,'var(--mute)')}<div style="flex:1"><b style="font-size:13.5px;font-weight:600">${esc(w.level)} ${pill('ملغى','gray',0)}</b><div class="mini">${esc(w.reason)} · ${w.date}</div><div class="mini">${cxTxt54(w.cx)}</div></div></div>`).join('');
+  sec.querySelectorAll('.empty').forEach(x=>x.remove());const rows=sec.querySelectorAll('.li');if(rows.length)rows[rows.length-1].insertAdjacentHTML('afterend',html);else sec.insertAdjacentHTML('beforeend',html)}
+ {const na=advRows().filter(a=>a.emp===e.name&&!a.cx&&a.status!=='ملغي').length,nw=warnRows().filter(w=>w.emp===e.name).length;const s=sec.querySelector('.ch .s');
+  if(s)s.textContent=`${na===0?'لا توجد سلف':na===1?'سلفة واحدة':na===2?'سلفتان':na<=10?na+' سلف':na+' سلفة'} · ${nw===0?'لا توجد إنذارات':nw===1?'إنذار واحد':nw===2?'إنذاران':nw<=10?nw+' إنذارات':nw+' إنذاراً'}`}
+ return t.innerHTML}catch(x){console.warn('v61 emp',x);return h}}}
+/* أنواع وثائق الشركة */
+try{['النظام الأساس','شهادة تسجيل الاستثمار','شهادة ضريبة القيمة المضافة','عقد إيجار المقر'].forEach(x=>{if(!COT30.includes(x))COT30.push(x)})}catch(e){}
+/* زر «النقل والتراخيص» بنفس شكل أزرار صفحة السيارات */
+{const o=PAGES.vehicles;PAGES.vehicles=function(){let h=o.apply(this,arguments);try{h=h.replace(/<button class="btn sm tr60go" data-go="transport">[\s\S]*?<\/button>/,()=>{const n=issues60().length;return `<button class="btn tr60go" data-go="transport">${ic('idc',16)}النقل والتراخيص${n?`<span class="tr61n">${n}</span>`:''}</button>`})}catch(x){}return h}}
+try{PAGEI.transport='idc'}catch(e){}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
