@@ -1383,6 +1383,17 @@ tr.cx54 td{color:#9AA39E}tr.cx54 td b{color:#8E9893;text-decoration:line-through
 .th64c b{font-size:14px}
 .th64c small{font-size:12px;color:var(--mute)}
 .pres50bar .btn{margin-inline-start:6px}
+/* v65 */
+.hd64{display:flex;align-items:center;gap:12px;width:100%;padding:14px 20px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.hd64>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hd64 b{font-size:14px}.hd64 small{font-size:12px;color:var(--mute)}
+.hd64 .sw50{flex:none}
+.fc64{display:flex;align-items:center;gap:6px;margin:2px 10px 6px 10px;padding:6px 10px;border-radius:10px;background:var(--brT);color:var(--br);font-size:12.5px}
+.fc64>span{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.fc64 b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc64 .ib{width:24px;height:24px;border-radius:7px}
+.hd64.on .sw50{background:var(--br,#17694A)}.hd64.on .sw50:after{inset-inline-start:20px}
+.modal .th64w{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3667,7 +3678,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261130142641';
+const APPV18='20261130144457';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6501,7 +6512,7 @@ try{GRP35.forEach(g=>{const i=g[1].indexOf('fixdates');if(i>=0)g[1].splice(i,1)}
 try{if(!P.pal)P.pal="<path d='M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4Z'/><circle cx='7.5' cy='11' r='1.2'/><circle cx='10.5' cy='7' r='1.2'/><circle cx='15.5' cy='8' r='1.2'/>"}catch(e){}
 
 /* ---------- 1) إزالة زر الشركة من الشريط العلوي ---------- */
-{const o=topbar;topbar=function(){let h=o.apply(this,arguments);try{h=h.replace(/<button class="co44"[\s\S]*?<\/button>/,'')}catch(e){}return h}}
+{const o=topbar;topbar=function(){let h=o.apply(this,arguments);try{h=h.replace(/<button class="co44"[\s\S]*?<\/button>/,'');h=h.replace('<button class="ib" data-act="notif"',`<button class="ib th64b" data-act="th64m" aria-label="لون المنصة" title="لون المنصة">${ic('pal',19)}</button><button class="ib" data-act="notif"`)}catch(e){}return h}}
 
 /* ---------- 2) «الشركات» في القائمة ---------- */
 PPL50().forEach(u=>{const N=NAV[u];if(!N||N.some(n=>Array.isArray(n)&&n[2]==='cos64'))return;const i=N.findIndex(n=>Array.isArray(n)&&n[2]==='msgs');N.splice(i>=0?i+1:N.length,0,['bldg','الشركات','cos64'])});
@@ -6509,11 +6520,18 @@ try{if(!TOP35.includes('cos64')){const i=TOP35.indexOf('msgs');TOP35.splice(i>=0
 try{(NAV.r||[]).forEach(n=>{if(Array.isArray(n)&&n[2]==='companies')n[1]='بيانات الشركات'})}catch(e){}
 try{Object.assign(CR,{cos64:['الشركات'],theme64:['لون المنصة']});Object.assign(PAGEI,{cos64:'bldg',theme64:'pal'});Object.assign(SECT,{cos64:'g',theme64:'a'})}catch(e){}
 const cosCan64=()=>S.realMe==='r'||S.realMe==='k';
-/* شيخة: يظهر لها «الشركات» فقط إذا صار عندنا أكثر من شركة */
-{const o=side;side=function(){let h=o.apply(this,arguments);try{if(S.me==='s'&&HRS44().length<2)h=h.replace(/<button class="nav[^"]*" data-go="cos64">[\s\S]*?<\/button>/,'')
+/* إخفاء الشركات من القائمة الجانبية (رشيد وخالد) · تظهر فقط الشركة المفتوحة من صفحة «الشركات» */
+const RT64={hr:['fortasks','employees','expiry','fixdates','vehicles','transport','codocs','obl','leaves','forms','missing','docs'],ark:['arkan','helpers'],cl:['external','clients','services','svctpl','transferred']};
+function hideOn64(){if(!cosCan64()||S.me!==S.realMe)return false;let v=null;try{v=localStorage.getItem('hide64')}catch(e){}if(v==null){const sv=SET10&&SET10.hide64&&SET10.hide64[S.realMe];return sv==null?true:!!sv}return v==='1'}
+function foc64(){let t='';try{t=localStorage.getItem('foc64')||''}catch(e){}if(!t)return null;if(HRS44().includes(t))return {n:t,g:'hr'};if(t==='أركان')return {n:t,g:'ark'};if((RAW.Clients||[]).some(c=>String(c.Title||'').trim()===t))return {n:t,g:'cl'};return null}
+{const o=side;side=function(){const me=S.me;const keep=NAV[me];const hide=hideOn64()&&!(typeof presOn50==='function'&&presOn50());const F=hide?foc64():null;
+ if(hide){const allow=F?RT64[F.g]:[];const all=[].concat(RT64.hr,RT64.ark,RT64.cl);NAV[me]=keep.filter(n=>!(Array.isArray(n)&&all.includes(n[2])&&!allow.includes(n[2])))}
+ let h;try{h=o.apply(this,arguments)}finally{NAV[me]=keep}
+ try{if(S.me==='s'&&HRS44().length<2)h=h.replace(/<button class="nav[^"]*" data-go="cos64">[\s\S]*?<\/button>/,'');
+  if(hide&&F){const lab=F.g==='cl'?'العملاء · '+F.n:F.n;if(F.g!=='hr')h=h.split('>أركان والعملاء<').join('>'+esc(lab)+'<');
+   h=h.replace(/(<button class="nav[^"]*" data-go="cos64">[\s\S]*?<\/button>)/,`$1<div class="fc64"><span>${ic('bldg',14)}<small>المفتوحة:</small><b>${esc(F.n)}</b></span><button class="ib" data-act="foc64x" aria-label="إغلاق الشركة المفتوحة" title="إغلاق">${ic('x',13)}</button></div>`)}
   /* أثناء العرض: عنوان مجموعة «أركان والعملاء» يطابق المعروض */
   if(typeof presOn50==='function'&&presOn50()){const k=presKind50();if(k==='cl')h=h.split('>أركان والعملاء<').join('>العملاء<');if(k==='ark')h=h.split('>أركان والعملاء<').join('>أركان<')}}catch(e){}return h}}
-
 /* قائمة الجهات المتاحة للعرض */
 function cosList64(){const H=HRS44();const out=[];const kF=S.me!=='k'||(typeof grants8==='function'&&grants8('k').foresta);
  if(kF)H.forEach(n=>{const ne=(RAW.Employees||[]).filter(e=>(String(e.Company||'').trim()||H[0])===n).length,nv=(RAW.Vehicles||[]).filter(v=>(String(v.Company||'').trim()||H[0])===n).length;
@@ -6523,17 +6541,18 @@ function cosList64(){const H=HRS44();const out=[];const kF=S.me!=='k'||(typeof g
  (RAW.Clients||[]).forEach(c=>{const n=String(c.Title||'').trim();if(!n||H.includes(n)||n==='أركان')return;const sv=(RAW.ServiceCases||[]).filter(s=>String(s.Client||'').trim()===n&&s.Status!=='منجزة').length;
   out.push({n,g:'cl',sub:!sv?'لا توجد طلبات جارية':sv===1?'طلب واحد جارٍ':sv===2?'طلبان جاريان':sv<=10?sv+' طلبات جارية':sv+' طلباً جارياً'})});
  return out}
-function cosCard64(c,on){const i=c.g==='hr'?coInfo44(c.n):null;const lg=i&&i.logo?`<img src="${i.logo}" alt="">`:`<b>${esc(c.n.replace(/^(شركة|مؤسسة)\s+/,'').slice(0,2))}</b>`;
+function cosCard64(c,on){const F64=hideOn64()?foc64():null;const i=c.g==='hr'?coInfo44(c.n):null;const lg=i&&i.logo?`<img src="${i.logo}" alt="">`:`<b>${esc(c.n.replace(/^(شركة|مؤسسة)\s+/,'').slice(0,2))}</b>`;
  return `<div class="cs64 ${on?'on':''}"><span class="cs64l">${lg}</span><span class="cs64t"><b>${esc(c.n)}</b><small>${c.sub}</small></span>${on?`<span class="pill ok">تُعرض الآن</span>`:''}
- <div class="cs64a">${on?`<button class="btn sm" data-act="pres64off">${ic('x',14)}إنهاء العرض</button>`:`<button class="btn sm pri" data-act="pres64:${esc(c.n)}">${ic('eye',14,'#fff')}عرضها فقط</button>`}${c.g==='hr'&&!presOn50()&&HRS44().length>1&&c.n!==CUR44()?`<button class="btn sm" data-act="co44s:${esc(c.n)}">${ic('swap',14)}الشغل عليها</button>`:''}</div></div>`}
+ <div class="cs64a">${on?`<button class="btn sm" data-act="pres64off">${ic('x',14)}إنهاء العرض</button>`:`<button class="btn sm pri" data-act="foc64:${esc(c.n)}">${ic('left',14,'#fff')}${F64&&F64.n===c.n?'مفتوحة':'فتح'}</button><button class="btn sm" data-act="pres64:${esc(c.n)}">${ic('eye',14)}عرضها فقط</button>`}${c.g==='hr'&&!presOn50()&&HRS44().length>1&&c.n!==CUR44()?`<button class="btn sm" data-act="co44s:${esc(c.n)}">${ic('swap',14)}الشغل عليها</button>`:''}</div></div>`}
 PAGES.cos64=function(){
  if(!cosCan64()){const L=cos44();return `<div class="ph"><div><h1>الشركات</h1><p>اختر الشركة اللي تشتغل عليها</p></div></div><section class="card"><div class="cs64w">${L.map(c=>`<div class="cs64 ${c.n===CUR44()?'on':''}"><span class="cs64l"><b>${esc(c.n.slice(0,2))}</b></span><span class="cs64t"><b>${esc(c.n)}</b></span>${c.n===CUR44()?'<span class="pill ok">الحالية</span>':`<div class="cs64a"><button class="btn sm" data-act="co44s:${esc(c.n)}">اختيار</button></div>`}</div>`).join('')}</div></section>`}
  if(presOn50()){const t=presT50();const lab=presLab50();const c=cosList64().find(x=>x.n===t);
   return `<div class="ph"><div><h1>الشركات</h1><p>وضع العرض يعمل · يظهر «${esc(lab)}» فقط</p></div></div>
   <section class="card"><div class="cs64w">${c?cosCard64(c,1):`<div class="cs64 on"><span class="cs64l">${ic('eye',18)}</span><span class="cs64t"><b>بدون شركات</b><small>عرض عام للمنصة</small></span><div class="cs64a"><button class="btn sm" data-act="pres64off">${ic('x',14)}إنهاء العرض</button></div></div>`}</div>
   <p class="mini" style="padding:0 20px 16px">لاختيار شركة ثانية: أنهِ العرض أولاً · البيانات لم تتغيّر، الإخفاء على شاشتك فقط</p></section>`}
- const L=cosList64();const G=[['hr','شركات الموارد البشرية'],['ark','أركان'],['cl','العملاء']];
- return `<div class="ph"><div><h1>الشركات</h1><p>لما تعرض المنصة على أحد: اختر الشركة ← تظهر بياناتها فقط ويختفي كل شيء غيرها من القائمة والصفحات</p></div>${S.realMe==='r'?`<div class="acts"><button class="btn" data-go="companies">${ic('edit',15)}بيانات الشركات</button></div>`:''}</div>
+ const L=cosList64();const G=[['hr','شركات الموارد البشرية'],['ark','أركان'],['cl','العملاء']];const hd=hideOn64();
+ return `<div class="ph"><div><h1>الشركات</h1><p>«فتح»: تظهر الشركة في القائمة الجانبية وتشتغل عليها · «عرضها فقط»: لما تعرض المنصة على أحد، يختفي كل شيء غيرها</p></div>${S.realMe==='r'?`<div class="acts"><button class="btn" data-go="companies">${ic('edit',15)}بيانات الشركات</button></div>`:''}</div>
+ <section class="card"><button type="button" class="hd64 ${hd?'on':''}" data-act="hide64" aria-pressed="${hd}">${ic('shield',18)}<span><b>إخفاء الشركات والعملاء من القائمة الجانبية</b><small>${hd?'مفعّل · لا تظهر في القائمة إلا الشركة اللي تفتحها من هنا':'غير مفعّل · كل الشركات والعملاء ظاهرة في القائمة'}</small></span><i class="sw50"></i></button></section>
  ${G.map(([g,t])=>{const X=L.filter(c=>c.g===g);if(!X.length)return '';return `<section class="card"><div class="ch"><h3>${t}</h3><span class="s">${X.length}</span></div><div class="cs64w">${X.map(c=>cosCard64(c,0)).join('')}</div></section>`}).join('')}
  <section class="card"><div class="cs64w"><div class="cs64"><span class="cs64l">${ic('eye',18)}</span><span class="cs64t"><b>بدون شركات · عرض عام</b><small>تختفي كل الشركات والعملاء · تظهر المهام العامة والتقويم والتقارير فقط</small></span><div class="cs64a"><button class="btn sm" data-act="pres64:__none">${ic('eye',14)}عرض عام</button></div></div></div></section>
  <div class="cs64n">${ic('shield',16)}<span>متاح لرشيد وخالد فقط · الإخفاء على جهازك أنت فقط ولا يأثر على شيخة ولا على البيانات · يُخفي أيضاً ${S.realMe==='r'?'اسم خالد ومهامه، ':''}الرسائل والملاحظات والحسابات</span></div>`};
@@ -6542,6 +6561,14 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
  if(!cosCan64()||S.me!==S.realMe){toast('ارجع لحسابك أولاً');return}
  const t=a.slice(7);try{localStorage.setItem('pres64t',t);if(HRS44().includes(t)){localStorage.setItem('co44',t);CO44C=null}}catch(x){}
  presSet50(true)},true);
+
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="foc64"],[data-act="hide64"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.act;
+ if(a==='hide64'){const v=!hideOn64();try{localStorage.setItem('hide64',v?'1':'0')}catch(x){}const me=S.realMe;try{SET10.hide64=Object.assign({},SET10.hide64,{[me]:v})}catch(x){}render();toast(v?'الشركات والعملاء مخفية من القائمة':'الشركات والعملاء ظاهرة في القائمة');updSet10(s=>{s.hide64=Object.assign({},s.hide64,{[me]:v})}).catch(()=>{});return}
+ if(a==='foc64x'){try{localStorage.removeItem('foc64')}catch(x){}const r=ROUTEBASE[view.route]||view.route;if([].concat(RT64.hr,RT64.ark,RT64.cl,['emp','veh','client','proc']).includes(r)&&hideOn64())go('cos64');else render();return}
+ const t=a.slice(6);try{localStorage.setItem('foc64',t);if(HRS44().includes(t)){localStorage.setItem('co44',t);CO44C=null;build()}}catch(x){}
+ const c=(RAW.Clients||[]).find(x=>String(x.Title||'').trim()===t);go(HRS44().includes(t)?'employees':t==='أركان'?'arkan':c?'client-'+c.id:'clients');toast('فُتحت '+t)},true);
+/* أي صفحة تُفتح من شركة أو عميل: تظهر مجموعتها في القائمة تلقائياً */
+{const o=go;go=function(r){try{if(hideOn64()){const m=String(r).match(/^client-(\d+)$/);if(m){const c=(S.clients||[]).find(x=>x.id==m[1]);if(c&&!HRS44().includes(c.name))localStorage.setItem('foc64',c.name)}}}catch(e){}return o.apply(this,arguments)}}
 
 /* ---------- 3) لون المنصة (لكل مستخدم) ---------- */
 const TH64={green:{n:'الأخضر',d:'اللون الحالي',sw:['#12705E','#E4F2EE']},
@@ -6570,9 +6597,49 @@ PAGES.theme64=function(){const cur=TH64K;
  <p class="mini" style="padding:0 20px 16px">اللون يُحفظ لك وحدك ويظهر على جوالك وكمبيوترك · كل مستخدم يختار لونه · تقدر ترجع للأخضر بأي وقت</p></section>`};
 PPL50().forEach(u=>{const N=NAV[u];if(!N||N.some(n=>Array.isArray(n)&&n[2]==='theme64'))return;N.push(['pal','لون المنصة','theme64'])});
 try{const g=GRP35.find(x=>x[0]==='الإعدادات والمراجعة');if(g&&!g[1].includes('theme64'))g[1].push('theme64')}catch(e){}
-window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="th64:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const k=b.dataset.act.slice(5);if(!TH64[k])return;
+function thMenu64(){const cur=TH64K;modal(`<div class="mh"><div><b>لون المنصة</b><div class="mini" style="margin-top:2px">يُحفظ لك وحدك · ألوان الحالات لا تتغيّر</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb"><div class="th64w" style="padding:0">${Object.keys(TH64).map(k=>{const v=TH64[k];const a=v.br||v.sw[0],b=v.brT||v.sw[1];return `<button class="th64c ${k===cur?'on':''}" data-act="th64:${k}" aria-pressed="${k===cur}"><span class="th64s"><i style="background:${a}"></i><i style="background:${b}"></i></span><b>${v.n}</b>${k===cur?`<span class="pill ok">${ic('tick',12)}المختار</span>`:''}</button>`}).join('')}</div></div>`)}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="th64m"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();thMenu64()},true);
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="th64:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const k=b.dataset.act.slice(5);if(!TH64[k])return;if(b.closest('.ov'))closeModal();
  try{localStorage.setItem('th64',k)}catch(x){}const me=S.realMe;try{if(SET10){SET10.th64=Object.assign({},SET10.th64,{[me]:k})}}catch(x){}thApply64(k);render();toast('تم تغيير اللون إلى «'+TH64[k].n+'»');
  if(PPL50().includes(me))updSet10(s=>{s.th64=Object.assign({},s.th64,{[me]:k})}).catch(x=>console.warn('th64 save',x))},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v65 · المرفقات الناقصة في «بيانات ناقصة» · صياغة الانتهاءات · فترة التجربة خارج الانتهاءات ===================== */
+/* 1) المرفقات المطلوبة لكل موظف وسيارة */
+try{if(!UPT.emp.includes('الهوية الوطنية'))UPT.emp.splice(1,0,'الهوية الوطنية');DOCFILE.nid='الهوية الوطنية'}catch(e){}
+REQIMG.emp=e=>{const L=[];if(e.saudi)L.push(['الهوية الوطنية','الهوية الوطنية']);else{L.push(['الإقامة','الإقامة']);L.push(['الجواز','الجواز'])}
+ L.push(['العقد','العقد']);if(/سائق|سواق/.test(e.job||''))L.push(['رخصة القيادة','رخصة القيادة']);if(e.dcReq||(e.dc&&e.dc!=='none'))L.push(['بطاقة السائق','بطاقة السائق']);return L};
+REQIMG.veh=v=>{const L=[['الاستمارة','الاستمارة'],['التأمين','التأمين']];if(v.insp)L.push(['الفحص الدوري','الفحص الدوري']);if(v.op)L.push(['كرت التشغيل','كرت التشغيل']);return L};
+/* وثائق الشركة بدون ملف مرفق */
+const coDocs65=()=>(RAW.Documents||[]).filter(d=>d.Category==='الشركة'&&(String(d.Company||'').trim()||HRS44()[0])===CUR44());
+function coMiss65(){if(!coFiles30)return null;return coDocs65().filter(d=>!coFiles30.some(f=>f.name.startsWith(d.id+' - ')))}
+let coAsk65=false;
+{const o=PAGES.missing;PAGES.missing=function(prm){let h=o.apply(this,arguments);try{if(S.me==='k'||ui.mt!=='img')return h;h=h.replace(/<p>صور المستندات المطلوبة لكل موظف وسيارة:[^<]*<\/p>/,'<p>المرفقات المطلوبة: الإقامة والجواز (أو الهوية للسعوديين) والعقد لكل موظف، ورخصة القيادة وبطاقة السائق للسائقين، والاستمارة والتأمين والفحص الدوري وكرت التشغيل للسيارات، وملفات وثائق الشركة</p>');h=h.replace(/<td class="mini">(\d+) ملف<\/td>/g,(m,n)=>{n=+n;return `<td class="mini">${n===0?'لا توجد ملفات':n===1?'ملف واحد':n===2?'ملفان':n<=10?n+' ملفات':n+' ملفاً'}</td>`});if(!IMGCACHE)return h;
+ if(!coFiles30){if(!coAsk65){coAsk65=true;coLoad30().then(()=>{if(view.route==='missing')render()}).catch(()=>{})}return h}
+ const M=coMiss65();const all=coDocs65();
+ const sec=`<section class="card" style="overflow:hidden;margin-top:16px"><div class="ch"><h3>${ic('file',18,'var(--br)')} وثائق الشركة</h3><span class="s">${M.length?`بدون ملف: ${M.length} من ${all.length}`:'كل الوثائق مرفقة'}</span></div>
+ ${M.length?`<div class="tbl"><table><thead><tr><th>الوثيقة</th><th>رقمها</th><th></th></tr></thead><tbody>${M.map(d=>`<tr><td><b style="font-weight:600">${esc(d.DocType||d.Title||'')}</b></td><td class="mini">${esc(d.DocNo||'—')}</td><td><label class="btn sm">${ic('upload',14)}رفع الملف<input type="file" hidden accept="image/*,application/pdf" data-up="codoc30:${d.id}"></label></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty" style="padding:18px">${ic('ok',18,'var(--br)')} كل وثائق الشركة لها ملفات</div>`}</section>`;
+ const i=h.lastIndexOf('</section>');if(i>0)h=h.slice(0,i+10)+sec+h.slice(i+10);else h+=sec}catch(x){console.warn('v65 miss',x)}return h}}
+/* بعد رفع ملف لوثيقة شركة: تحديث القائمة */
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('input[data-up^="codoc30:"]'))setTimeout(()=>{coLoad30().then(()=>render()).catch(()=>{})},2500)},false);
+/* عدد المرفقات الناقصة يشمل وثائق الشركة */
+{const o=imgMissingCount;imgMissingCount=function(){const n=o.apply(this,arguments);if(n==null)return n;const m=coMiss65();return n+(m?m.length:0)}}
+
+/* 2) فترة التجربة لا تظهر في الانتهاءات (تبقى في ملف الموظف) */
+{const o=expRows;expRows=function(){return o.apply(this,arguments).filter(r=>r.k!=='pe')}}
+
+/* 3) صياغة صفحة الانتهاءات */
+const dd65=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً';
+{const o=PAGES.expiry;PAGES.expiry=function(){const h=o.apply(this,arguments);try{if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return h;const t=document.createElement('template');t.innerHTML=h;
+ const p=t.content.querySelector('.ph p');if(p)p.textContent=`المنتهي والقريب من الانتهاء · اضغط على أي سطر لتحديث تاريخه · ${TODAYS}`;
+ t.content.querySelectorAll('.gc22 .hd .n .pill').forEach(x=>{const tn=[...x.childNodes].filter(c=>c.nodeType===3);tn.forEach(c=>{c.nodeValue=c.nodeValue.replace(/^\s*(\d+)\s+(منتهية|قريبة|غير مسجلة|بدون كرت)\s*$/,(m,n,w)=>`${w}: ${n}`)})});
+ t.content.querySelectorAll('.s22').forEach(s=>{const v=s.textContent.trim();let m;
+  if((m=v.match(/^(?:منتهي|منتهٍ|انتهى)\s+(?:منذ|من)\s+(.+)$/)))s.textContent='انتهى منذ '+m[1].replace(/^(\d+)\s+(يوم|أيام|يوماً)$/,(x,n)=>dd65(+n)).replace(/^يوم$/,'يوم واحد');
+  else if((m=v.match(/^بعد\s+(.+)$/)))s.textContent='ينتهي بعد '+m[1].replace(/^(\d+)\s+(يوم|أيام|يوماً)$/,(x,n)=>dd65(+n)).replace(/^يوم$/,'يوم واحد')});
+ t.content.querySelectorAll('.tg22').forEach(b=>{const m=b.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const sv=b.querySelector('svg');b.textContent='';if(sv)b.appendChild(sv);b.appendChild(document.createTextNode(`الإجراء جارٍ: الخطوة ${m[1]} من ${m[2]}`))});
+ t.content.querySelectorAll('.fl22 .mini').forEach(x=>{if(/القريب\s*=/.test(x.textContent))x.textContent='القريب: خلال'});
+ return t.innerHTML}catch(x){console.warn('v65 exp',x);return h}}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
