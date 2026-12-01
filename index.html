@@ -1517,7 +1517,7 @@ th.n73,td.n73{width:36px;text-align:center}
 @media (max-width:860px){.wk81{grid-template-columns:1fr}}
 /* v82 · تبويب «الكل» */
 .al82g{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.al82g>.al82:first-child{grid-column:1/-1}
+.al82g>.al82.full{grid-column:1/-1}
 @media(max-width:820px){.al82g{grid-template-columns:1fr}}
 .al82{padding:0;overflow:hidden;min-width:0}
 .al82h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln,#EEE)}
@@ -1534,6 +1534,15 @@ th.n73,td.n73{width:36px;text-align:center}
 .al82r .tx small{font-size:12px;color:var(--mu,#667)}
 .al82r .tx small.x{color:#C23B32}
 .al82r>svg{opacity:.45;flex:none}
+
+.al82h .nt{font-size:12px;color:var(--mu,#7A8585);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:600px){.al82h .nt{display:none}}
+.al82r .btn.sm{flex:none}
+.tg82{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:1px;background:#EEF1F1;color:#5E6B6B;white-space:nowrap}
+.tg82.u{background:#FDECEA;color:#C23B32}.tg82.l{background:#FFF3E0;color:#B4690E}
+.u82k{display:flex;align-items:center;gap:6px;margin:4px 0 2px;font-size:13px;font-weight:700;color:#C23B32;cursor:pointer}
+.ub82{display:flex;align-items:center;gap:8px;padding:9px 14px;margin-bottom:12px;border-radius:12px;background:#F4F6F6;color:#5E6B6B;font-size:13px;flex-wrap:wrap}
+.ub82.on{background:#FDECEA;color:#C23B32}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3820,7 +3829,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201172113';
+const APPV18='20261201180527';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7293,25 +7302,74 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 /*FUSHA-ON*/
 
 /*FUSHA-OFF*/
-/* ===================== v82 · تبويب «الكل» في «مهامي»: العاجل ثم المهام ثم خطوات الإجراءات ثم المتابعات ثم الملاحظات ===================== */
+/* ===================== v82 · تبويب «الكل» في «مهامي» مرتّباً بالوقت + تعريف موحّد للعاجل =====================
+   العاجل = ما وُضع له «عاجل» + كل مهمة أو خطوة إجراء فات موعدها + كل وثيقة انتهت
+   ثم: اليوم · وثائق ابدأ تجديدها (خلال 14 يوماً) · هذا الأسبوع · الأسبوع القادم · لاحقاً وبدون موعد · ينتظر ردك · المتابعات · ملاحظاتي */
 try{Object.assign(CR,{all82:['مهامي','الكل']});Object.assign(PAGEI,{all82:'layers'});Object.assign(SECT,{all82:'g'});Object.assign(ROUTEBASE,{all82:'tasks'})}catch(e){}
-const due82=d=>{if(!d)return 'بدون موعد';const n=days(d);return n<0?'متأخرة '+(typeof dy79==='function'?dy79(-n):(-n)+' يوم'):n===0?'موعدها اليوم':n===1?'موعدها غداً':'موعدها '+d};
-function data82(){const me=S.me;const seen=new Set();const sp=g=>/-\d+$/.test(g||'');const take=(arr)=>arr.filter(x=>{if(!x.go)return false;if(sp(x.go)){if(seen.has(x.go))return false;seen.add(x.go)}return true});
- let U=[];try{U=take((typeof urg35==='function'?urg35():prio28()).map(x=>({t:x.t,s:x.s||'',go:x.go,lv:x.lv})))}catch(e){}
- const T=take((S.tasks||[]).filter(t=>!t.done&&!t.steps&&t.who===me).sort((a,b)=>(a.due?days(a.due):9e9)-(b.due?days(b.due):9e9)).map(t=>({t:t.title,s:due82(t.due)+(t.co?' · '+t.co:''),go:'task-'+t.id,late:t.due&&days(t.due)<0})));
- const P=take((S.procs||[]).filter(p=>p.task&&!p.task.done&&p.task.curStep&&p.task.curWho===me).sort((a,b)=>(a.task.curDue?days(a.task.curDue):9e9)-(b.task.curDue?days(b.task.curDue):9e9)).map(p=>({t:p.title,s:`الخطوة ${p.task.cur+1} من ${p.task.steps.length}: ${p.task.curStep.t}`+(p.task.curDue?' · '+due82(p.task.curDue):''),late:p.task.curDue&&days(p.task.curDue)<0,go:'proc-'+p.id})));
- let F=[];try{if(me!=='k'){F=F.concat(payList22().map(x=>({t:x.p.title,s:x.lapsed?'رخصة العمل أُلغيت لعدم السداد':x.sent?'بانتظار سداد أيهم':'لم يُرسل طلب السداد لأيهم بعد',go:'proc-'+x.p.id})))}
+const WD82=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const dd82=n=>typeof dy79==='function'?dy79(n):n+' يوم';
+const isUrg82=t=>!!(t&&t.raw&&t.raw.Priority==='عاجل');
+const byWho82=t=>{const a=t&&t.raw&&t.raw.AssignedBy;if(!a)return '';const k=KEY[a];if(k===S.me)return 'عاجلة منك';return 'عاجلة من '+(PEOPLE[k]?PEOPLE[k].name.split(' ')[0]:a)};
+const when82=d=>{if(!d)return '';const n=days(d);if(n===0)return 'اليوم';if(n===1)return 'غداً · '+d;const x=D(d);return (x?WD82[x.getDay()]+' ':'')+d};
+const docsOn82=()=>!(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta));
+/* كل ما عليّ من مهام وخطوات إجراءات مفتوحة */
+function work82(){const me=S.me;const L=[];
+ (S.tasks||[]).forEach(t=>{if(t.done||t.steps||t.who!==me)return;if(typeof canSeeTask==='function'&&!canSeeTask(t))return;
+  L.push({kind:'t',id:t.id,t:t.title,co:t.co||'',due:t.due||null,n:t.due?days(t.due):null,urg:isUrg82(t),who:byWho82(t),go:'task-'+t.id})});
+ (S.procs||[]).forEach(p=>{const T=p.task;if(!T||T.done||!T.curStep||T.curWho!==me)return;
+  L.push({kind:'p',id:p.id,t:p.title,co:p.co||'',step:`الخطوة ${T.cur+1} من ${T.steps.length}: ${T.curStep.t}`,due:T.curDue||null,n:T.curDue?days(T.curDue):null,urg:isUrg82(T),who:byWho82(T),go:'proc-'+p.id})});
+ return L}
+/* الوثائق: المنتهية والتي تنتهي خلال 14 يوماً */
+function docs82(){if(!docsOn82())return [];let X=[];try{X=expRows().filter(r=>r.date&&r.n!=null&&r.n<=14&&r.n>-3650)}catch(e){}
+ return X.map(r=>{let p=null;try{p=procFor81(r)}catch(e){}return Object.assign({},r,{proc:p})}).sort((a,b)=>a.n-b.n)}
+const ord82=(a,b)=>(b.urg-a.urg)||((a.n==null?9e9:a.n)-(b.n==null?9e9:b.n));
+/* عناصر العاجل (تُستخدم في «الكل» وفي تبويب «العاجل جداً» وعدّاده) */
+function urg82(){const W=work82(),R=[];
+ W.filter(x=>x.urg).sort(ord82).forEach(x=>R.push({key:'urg:'+x.id,i:'alert',t:x.t,go:x.go,tag:'عاجل',s:[x.who,x.kind==='p'?x.step:'',x.n==null?'':x.n<0?'متأخرة '+dd82(-x.n):x.n===0?'موعدها اليوم':'موعدها '+when82(x.due)].filter(Boolean).join(' · '),x:x.n!=null&&x.n<0}));
+ W.filter(x=>!x.urg&&x.n!=null&&x.n<0).sort((a,b)=>a.n-b.n).forEach(x=>R.push({key:'late:'+x.id+':'+x.due,i:'clock',t:x.t,go:x.go,tag:'متأخرة '+dd82(-x.n),s:(x.kind==='p'?'خطوة إجراء: '+x.step.replace(/^الخطوة \d+ من \d+: /,''):'مهمة')+' · كان موعدها '+(x.n===-1?'أمس':x.due),x:1}));
+ docs82().filter(r=>r.n<0).forEach(r=>R.push({key:'exp:'+r.k+':'+r.go+':'+r.date,i:'file',t:expLbl(r.k)+' · '+r.owner,go:r.proc?'proc-'+r.proc.id:r.go,tag:'منتهية',s:`انتهت ${r.date} · منذ ${dd82(-r.n)}`+(r.proc?' · الإجراء جارٍ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):' · لا يوجد إجراء جارٍ'),x:1}));
+ return R.filter(x=>!(typeof snz28==='function'&&snz28(x.key)))}
+/* تبويب «العاجل جداً»: نفس التعريف · الرسائل والمحوّل لك ومواعيد التذكير تنزل إلى «مهم» */
+{const o=prio28;prio28=function(){const had=PR28C&&PR28C.k===S.me;const L=o.apply(this,arguments);if(had)return L;try{
+ const drop=/^(urg|late|latemore|late1|today):/;for(let i=L.length-1;i>=0;i--){const x=L[i];if(drop.test(x.key||''))L.splice(i,1);else if(x.lv==='u'&&!/^wp:.*:x$/.test(x.key||''))x.lv='i'}
+ const U=urg82().map(x=>({lv:'u',key:x.key,i:x.i,t:x.t,s:x.tag+' · '+x.s,go:x.go}));L.unshift(...U);
+ const o2={u:0,i:1,f:2};L.sort((a,b)=>o2[a.lv]-o2[b.lv])}catch(e){console.warn('v82 prio',e)}return L}}
+try{PPL50().forEach(u=>{(NAV[u]||[]).forEach(n=>{if(Array.isArray(n)&&n[2]==='prio')n[3]=()=>{try{return prioN28().u}catch(e){return 0}}})})}catch(e){}
+function data82(){const me=S.me;const W=work82();const tg=x=>x.urg?['عاجل','u']:['عادي',''];
+ const row=x=>({t:x.t,s:[x.kind==='p'?'خطوة إجراء · '+x.step.replace(/^الخطوة (\d+ من \d+): .*/,'الخطوة $1'):'مهمة',x.who&&x.urg?x.who:'',x.co].filter(Boolean).join(' · ')+(x.due&&x.n>0?' · '+when82(x.due):''),go:x.go,tag:tg(x)});
+ const U=urg82().map(x=>({t:x.t,s:x.s,go:x.go,tag:[x.tag,'u'],x:x.x}));
+ const T=W.filter(x=>x.n===0).sort(ord82).map(row);
+ const DC=docs82().filter(r=>r.n>=0).map(r=>({t:expLbl(r.k)+' · '+r.owner,s:`تنتهي ${r.date} · ${r.n===0?'اليوم':r.n===1?'غداً':'بعد '+dd82(r.n)}`+(r.proc?' · الإجراء جارٍ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):''),go:r.proc?'proc-'+r.proc.id:r.go,
+  btn:r.proc?null:(['iq','pp','reg','insp','op','auth','dc','wp','ins'].includes(r.k)&&/^(emp|veh)-/.test(r.go)?r.go:null),tag:r.proc?['جارٍ','']:['بدء إجراء','l']}));
+ const WK=W.filter(x=>x.n!=null&&x.n>=1&&x.n<=7).sort(ord82).map(row);
+ const NX=W.filter(x=>x.n!=null&&x.n>=8&&x.n<=14).sort(ord82).map(row);
+ const LT=W.filter(x=>x.n==null||x.n>14).sort(ord82).map(x=>Object.assign(row(x),{s:row(x).s+(x.due?'':' · بدون موعد')}));
+ let A=[];try{A=prio28().filter(x=>/^(dm|tm|acc):/.test(x.key||'')).map(x=>({t:x.t,s:x.s||'',go:x.go}))}catch(e){}
+ const mine=new Set(W.map(x=>x.go));let F=[];try{if(me!=='k'){F=F.concat(payList22().map(x=>({t:x.p.title,s:x.lapsed?'رخصة العمل أُلغيت لعدم السداد':x.sent?'بانتظار سداد أيهم':'لم يُرسل طلب السداد لأيهم بعد',go:'proc-'+x.p.id,x:x.lapsed})))}
   F=F.concat(empWaits24().map(x=>({t:x.p.title,s:'بانتظار الموظف'+(x.e?' · '+x.e.name:''),go:'proc-'+x.p.id})),agWaits24().map(x=>({t:x.p.title,s:'بانتظار الجهة',go:'proc-'+x.p.id})))}catch(e){}
- F=take(F);
- let N=[];try{N=nOpen30().slice().sort(typeof nSort30==='function'?nSort30:()=>0).map(n=>({t:n.t,s:(()=>{const x=nDue30(n);return x===null?'بدون موعد':x<0?'فات موعدها منذ '+dy79(-x):x===0?'موعدها اليوم':x===1?'موعدها غداً':'موعدها '+dayName14(D(fd30(n.d)))})(),late:nDue30(n)!==null&&nDue30(n)<0,go:'note-'+n.id}))}catch(e){}N=take(N);
- return {U,T,P,F,N,total:U.length+T.length+P.length+F.length+N.length}}
-function page82(){const D=data82();
- const sec=(n,i,c,t,rows,route,emp)=>`<section class="card al82"><div class="al82h"><span class="no" style="background:${c[0]};color:${c[1]}">${n}</span><span style="color:${c[1]};display:inline-flex">${ic(i,18)}</span><b>${t}</b><span class="pill" style="background:${c[0]};color:${c[1]}">${rows.length}</span><span style="flex:1"></span><button class="lnk" data-go="${route}">عرض الكل ‹</button></div>
-  ${rows.length?rows.map((r,k)=>`<button class="al82r" data-go="${esc(r.go)}"><span class="k">${k+1}</span><span class="tx"><b>${esc(r.t)}</b>${r.s?`<small class="${r.late||r.lv==='u'?'x':''}">${esc(r.s)}</small>`:''}</span>${ic('left',14)}</button>`).join(''):`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} ${emp}</div>`}</section>`;
- return `<div class="ph"><div><h1>الكل</h1><p>كل ما عليك في صفحة واحدة، مرتّباً من الأهم · اضغط أي سطر ليفتح مباشرة</p></div><div class="acts"><button class="btn pri" data-act="newtask">${ic('plus',16,'#fff')}مهمة جديدة</button></div></div>
- <div class="al82g">${sec(1,'alert',['#FDECEA','#C23B32'],'العاجل جداً',D.U,'prio','لا يوجد ما هو عاجل')}${sec(2,'check',['#FFF3E0','#B4690E'],'مهامي',D.T,'tasks','لا توجد مهام مفتوحة')}${S.me==='k'?'':sec(3,'layers',['#F1ECFA','#6B4FA8'],'خطوات الإجراءات المسندة إليّ',D.P,'procs','لا توجد خطوات مسندة إليك')}${sec(S.me==='k'?3:4,'repeat',['#EAF1FB','#2364AA'],'المتابعات',D.F,'pay','لا يوجد ما ننتظره')}${sec(S.me==='k'?4:5,'note',['#FFF8E1','#9A6B00'],'ملاحظاتي',D.N,'notes','لا توجد ملاحظات')}</div>`}
+ const seenF=new Set();F=F.filter(x=>{if(mine.has(x.go)||seenF.has(x.go))return false;seenF.add(x.go);return true});
+ let N=[];try{N=nOpen30().slice().sort(typeof nSort30==='function'?nSort30:()=>0).map(n=>{const x=nDue30(n);return {t:n.t,s:x===null?'بدون موعد':x<0?'فات موعدها منذ '+dd82(-x):x===0?'موعدها اليوم':x===1?'موعدها غداً':'موعدها '+dayName14(D(fd30(n.d))),go:'note-'+n.id,x:x!==null&&x<0}})}catch(e){}
+ const all=new Set([].concat(U,T,DC,WK,NX,LT,A,F,N).map(x=>x.go+'|'+x.t));
+ return {U,T,DC,WK,NX,LT,A,F,N,total:all.size}}
+function page82(){const D0=data82();let no=0;
+ const TG=t=>t?`<span class="tg82 ${t[1]}">${esc(t[0])}</span>`:'';
+ const sec=(i,c,t,rows,route,emp,note,full,showEmpty)=>{if(!rows.length&&!showEmpty)return '';no++;return `<section class="card al82${full?' full':''}"><div class="al82h"><span class="no" style="background:${c[0]};color:${c[1]}">${no}</span><span style="color:${c[1]};display:inline-flex">${ic(i,18)}</span><b>${t}</b><span class="pill" style="background:${c[0]};color:${c[1]}">${rows.length}</span>${note?`<span class="nt">${note}</span>`:''}<span style="flex:1"></span>${route?`<button class="lnk" data-go="${route}">عرض الكل ‹</button>`:''}</div>
+  ${rows.length?rows.map((r,k)=>`<div class="al82r" role="button" tabindex="0" data-go="${esc(r.go)}"><span class="k">${k+1}</span><span class="tx"><b>${esc(r.t)}${TG(r.tag)}</b>${r.s?`<small class="${r.x?'x':''}">${esc(r.s)}</small>`:''}</span>${r.btn?`<button class="btn sm" data-act="wk81p:${esc(r.btn)}">بدء إجراء</button>`:''}${ic('left',14)}</div>`).join(''):`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} ${emp}</div>`}</section>`};
+ const R=['#FDECEA','#C23B32'],G=['#E6F4F1','#0F7C86'],O=['#FFF3E0','#B4690E'],B=['#EAF1FB','#2364AA'],P=['#F1ECFA','#6B4FA8'],Gr=['#EEF1F1','#5E6B6B'],T=['#EEF4FF','#3B5BA9'],Y=['#FFF8E1','#9A6B00'];
+ return `<div class="ph"><div><h1>الكل</h1><p>كل ما عليك مرتّباً من الأهم · اضغط أي سطر ليفتح مباشرة</p></div><div class="acts"><button class="btn pri" data-act="newtask">${ic('plus',16,'#fff')}مهمة جديدة</button></div></div>
+ <div class="al82g">${sec('alert',R,'العاجل جداً',D0.U,'prio','لا يوجد ما هو عاجل','ما وُضع له «عاجل» + كل ما تأخّر أو انتهى',1,1)}${sec('cal',G,'اليوم',D0.T,'','لا يوجد ما موعده اليوم','مهامك وخطواتك التي موعدها اليوم',1,1)}${docsOn82()?sec('file',O,'وثائق ابدأ تجديدها',D0.DC,'expiry','لا توجد وثائق تنتهي خلال أسبوعين','تنتهي خلال أسبوعين',1,1):''}${sec('check',B,'هذا الأسبوع',D0.WK,'','لا يوجد شيء هذا الأسبوع','من الغد حتى 7 أيام',0,1)}${sec('cal',P,'الأسبوع القادم',D0.NX,'','لا يوجد شيء الأسبوع القادم','من 8 إلى 14 يوماً',0,1)}${sec('layers',Gr,'لاحقاً وبدون موعد',D0.LT,'tasks','','بعد أسبوعين أو بلا موعد',0,0)}${sec('send',T,'ينتظر ردك',D0.A,'prio','لا يوجد ما ينتظر ردك','رسائل ومهام محوّلة لك',0,1)}${sec('repeat',B,'المتابعات',D0.F,S.me==='k'?'':'pay','لا يوجد ما ننتظره','',0,1)}${sec('note',Y,'ملاحظاتي',D0.N,'notes','لا توجد ملاحظات','',0,1)}</div>`}
 PAGES.all82=()=>{let h=page82();try{if(typeof ON35!=='function'||ON35())h=tabs35('all82')+h}catch(e){}return h};
 {const o=tabs35;tabs35=function(cur){let h=o.apply(this,arguments);try{let n=0;try{n=data82().total}catch(e){}const b=`<button class="tb35 ${cur==='all82'?'on':''}" data-go="all82">${ic('layers',15)}الكل${n?`<span>${n}</span>`:''}</button>`;h=h.replace('<div class="tl35">','<div class="tl35">'+b)}catch(x){}return h}}
+/* تحديد المهمة «عاجلة»: عند الإنشاء ومن صفحة المهمة أو الإجراء */
+{const o=newTask;newTask=function(){const r=o.apply(this,arguments);try{const f=document.querySelector('form[data-form="newtask"] #nt-n');if(f&&!document.getElementById('nt-u82')){f.closest('.field').insertAdjacentHTML('afterend',`<label class="u82k"><input type="checkbox" id="nt-u82"> ${ic('alert',15)} عاجلة · تظهر فوراً في «العاجل جداً» عند المسؤول</label>`)}}catch(e){}return r}}
+{const o=spCreate;spCreate=async function(L,f){if(L==='Tasks'&&window.__u82&&f&&!f.Priority){f=Object.assign({},f,{Priority:'عاجل'});window.__u82=0}return o.call(this,L,f,...[].slice.call(arguments,2))}}
+document.addEventListener('submit',e=>{try{if(e.target&&e.target.matches&&e.target.matches('form[data-form="newtask"]')){const c=document.getElementById('nt-u82');window.__u82=c&&c.checked?1:0}}catch(x){}},true);
+const ubar82=t=>{if(!t||t.done)return '';const u=isUrg82(t);return `<div class="ub82 ${u?'on':''}">${ic('alert',16)}<span>${u?'هذه المهمة <b>عاجلة</b>'+(byWho82(t)?' · '+byWho82(t).replace('عاجلة ',''):''):'أولوية عادية'}</span><span style="flex:1"></span><button class="btn sm" data-act="u82t:${t.id}">${u?'إلغاء العاجل':'تحديدها عاجلة'}</button></div>`};
+{const o=PAGES.task;PAGES.task=function(prm){const h=o.apply(this,arguments);try{const t=S.tasks.find(x=>x.id==(prm&&prm.id));if(t&&canSeeTask(t))return ubar82(t)+h}catch(e){}return h}}
+{const o=PAGES.proc;PAGES.proc=function(prm){const h=o.apply(this,arguments);try{const p=S.procs.find(x=>x.id==(prm&&prm.id));if(p&&p.task)return ubar82(p.task)+h}catch(e){}return h}}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="u82t:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=+b.dataset.act.slice(5);const t=S.tasks.find(x=>x.id===id);if(!t||!t.raw)return;const u=!isUrg82(t);
+ act(async()=>{const f={Priority:u?'عاجل':'عادي'};await spPatch('Tasks',t.id,{Priority:f.Priority},{label:(u?'تحديد مهمة عاجلة: ':'إلغاء العاجل: ')+t.title});t.raw.Priority=f.Priority;try{const r=(RAW.Tasks||[]).find(x=>x.id==t.id);if(r)r.Priority=f.Priority}catch(e){}PR28C=null;
+  if(u&&t.who!==S.me){try{await notify(PEOPLE[t.who].name,`${PEOPLE[S.me].name} ${S.me==='s'?'حدّدت':'حدّد'} مهمة عاجلة: ${t.title}`,'تظهر لك في «العاجل جداً»',goOf28(t),'alert')}catch(e){}}},u?'أصبحت المهمة عاجلة ✓':'أُلغي العاجل ✓')},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
