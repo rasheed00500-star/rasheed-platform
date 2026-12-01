@@ -1492,6 +1492,13 @@ th.n73,td.n73{width:36px;text-align:center}
 .vi77{padding:0;overflow:hidden}.vi77g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px;padding:14px 20px 18px}
 .vi77g small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:3px}.vi77g b{font-size:14px;font-weight:600}.vi77g b.w{color:var(--amb)}
 @media (max-width:760px){.vd77t{display:none}.vd77r{grid-template-columns:1fr 1fr;gap:10px 12px}.vd77n{grid-column:1/-1}.vd77f,.vd77a{justify-self:start}.vi77g{grid-template-columns:1fr 1fr}}
+/* v78 · نافذة الملف */
+.fs78{display:flex;flex-direction:column;gap:10px}
+.fs78o{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);cursor:pointer;text-align:right;font:inherit;color:var(--ink)}
+.fs78o:hover{border-color:var(--br)}
+.fs78o.w{border-color:#BFE3CB;background:#F1FAF4}.fs78o.w .fs78i{color:#1E9E52;background:#fff}
+.fs78i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--bg);flex:none}
+.fs78t{display:flex;flex-direction:column;gap:2px;min-width:0}.fs78t b{font-size:15px}.fs78t small{color:var(--mute);font-size:12.5px}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3776,7 +3783,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201142243';
+const APPV18='20261201143831';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7100,6 +7107,38 @@ function fillVeh77(v){const L=FD77[vehFolder(v)];if(!L)return;document.querySele
  t.content.querySelectorAll('.banner').forEach(bn=>{if(!/ناقص في ملف السيارة/.test(bn.textContent))return;bn.querySelectorAll('[data-act^="upm:"]').forEach(x=>x.remove());if(!bn.querySelector('[data-act]'))bn.remove()});
  const fl=t.content.querySelector('#vehfiles');if(fl){const sc=fl.closest('section');const h3=sc&&sc.querySelector('h3');if(h3)h3.textContent='كل ملفات السيارة';const s=sc&&sc.querySelector('.ch .s');if(s)s.textContent='كل ما رُفع للسيارة: الوثائق، رخصة السائق، صور السيارة…'}
  h=t.innerHTML;setTimeout(()=>{try{fillVeh77(v)}catch(x){}},0)}catch(x){console.warn('v77 veh',x)}return h}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v78 · نافذة الملف: إرسال عبر واتساب · تنزيل · فتح ===================== */
+const DLI78=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+let FS78=null;
+const isFile78=u=>{try{const x=new URL(u);if(!/sharepoint\.com$/i.test(x.hostname))return false;const last=decodeURIComponent(x.pathname.split('/').pop()||'');return /\.[a-z0-9]{2,5}$/i.test(last)&&!/\.aspx$/i.test(last)}catch(e){return false}};
+const fname78=u=>{try{return decodeURIComponent(new URL(u).pathname.split('/').pop()||'ملف')}catch(e){return 'ملف'}};
+const mime78=n=>{const e=(n.split('.').pop()||'').toLowerCase();return {pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[e]||'application/octet-stream'};
+const b64u78=s=>btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-');
+async function fetch78(url){const it=await G(`/shares/u!${b64u78(url)}/driveItem?select=name,size,createdDateTime,@microsoft.graph.downloadUrl`);const blob=await fetch(it['@microsoft.graph.downloadUrl']).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()});return {it,file:new File([blob],it.name,{type:blob.type&&blob.type!=='application/octet-stream'?blob.type:mime78(it.name)})}}
+function sheet78(url,title){const n=fname78(url);FS78={url,name:n,file:null,err:null,p:null};
+ const opt=(act,i,t,s,cls)=>`<button class="fs78o ${cls||''}" data-act="${act}"><span class="fs78i">${i}</span><span class="fs78t"><b>${t}</b><small>${s}</small></span></button>`;
+ modal(`<div class="mh"><div style="min-width:0"><b>${esc(title||n)}</b><div class="mini" style="margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" dir="auto" id="fs78m">${esc(n)}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div>
+ <div class="mb fs78">${opt('fs78w',WAI68,'إرسال عبر واتساب','يُفتح واتساب والملف مرفق · اختر المحادثة: الإدارة، الموظف، القروب…','w')}${opt('fs78d',DLI78,'تنزيل','يحفظ الملف على جهازك')}${opt('fs78o',ic('ext',18),'فتح الملف','يعرض الملف في صفحة جديدة')}
+ <div class="mini" id="fs78n">من الجوال يُرسَل الملف نفسه مباشرة. ومن الكمبيوتر يُرسَل إذا كان تطبيق واتساب مثبّتاً، وإلا يُنزَّل الملف ويُفتح واتساب ويب لإرفاقه.</div></div>`);
+ const me=FS78;me.p=fetch78(url).then(r=>{me.file=r.file;try{const m=document.getElementById('fs78m');if(m&&FS78===me)m.textContent=`${r.it.name} · ${Math.max(1,Math.round((r.it.size||0)/1024))} KB${r.it.createdDateTime?' · رُفع '+fmt(new Date(r.it.createdDateTime)):''}`}catch(e){}return r.file}).catch(e=>{me.err=e;console.warn('fs78',e);return null})}
+function dl78(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+const canShare78=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+window.addEventListener('click',async ev=>{
+ const b=ev.target.closest&&ev.target.closest('[data-act="fs78w"],[data-act="fs78d"],[data-act="fs78o"]');
+ if(b){ev.preventDefault();ev.stopImmediatePropagation();const S0=FS78;if(!S0)return;const a=b.dataset.act;
+  if(a==='fs78o'){window.open(S0.url,'_blank','noopener');closeModal();return}
+  if(!S0.file){toast('جاري تجهيز الملف…');await S0.p;if(!S0.file){toast('تعذّر تحميل الملف · افتحه من «فتح الملف»');return}}
+  const f=S0.file;
+  if(a==='fs78d'){dl78(f);toast('تم تنزيل الملف ✓');closeModal();return}
+  if(a==='fs78w'){if(canShare78(f)){try{await navigator.share({files:[f],title:f.name});closeModal();return}catch(e){if(e&&e.name==='AbortError')return}}
+   dl78(f);window.open(`https://wa.me/?text=${encodeURIComponent('مرفق: '+f.name)}`,'_blank','noopener');toast('نزل الملف · أرفقه في محادثة واتساب');closeModal();return}
+  return}
+ const l=ev.target.closest&&ev.target.closest('a[href]');if(!l||l.closest('.fs78')||l.dataset.raw!=null)return;if(!l.closest('#main,#layer'))return;
+ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;const u=l.getAttribute('href');if(!isFile78(u))return;
+ ev.preventDefault();ev.stopImmediatePropagation();const t=(l.getAttribute('title')||'').trim();sheet78(u,t&&!/^افتح/.test(t)?t:fname78(u).replace(/\.[^.]+$/,''))},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
