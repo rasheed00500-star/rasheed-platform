@@ -1507,6 +1507,14 @@ th.n73,td.n73{width:36px;text-align:center}
 .n80t{background:var(--bg);font-size:12.5px;font-weight:700;color:var(--mute);padding:9px 20px;border-top:0}
 .n80c{text-align:right;font-size:13.5px;overflow-wrap:anywhere}.n80r .inp{height:38px}
 @media (max-width:760px){.n80t{display:none}.n80r{grid-template-columns:1fr;gap:6px}}
+/* v81 · ملخص الأسبوع */
+.wk81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.wk81c{padding:14px 18px;border-top:3px solid}
+.wk81h{display:flex;align-items:center;gap:8px;margin-bottom:4px}.wk81h b{font-size:15px}.wk81h .lnk{background:none;border:0;color:var(--br);font:inherit;cursor:pointer}
+.wk81r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.wk81r.cl{cursor:pointer}
+.wk81r .ico{width:32px;height:32px;flex:none}.wk81r .tx{flex:1;min-width:0}.wk81r .tx b{display:block;font-size:13.5px}.wk81r .tx small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.wk81r .btn{flex:none;white-space:nowrap}.wk81m{padding:8px 0 0}
+@media (max-width:860px){.wk81{grid-template-columns:1fr}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3793,7 +3801,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201163902';
+const APPV18='20261201164932';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7188,11 +7196,11 @@ const FX79=[
  ['أيهم سدد اليوم الصبح','سدّد أيهم اليوم صباحاً'],
  ['تجديد الاستمارة أولاً · تجديد الفحص الدوري أولاً','تجديد الاستمارة والفحص الدوري أولاً']];
 const RX79=[
- [/^شغّالة$/,'مفعّلة'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
+ [/^شغّالة$/,'مفعّلة'],[/^ابدأ إجراء$/,'بدء إجراء'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
  [/منتهي من (\d+) (يوم|أيام|يوماً)/g,(m,n)=>'منتهٍ منذ '+dN79(n)],
  [/عقدان ينتهي (خلال [^·]*?) وينتظر قرارك/g,'عقدان ينتهيان $1 وينتظران قرارك'],
  [/يبدأ بـ«([^»]+)» وينتهي بـ«\1»\./g,'خطوة واحدة: «$1».']];
-const TST79=new RegExp(FX79.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|^شغّال|^موقف$|منتهي من \\d|عقدان ينتهي|وينتهي بـ«');
+const TST79=new RegExp(FX79.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|^شغّال|^موقف$|^ابدأ إجراء$|منتهي من \\d|عقدان ينتهي|وينتهي بـ«');
 function fx79s(v){let r=v;for(const [a,b] of FX79)if(r.includes(a))r=r.split(a).join(b);const t=r.trim();for(const [re,to] of RX79){if(re.source.startsWith('^')){if(re.test(t))r=r.replace(t,t.replace(re,to))}else r=r.replace(re,to)}return r}
 function fix79(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.isContentEditable)return NodeFilter.FILTER_REJECT;return TST79.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});const L=[];let n;while((n=tw.nextNode()))L.push(n);for(const x of L){const v=x.nodeValue;const r=fx79s(v);if(r!==v)x.nodeValue=r}
  try{root.querySelectorAll&&root.querySelectorAll('textarea').forEach(t=>{if(t.dataset.fx79)return;t.dataset.fx79=1;const v=t.value;if(TST79.test(v)){const r=fx79s(v);if(r!==v)t.value=r}})}catch(e){}}
@@ -7231,6 +7239,38 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
  if(b.dataset.act==='n80all'){const L=[...document.querySelectorAll('[data-n80]')].map(i=>[i.dataset.n80,i.value]).filter(x=>x[1].trim());if(!L.length){toast('اكتب الأسماء أولاً');return}
   act(async()=>{for(const [s,v] of L){const [k,id]=s.split(':');await save80(k,+id,v)}},L.length===1?'تم حفظ الاسم ✓':`تم حفظ ${L.length===2?'اسمين':L.length+' أسماء'} ✓`);return}
  const [,k,id]=b.dataset.act.split(':');act(async()=>{await save80(k,+id,val(k+':'+id))},'تم الحفظ ✓')},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v81 · «ملخص الأسبوع»: بطاقتا «تنتهي خلال 35 يوماً» و«نواقص تحتاج متابعة» ===================== */
+const KW81={iq:/إقامة/,wp:/رخصة عمل|رخصة العمل|إقامة/,pp:/جواز/,reg:/استمارة/,insp:/فحص/,ins:/تأمين/,op:/تشغيل/,auth:/تفويض/,dc:/بطاقة سائق|بطاقة السائق/,ce:/عقد/,co:/./};
+function procFor81(r){try{const P=(S.procs||[]).filter(p=>p.task&&!p.task.done);const kw=KW81[r.k]||/./;
+ if(String(r.go).startsWith('emp-')){const id=+r.go.slice(4);return P.find(p=>p.emp===id&&kw.test(p.title||''))}
+ if(String(r.go).startsWith('veh-')){const id=+r.go.slice(4);return P.find(p=>p.veh===id&&kw.test(p.title||''))}return null}catch(e){return null}}
+const left81=n=>n<0?(n===-1?'انتهت منذ يوم':n===-2?'انتهت منذ يومين':'انتهت منذ '+dy79(-n)):n===0?'تنتهي اليوم':n===1?'تنتهي غداً':'بعد '+dy79(n);
+const row81=(i,c,t,s,btn,go)=>`<div class="wk81r${go?' cl':''}"${go?` data-go="${go}"`:''}><span class="ico" style="background:${c[0]};color:${c[1]}">${ic(i,16)}</span><div class="tx"><b>${t}</b><small>${s}</small></div>${btn||''}</div>`;
+function cards81(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return '';
+ const A=['#FFF3E0','#B4690E'],R=['#FDECEA','#C23B32'];const EI={iq:'idc',wp:'brief',pp:'pass',reg:'idc',insp:'tool',ins:'umb',op:'truck',auth:'shield',dc:'idc',ce:'file',co:'file',med:'heart'};
+ const X=expRows().filter(r=>r.date&&r.n!=null&&r.n<=W18k(r.k)&&r.n>-3650).sort((a,b)=>a.n-b.n);
+ const rowsA=X.slice(0,8).map(r=>{const p=procFor81(r);const st=p?` · الإجراء جارٍ${p.task.curStep?': الخطوة '+p.task.curStep.n+' من '+p.task.steps.length:''}`:'';
+  const b=p?`<button class="btn sm" data-go="proc-${p.id}">فتح</button>`:(['iq','pp','reg','insp','op','auth','dc','wp'].includes(r.k)&&/^(emp|veh)-/.test(r.go)?`<button class="btn sm" data-act="wk81p:${r.go}">بدء إجراء</button>`:`<button class="btn sm" data-act="${esc(r.upd||'go:'+r.go)}">تحديث</button>`);
+  return row81(EI[r.k]||'file',r.n<0?R:A,`${esc(expLbl(r.k))} · ${esc(r.owner)}`,`${r.n<0?'انتهت':'تنتهي'} ${esc(r.date)} · ${left81(r.n)}${st}`,b,null)}).join('');
+ const more=X.length>8?`<div class="mini wk81m">و${X.length-8} غيرها في «الانتهاءات»</div>`:'';
+ const M=[];try{if(IMGCACHE){let n=0;visEmp().forEach(e=>{const nm=IMGCACHE.d.emp[e.id]||[];n+=REQIMG.emp(e).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});visVeh().forEach(v=>{const nm=IMGCACHE.d.veh[v.id]||[];n+=REQIMG.veh(v).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});if(n)M.push(row81('upload',R,`${n} ${n===1?'صورة مستند ناقصة':n===2?'صورتا مستندين ناقصتان':n<=10?'صور مستندات ناقصة':'صورة مستند ناقصة'}`,'الإقامات والجوازات والعقود وصور الاستمارات',`<button class="btn sm" data-act="wk81i">صور المستندات</button>`))}}catch(e){}
+ const nc=visVeh().filter(noCover);if(nc.length)M.push(row81('userx',R,`${nc.length===1?'سيارة واحدة':nc.length===2?'سيارتان':nc.length<=10?nc.length+' سيارات':nc.length+' سيارة'} بلا مستخدم فعلي ولا تفويض داخلي`,esc(nc.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(nc.length>3?'…':'')),`<button class="btn sm" data-act="wk81v">عرض</button>`));
+ const rn=visVeh().filter(v=>v.regRn).sort((a,b)=>days(a.reg||'01/01/2100')-days(b.reg||'01/01/2100'));if(rn.length)M.push(row81('repeat',R,`${rn.length===1?'استمارة واحدة':rn.length===2?'استمارتان':rn.length+' استمارات'} «قيد التجديد»`,esc(rn.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(rn.length>3?'…':'')),`<button class="btn sm" data-go="veh-${rn[0].id}">تحقّق</button>`));
+ const ix=visVeh().filter(v=>v.insp&&days(v.insp)<0);if(ix.length)M.push(row81('tool',R,`${ix.length===1?'فحص دوري منتهٍ':ix.length===2?'فحصان دوريان منتهيان':ix.length+' فحوص دورية منتهية'}`,esc(ix.slice(0,4).map(v=>v.l+' '+v.n).join('، ')+(ix.length>4?'…':'')),`<button class="btn sm" data-act="wk81x">عرض</button>`));
+ const cA=`<section class="card wk81c" style="border-top-color:#B4690E"><div class="wk81h"><b>${X.some(r=>r.n<0)?'منتهية أو تنتهي خلال 35 يوماً':'تنتهي خلال 35 يوماً'}</b>${X.length?pill(String(X.length),X.some(r=>r.n<0)?'exp':'soon',0):''}<span style="flex:1"></span><button class="lnk" data-go="expiry">الانتهاءات ‹</button></div>${rowsA||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا يوجد ما ينتهي خلال 35 يوماً</div>`}${more}</section>`;
+ const cB=`<section class="card wk81c" style="border-top-color:#C23B32"><div class="wk81h"><b>نواقص تحتاج متابعة</b>${M.length?pill(String(M.length),'exp',0):''}<span style="flex:1"></span><button class="lnk" data-go="missing">بيانات ناقصة ‹</button></div>${M.join('')||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا توجد نواقص</div>`}</section>`;
+ if(!IMGCACHE&&!window.__scanning){setTimeout(()=>{if(!IMGCACHE&&!window.__scanning){window.__scanning=1;scanImages().finally(()=>{window.__scanning=0})}},50)}
+ return `<div class="wk81">${cA}${cB}</div>`}
+{const o=PAGES.weekly;if(o)PAGES.weekly=function(){let h=o.apply(this,arguments);try{const c=cards81();if(!c)return h;const t=document.createElement('template');t.innerHTML=h;const kids=[...t.content.children];const tgt=kids.find(x=>/إنجازك هذا الأسبوع|إنجاز الفريق هذا الأسبوع/.test(x.textContent));
+ if(tgt)tgt.insertAdjacentHTML('beforebegin',c);else t.content.appendChild(document.createRange().createContextualFragment(c));return t.innerHTML}catch(x){console.warn('v81',x);return h}}}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="wk81"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.act;
+ if(a.startsWith('wk81p:')){const g=a.slice(6);const [k,id]=g.split('-');pick21(k==='emp'?{eid:+id}:{vid:+id});return}
+ if(a==='wk81i'){ui.mt='img';go('missing');return}
+ if(a==='wk81v'){ui.vf='nouser';go('vehicles');return}
+ if(a==='wk81x'){ui.rf={cat:'veh',rep:'insp',st:'exp',win:35};go('reports');return}},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
