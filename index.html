@@ -3829,7 +3829,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201180527';
+const APPV18='20261201181221';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7309,7 +7309,7 @@ try{Object.assign(CR,{all82:['مهامي','الكل']});Object.assign(PAGEI,{all
 const WD82=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dd82=n=>typeof dy79==='function'?dy79(n):n+' يوم';
 const isUrg82=t=>!!(t&&t.raw&&t.raw.Priority==='عاجل');
-const byWho82=t=>{const a=t&&t.raw&&t.raw.AssignedBy;if(!a)return '';const k=KEY[a];if(k===S.me)return 'عاجلة منك';return 'عاجلة من '+(PEOPLE[k]?PEOPLE[k].name.split(' ')[0]:a)};
+const byWho82=t=>{const a=t&&t.raw&&t.raw.AssignedBy;if(!a)return '';const k=KEY[a];if(!k||!PEOPLE[k])return 'عاجلة من المنصة تلقائياً';if(k===S.me)return 'عاجلة منك';return 'عاجلة من '+(PEOPLE[k]?PEOPLE[k].name.split(' ')[0]:a)};
 const when82=d=>{if(!d)return '';const n=days(d);if(n===0)return 'اليوم';if(n===1)return 'غداً · '+d;const x=D(d);return (x?WD82[x.getDay()]+' ':'')+d};
 const docsOn82=()=>!(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta));
 /* كل ما عليّ من مهام وخطوات إجراءات مفتوحة */
