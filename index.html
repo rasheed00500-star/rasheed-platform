@@ -1515,6 +1515,25 @@ th.n73,td.n73{width:36px;text-align:center}
 .wk81r .ico{width:32px;height:32px;flex:none}.wk81r .tx{flex:1;min-width:0}.wk81r .tx b{display:block;font-size:13.5px}.wk81r .tx small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .wk81r .btn{flex:none;white-space:nowrap}.wk81m{padding:8px 0 0}
 @media (max-width:860px){.wk81{grid-template-columns:1fr}}
+/* v82 · تبويب «الكل» */
+.al82g{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.al82g>.al82:first-child{grid-column:1/-1}
+@media(max-width:820px){.al82g{grid-template-columns:1fr}}
+.al82{padding:0;overflow:hidden;min-width:0}
+.al82h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln,#EEE)}
+.al82h .no{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.al82h b{font-size:15px}
+.al82h .pill{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px}
+.al82h .lnk{background:none;border:0;color:var(--br,#0F7C86);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.al82r{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--ln,#F1F1F1);padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+.al82r:last-child{border-bottom:0}
+.al82r:hover{background:var(--bg2,#F7F9F9)}
+.al82r .k{width:22px;height:22px;border-radius:50%;background:var(--bg2,#F1F4F4);color:var(--mu,#667);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.al82r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.al82r .tx b{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al82r .tx small{font-size:12px;color:var(--mu,#667)}
+.al82r .tx small.x{color:#C23B32}
+.al82r>svg{opacity:.45;flex:none}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3801,7 +3820,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201164932';
+const APPV18='20261201172113';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7271,6 +7290,28 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
  if(a==='wk81i'){ui.mt='img';go('missing');return}
  if(a==='wk81v'){ui.vf='nouser';go('vehicles');return}
  if(a==='wk81x'){ui.rf={cat:'veh',rep:'insp',st:'exp',win:35};go('reports');return}},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v82 · تبويب «الكل» في «مهامي»: العاجل ثم المهام ثم خطوات الإجراءات ثم المتابعات ثم الملاحظات ===================== */
+try{Object.assign(CR,{all82:['مهامي','الكل']});Object.assign(PAGEI,{all82:'layers'});Object.assign(SECT,{all82:'g'});Object.assign(ROUTEBASE,{all82:'tasks'})}catch(e){}
+const due82=d=>{if(!d)return 'بدون موعد';const n=days(d);return n<0?'متأخرة '+(typeof dy79==='function'?dy79(-n):(-n)+' يوم'):n===0?'موعدها اليوم':n===1?'موعدها غداً':'موعدها '+d};
+function data82(){const me=S.me;const seen=new Set();const sp=g=>/-\d+$/.test(g||'');const take=(arr)=>arr.filter(x=>{if(!x.go)return false;if(sp(x.go)){if(seen.has(x.go))return false;seen.add(x.go)}return true});
+ let U=[];try{U=take((typeof urg35==='function'?urg35():prio28()).map(x=>({t:x.t,s:x.s||'',go:x.go,lv:x.lv})))}catch(e){}
+ const T=take((S.tasks||[]).filter(t=>!t.done&&!t.steps&&t.who===me).sort((a,b)=>(a.due?days(a.due):9e9)-(b.due?days(b.due):9e9)).map(t=>({t:t.title,s:due82(t.due)+(t.co?' · '+t.co:''),go:'task-'+t.id,late:t.due&&days(t.due)<0})));
+ const P=take((S.procs||[]).filter(p=>p.task&&!p.task.done&&p.task.curStep&&p.task.curWho===me).sort((a,b)=>(a.task.curDue?days(a.task.curDue):9e9)-(b.task.curDue?days(b.task.curDue):9e9)).map(p=>({t:p.title,s:`الخطوة ${p.task.cur+1} من ${p.task.steps.length}: ${p.task.curStep.t}`+(p.task.curDue?' · '+due82(p.task.curDue):''),late:p.task.curDue&&days(p.task.curDue)<0,go:'proc-'+p.id})));
+ let F=[];try{if(me!=='k'){F=F.concat(payList22().map(x=>({t:x.p.title,s:x.lapsed?'رخصة العمل أُلغيت لعدم السداد':x.sent?'بانتظار سداد أيهم':'لم يُرسل طلب السداد لأيهم بعد',go:'proc-'+x.p.id})))}
+  F=F.concat(empWaits24().map(x=>({t:x.p.title,s:'بانتظار الموظف'+(x.e?' · '+x.e.name:''),go:'proc-'+x.p.id})),agWaits24().map(x=>({t:x.p.title,s:'بانتظار الجهة',go:'proc-'+x.p.id})))}catch(e){}
+ F=take(F);
+ let N=[];try{N=nOpen30().slice().sort(typeof nSort30==='function'?nSort30:()=>0).map(n=>({t:n.t,s:(()=>{const x=nDue30(n);return x===null?'بدون موعد':x<0?'فات موعدها منذ '+dy79(-x):x===0?'موعدها اليوم':x===1?'موعدها غداً':'موعدها '+dayName14(D(fd30(n.d)))})(),late:nDue30(n)!==null&&nDue30(n)<0,go:'note-'+n.id}))}catch(e){}N=take(N);
+ return {U,T,P,F,N,total:U.length+T.length+P.length+F.length+N.length}}
+function page82(){const D=data82();
+ const sec=(n,i,c,t,rows,route,emp)=>`<section class="card al82"><div class="al82h"><span class="no" style="background:${c[0]};color:${c[1]}">${n}</span><span style="color:${c[1]};display:inline-flex">${ic(i,18)}</span><b>${t}</b><span class="pill" style="background:${c[0]};color:${c[1]}">${rows.length}</span><span style="flex:1"></span><button class="lnk" data-go="${route}">عرض الكل ‹</button></div>
+  ${rows.length?rows.map((r,k)=>`<button class="al82r" data-go="${esc(r.go)}"><span class="k">${k+1}</span><span class="tx"><b>${esc(r.t)}</b>${r.s?`<small class="${r.late||r.lv==='u'?'x':''}">${esc(r.s)}</small>`:''}</span>${ic('left',14)}</button>`).join(''):`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} ${emp}</div>`}</section>`;
+ return `<div class="ph"><div><h1>الكل</h1><p>كل ما عليك في صفحة واحدة، مرتّباً من الأهم · اضغط أي سطر ليفتح مباشرة</p></div><div class="acts"><button class="btn pri" data-act="newtask">${ic('plus',16,'#fff')}مهمة جديدة</button></div></div>
+ <div class="al82g">${sec(1,'alert',['#FDECEA','#C23B32'],'العاجل جداً',D.U,'prio','لا يوجد ما هو عاجل')}${sec(2,'check',['#FFF3E0','#B4690E'],'مهامي',D.T,'tasks','لا توجد مهام مفتوحة')}${S.me==='k'?'':sec(3,'layers',['#F1ECFA','#6B4FA8'],'خطوات الإجراءات المسندة إليّ',D.P,'procs','لا توجد خطوات مسندة إليك')}${sec(S.me==='k'?3:4,'repeat',['#EAF1FB','#2364AA'],'المتابعات',D.F,'pay','لا يوجد ما ننتظره')}${sec(S.me==='k'?4:5,'note',['#FFF8E1','#9A6B00'],'ملاحظاتي',D.N,'notes','لا توجد ملاحظات')}</div>`}
+PAGES.all82=()=>{let h=page82();try{if(typeof ON35!=='function'||ON35())h=tabs35('all82')+h}catch(e){}return h};
+{const o=tabs35;tabs35=function(cur){let h=o.apply(this,arguments);try{let n=0;try{n=data82().total}catch(e){}const b=`<button class="tb35 ${cur==='all82'?'on':''}" data-go="all82">${ic('layers',15)}الكل${n?`<span>${n}</span>`:''}</button>`;h=h.replace('<div class="tl35">','<div class="tl35">'+b)}catch(x){}return h}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
