@@ -3869,7 +3869,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202002142';
+const APPV18='20261202002640';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7467,7 +7467,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 
 /*FUSHA-OFF*/
 /* ===================== v84 · الرئيسية المختصرة: ستة أرقام + «ابدأ بهذه الآن» + «هذا الأسبوع» ===================== */
-const navN84=r=>{try{const n=(NAV[S.me]||[]).find(x=>Array.isArray(x)&&x[2]===r);const v=n&&typeof n[3]==='function'?n[3]():0;return +v||0}catch(e){return 0}};
+const navN84=r=>{try{const n=(NAV[S.me]||[]).find(x=>Array.isArray(x)&&x[2]===r);if(n&&typeof n[3]==='function')return +n[3]()||0;if(r==='expiry')return expRows().filter(x=>x.n!=null&&x.n<=W18k(x.k)).length;return 0}catch(e){return 0}};
 function week84(){const ws=new Date(TODAY);ws.setDate(ws.getDate()-ws.getDay());ws.setHours(0,0,0,0);const we=new Date(ws);we.setDate(we.getDate()+6);
  const dOn=t=>{const r=t.raw||rawTask&&rawTask(t.id)||{};return r.DoneOn?new Date(r.DoneOn):null};
  const calc=who=>{let d=0,o=0;(S.tasks||[]).forEach(t=>{if(t.steps||!who.includes(t.who))return;if(typeof canSeeTask==='function'&&!canSeeTask(t))return;
