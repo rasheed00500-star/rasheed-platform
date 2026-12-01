@@ -3890,7 +3890,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202004814';
+const APPV18='20261202005013';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7551,7 +7551,7 @@ notifPop=function(){const f=ui.nf85||'all',ar=!!ui.nar85;const L=live85();const 
   return hd+`<div class="nf85r ${g.new?'nw':''}"${one?` data-notif="${it.id}" role="button" tabindex="0"`:''}><span class="ico" style="background:${c[0]};color:${c[1]}">${ic(it.i,16)}</span><div class="tx"><div class="t">${esc(lbl(g))}${one?'':`<span class="cn">${g.items.length}</span>`}${tag(g)}</div><div class="mini">${g.info?'للعلم · ':''}${one?esc(it.sub0?it.sub0+' · ':'')+when(new Date(it.at).toISOString()):'آخر تنبيه '+when(new Date(g.at).toISOString())}</div>${subL}</div>${g.new?'<i class="dt"></i>':''}</div>`}).join('');
  const st=window.__nc85||{};const foot=[];const tn=(n,adj)=>n===1?'تنبيه واحد'+(adj?' '+adj[0]:''):n===2?'تنبيهان'+(adj?' '+adj[1]:''):n<=10?`<b>${n}</b> تنبيهات`+(adj?' '+adj[2]:''):`<b>${n}</b> تنبيهاً`+(adj?' '+adj[3]:'');if(st.done)foot.push(`${ic('ok',13,'#0F7C86')} أُخفي تلقائياً ${tn(st.done)} عن أمور أُنجزت`);if(st.dup)foot.push(`ودُمج ${tn(st.dup,['مكرر','مكرران','مكررة','مكرراً'])}`);
  const chip=(k,l,n)=>`<button class="${f===k?'on':''}" data-act="nf85:${k}">${l}${n!=null?` · ${n}`:''}</button>`;
- return `<div class="pop nf85" role="dialog" aria-label="التنبيهات"><div class="nf85h"><b>${ar?'أرشيف التنبيهات':'التنبيهات'}</b>${!ar&&nAct?`<span class="tg82 u">${nAct} ${nAct===1?'تحتاج إجراء':'تحتاج إجراء'}</span>`:''}${ar?`<button class="lnk" data-act="nar85">‹ رجوع</button>`:`<button class="lnk" data-act="readall">تعليم الكل كمقروء</button>`}</div>
+ return `<div class="pop nf85" role="dialog" aria-label="التنبيهات"><div class="nf85h"><b>${ar?'أرشيف التنبيهات':'التنبيهات'}</b>${!ar&&nAct?`<span class="tg82 u">${nAct} ${nAct===1?'جديد يحتاج إجراء':nAct===2?'جديدان يحتاجان إجراء':'جديدة تحتاج إجراء'}</span>`:''}${ar?`<button class="lnk" data-act="nar85">‹ رجوع</button>`:`<button class="lnk" data-act="readall">تعليم الكل كمقروء</button>`}</div>
  <div class="nf85c">${chip('all','الكل',all.length)}${chip('act','تحتاج إجراء',act.length)}${chip('info','للعلم',inf.length)}</div>
  <div class="nf85l">${rows||`<div class="empty" style="padding:22px">${ic('ok',18,'var(--br)')} لا توجد تنبيهات</div>`}</div>
  <div class="nf85f">${foot.length?`<div>${foot.join('، ')}</div>`:''}<div>${ic('clock',13)} ما مضى عليه أكثر من أسبوعين ينتقل إلى «الأرشيف» ولا يُحسب في الجرس${!ar&&A.length?` · <button class="lnk" data-act="nar85">عرض الأرشيف (${A.length})</button>`:''}</div></div></div>`};
