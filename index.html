@@ -1583,6 +1583,27 @@ th.n73,td.n73{width:36px;text-align:center}
 .hm84b .bar{height:8px;border-radius:9px;background:#EEF1F1;overflow:hidden}.hm84b .bar i{display:block;height:100%;border-radius:9px}
 .hm84l{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}.hm84l>div{flex:1}.hm84l b{font-size:14px}.hm84l small{display:block;font-size:12px;color:var(--mu,#7A8585)}
 .hm84x{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+
+/* v85 · التنبيهات */
+.pop.nf85{width:min(440px,calc(100vw - 24px))}
+.nf85h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line2,#EEE)}.nf85h b{font-size:15px}
+.nf85h .lnk,.nf85f .lnk{margin-inline-start:auto;background:none;border:0;color:var(--br,#0F7C86);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.nf85f .lnk{margin:0;padding:0}
+.nf85c{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line2,#F1F1F1);flex-wrap:wrap}
+.nf85c button{padding:4px 12px;border-radius:99px;border:1px solid var(--line2,#E3E8E8);background:none;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+.nf85c button.on{background:#E6F4F1;color:#0F7C86;border-color:#BFE0D9;font-weight:700}
+.nf85l{max-height:60vh;overflow-y:auto}
+.nf85d{padding:7px 16px 4px;font-size:12px;font-weight:800;color:var(--mu,#7A8585);background:var(--bg,#FAFBFB)}
+.nf85r{display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-bottom:1px solid var(--line2,#F1F1F1)}
+.nf85r[data-notif]{cursor:pointer}.nf85r[data-notif]:hover{background:var(--bg,#F7F9F9)}
+.nf85r .ico{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nf85r .tx{flex:1;min-width:0}.nf85r .t{font-size:13.5px;font-weight:600}.nf85r.nw .t{font-weight:800}
+.nf85r .cn{display:inline-block;margin-inline-start:6px;font-size:11px;background:#EEF1F1;color:#5E6B6B;border-radius:99px;padding:0 7px;vertical-align:1px}
+.nf85r .dt{width:8px;height:8px;border-radius:50%;background:var(--br,#0F7C86);margin-top:6px;flex:none}
+.nf85s{margin-top:6px;padding-inline-start:10px;border-inline-start:2px solid #E3E8E8;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.nf85s button{background:none;border:0;padding:1px 0;font:inherit;font-size:12.5px;color:#556;cursor:pointer;text-align:right}
+.nf85s button:hover{color:var(--br,#0F7C86);text-decoration:underline}.nf85s button.nw{color:inherit;font-weight:700}
+.nf85f{padding:10px 16px;font-size:12px;color:#5E6B6B;background:#F2F8F7;border-top:1px solid #DCEBE8;line-height:1.9}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3869,7 +3890,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202002936';
+const APPV18='20261202004258';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7499,6 +7520,49 @@ function home84(){const D=data82();const foresta=docsOn82();
   let extra='';try{const t=document.createElement('template');t.innerHTML=old;const mt=t.content.querySelector('.mt38b');if(mt)extra+=mt.outerHTML}catch(e){}
   try{const c=card60();if(c)extra+=c}catch(e){}try{const c=pendCard62(pending62());if(c)extra+=c}catch(e){}
   return pre+h+(extra?`<div class="hm84x">${extra}</div>`:'')}catch(e){console.warn('home84',e);return old}}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v85 · التنبيهات: تجميع المتشابه + «تحتاج إجراء / للعلم» + تنظيف تلقائي + أرشيف بعد أسبوعين ===================== */
+const INFO85=n=>n.i==='ok'||/(أنهى|أنهت|استلم|استلمت|اعتمد|اعتمدت|مهمة جديدة|مهام جديدة)/.test(n.t||'');
+const MSG85=n=>n.i==='inbox'||n.i==='send'||/^msg-/.test(n.go||'')||/(كتب|كتبت|ردّ|رد على|تحتاج مساعدة|رجّعت|رجّع)/.test(n.t||'');
+const age85=n=>n.at?Math.floor((Date.now()-n.at)/864e5):0;
+function key85(n){const t=n.t||'';let m;if((m=/^(\S+) (أنهى|أنهت) «(.+)»$/.exec(t)))return [`${m[1]} ${m[2]}`,m[3],'done'];
+ if(n.i==='truck')return ['النقل والتراخيص',t,''];const i=t.indexOf(':');if(i>3&&i<45)return [t.slice(0,i).trim(),t.slice(i+1).trim(),''];return [t,'','']}
+{const o=build;build=function(){const r=o.apply(this,arguments);try{
+ S.notifs=(RAW.Notifications||[]).filter(n=>KEY[n.ToUser]===S.realMe).sort((a,b)=>new Date(b.Created)-new Date(a.Created)).map(n=>({id:n.id,to:S.realMe,i:n.Icon||'bell',c:'#2364AA',t:n.Title,s:(n.Sub||'')+' · '+when(n.Created),sub0:n.Sub||'',new:!n.IsRead,go:n.Link||'home',at:n.Created?new Date(n.Created).getTime():0}));
+ S.notifs.forEach(n=>{n.info=INFO85(n);n.arch=age85(n)>14})}catch(e){console.warn('v85 build',e)}return r}}
+const live85=()=>(S.notifs||[]).filter(n=>!n.arch);
+function groups85(L){const G=new Map();L.forEach(n=>{const [k,sub,kind]=key85(n);const gk=(n.info?'i:':'a:')+k;if(!G.has(gk))G.set(gk,{k,kind,info:n.info,items:[],at:0});const g=G.get(gk);if(!g.items.some(x=>x.t===n.t))g.items.push(Object.assign({},n,{sub}));else{const x=g.items.find(x=>x.t===n.t);if(n.new)x.new=true}g.at=Math.max(g.at,n.at)});
+ return [...G.values()].map(g=>Object.assign(g,{new:g.items.some(x=>x.new)})).sort((a,b)=>b.at-a.at)}
+const actN85=()=>groups85(live85().filter(n=>n.new&&!n.info)).length;
+/* رقم الجرس = ما يحتاج إجراء فقط */
+{const o=topbar;topbar=function(){let h=o.apply(this,arguments);try{const n=actN85();h=h.replace(/(<button class="ib" data-act="notif"[^>]*>[\s\S]*?)(<b class="bd">\d+<\/b>)?(<\/button>)/,(m,a,b,c)=>a+(n?`<b class="bd">${n}</b>`:'')+c)}catch(e){}return h}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded){const n=actN85();document.title=(n?`(${n}) `:'')+'منصة رشيد'}}catch(e){}return r}}
+notifPop=function(){const f=ui.nf85||'all',ar=!!ui.nar85;const L=live85();const A=(S.notifs||[]).filter(n=>n.arch);
+ const all=groups85(ar?A:L);const act=all.filter(g=>!g.info),inf=all.filter(g=>g.info);const G=f==='act'?act:f==='info'?inf:all;
+ const nAct=groups85(L.filter(n=>n.new&&!n.info)).length;
+ const C=g=>{const i=g.items[0].i;return i==='alert'?['#FDECEA','#C23B32']:i==='truck'?['#FFF3E0','#B4690E']:(i==='inbox'||i==='send')?['#EAF1FB','#2364AA']:i==='ok'?['#E6F4F1','#0F7C86']:['#F1ECFA','#6B4FA8']};
+ const lbl=g=>{const n=g.items.length;if(g.kind==='done'&&n>1)return `${g.k} ${n===2?'مهمتين':n<=10?n+' مهام':n+' مهمة'}`;return n===1&&g.items[0].sub&&g.kind!=='done'&&g.k!=='النقل والتراخيص'?g.items[0].t:n===1&&g.kind==='done'?g.items[0].t:g.k};
+ const tag=g=>g.info?'':MSG85(g.items[0])?'<span class="tg82 u">يحتاج رداً</span>':'<span class="tg82 u">يحتاج إجراء</span>';
+ const day=at=>{const d=new Date(at);d.setHours(0,0,0,0);const t=new Date();t.setHours(0,0,0,0);const x=Math.round((t-d)/864e5);return x<=0?'اليوم':x===1?'أمس':x<=7?'هذا الأسبوع':'قبل أكثر من أسبوع'};
+ let cur='';const rows=G.slice(0,40).map(g=>{const d=ar?'الأرشيف':day(g.at);const hd=d!==cur?`<div class="nf85d">${d}</div>`:'';cur=d;const c=C(g);const one=g.items.length===1;const it=g.items[0];
+  const subL=one?'':`<div class="nf85s">${g.items.slice(0,6).map(x=>`<button data-notif="${x.id}" class="${x.new?'nw':''}">${esc(x.sub||x.t)}</button>`).join('')}${g.items.length>6?`<span class="mini">و${g.items.length-6} غيرها</span>`:''}</div>`;
+  return hd+`<div class="nf85r ${g.new?'nw':''}"${one?` data-notif="${it.id}" role="button" tabindex="0"`:''}><span class="ico" style="background:${c[0]};color:${c[1]}">${ic(it.i,16)}</span><div class="tx"><div class="t">${esc(lbl(g))}${one?'':`<span class="cn">${g.items.length}</span>`}${tag(g)}</div><div class="mini">${g.info?'للعلم · ':''}${one?esc(it.sub0?it.sub0+' · ':'')+when(new Date(it.at).toISOString()):'آخر تنبيه '+when(new Date(g.at).toISOString())}</div>${subL}</div>${g.new?'<i class="dt"></i>':''}</div>`}).join('');
+ const st=window.__nc85||{};const foot=[];if(st.done)foot.push(`${ic('ok',13,'#0F7C86')} أُخفي تلقائياً <b>${st.done}</b> ${st.done===1?'تنبيه':'تنبيهاً'} عن أمور أُنجزت`);if(st.dup)foot.push(`دُمج <b>${st.dup}</b> ${st.dup===1?'تنبيه مكرر':'تنبيهاً مكرراً'}`);
+ const chip=(k,l,n)=>`<button class="${f===k?'on':''}" data-act="nf85:${k}">${l}${n!=null?` · ${n}`:''}</button>`;
+ return `<div class="pop nf85" role="dialog" aria-label="التنبيهات"><div class="nf85h"><b>${ar?'أرشيف التنبيهات':'التنبيهات'}</b>${!ar&&nAct?`<span class="tg82 u">${nAct} ${nAct===1?'تحتاج إجراء':'تحتاج إجراء'}</span>`:''}${ar?`<button class="lnk" data-act="nar85">‹ رجوع</button>`:`<button class="lnk" data-act="readall">تعليم الكل كمقروء</button>`}</div>
+ <div class="nf85c">${chip('all','الكل',all.length)}${chip('act','تحتاج إجراء',act.length)}${chip('info','للعلم',inf.length)}</div>
+ <div class="nf85l">${rows||`<div class="empty" style="padding:22px">${ic('ok',18,'var(--br)')} لا توجد تنبيهات</div>`}</div>
+ <div class="nf85f">${foot.length?`<div>${foot.join('، ')}</div>`:''}<div>${ic('clock',13)} ما مضى عليه أكثر من أسبوعين ينتقل إلى «الأرشيف» ولا يُحسب في الجرس${!ar&&A.length?` · <button class="lnk" data-act="nar85">عرض الأرشيف (${A.length})</button>`:''}</div></div></div>`};
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="nf85:"],[data-act="nar85"]');if(!b)return;ev.stopPropagation();ev.preventDefault();if(b.dataset.act==='nar85'){ui.nar85=!ui.nar85;ui.nf85='all'}else ui.nf85=b.dataset.act.slice(5);render()},true);
+/* تنظيف تلقائي مرة في كل جلسة: ما أُنجز يُعلَّم مقروءاً، والمكرر يُدمج (لا حذف) */
+async function clean85(){if(window.__nc85run||!S.loaded||!S.realMe)return;window.__nc85run=1;const st={done:0,dup:0};const seen=new Set();const todo=[];
+ (S.notifs||[]).forEach(n=>{if(!n.new)return;let why='';const m=/^(task|proc)-(\d+)$/.exec(n.go||'');if(m){const t=(S.tasks||[]).find(x=>x.id==+m[2]);if(t&&t.done)why='done'}
+  if(!why){if(seen.has(n.t))why='dup';else seen.add(n.t)}if(why)todo.push([n,why])});
+ for(const [n,why] of todo.slice(0,120)){try{await spPatch('Notifications',n.id,{IsRead:true});const r=(RAW.Notifications||[]).find(x=>x.id==n.id);if(r)r.IsRead=true;n.new=false;st[why]++}catch(e){break}}
+ window.__nc85=st;if(st.done||st.dup){try{build();render()}catch(e){}}}
+{let tm=null;const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&!window.__nc85run&&!tm)tm=setTimeout(()=>{tm=null;clean85()},6000)}catch(e){}return r}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
