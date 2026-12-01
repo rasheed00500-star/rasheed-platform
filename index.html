@@ -1477,6 +1477,21 @@ th.n73,td.n73{width:36px;text-align:center}
 .kv74 small{font-size:11.5px;color:var(--mute)}
 .kv74>span{font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kv74 b{font-weight:600}
+/* v77 · جدول وثائق السيارة */
+.vd77{padding:0;overflow:hidden}
+.vd77h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vd77h b{font-size:16px}.vd77h small{color:var(--mute);font-size:12.5px}
+.vd77r{display:grid;grid-template-columns:minmax(150px,2fr) minmax(130px,1.6fr) minmax(120px,1.6fr) minmax(130px,1.3fr) auto;gap:0 16px;align-items:center;padding:13px 20px;border-top:1px solid var(--line)}
+.vd77t{background:var(--bg);font-size:12.5px;font-weight:700;color:var(--mute);padding:9px 20px;border-top:0}
+.vd77n{display:flex;align-items:center;gap:10px;min-width:0}.vd77n b{font-size:14.5px;white-space:nowrap}
+.vd77n .ico{background:var(--bg);color:var(--ink2);width:36px;height:36px;flex:none}
+.vd77d b{display:block;font-size:14px}.vd77d small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.vd77s{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.vd77s small{color:var(--mute);font-size:12px}.vd77s small.x{color:var(--red)}
+.vd77f .btn,.vd77a .btn{white-space:nowrap}
+.vf77u{border:1px dashed #E3B9B5!important;color:var(--red)!important;background:var(--redT)!important}
+.vi77{padding:0;overflow:hidden}.vi77g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px;padding:14px 20px 18px}
+.vi77g small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:3px}.vi77g b{font-size:14px;font-weight:600}.vi77g b.w{color:var(--amb)}
+@media (max-width:760px){.vd77t{display:none}.vd77r{grid-template-columns:1fr 1fr;gap:10px 12px}.vd77n{grid-column:1/-1}.vd77f,.vd77a{justify-self:start}.vi77g{grid-template-columns:1fr 1fr}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3761,7 +3776,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201140503';
+const APPV18='20261201142243';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7025,6 +7040,66 @@ try{unconf28=function(){return []}}catch(e){}
 try{if(!EXT.some(x=>x[0]==='co'))EXT.push(['co','وثائق الشركة','co','file']);SOON56.co=60}catch(e){}
 {const o=expRows;expRows=function(){const L=o.apply(this,arguments);try{if(typeof coDocs30!=='function')return L;
  coDocs30().forEach(d=>{if(!d.ExpiryDate)return;const dt=iso2(d.ExpiryDate);L.push({k:'co',owner:d.DocType||d.Title||'وثيقة',sub:'وثيقة الشركة · '+(d.Company||coInfo44().n),date:dt,n:days(dt),note:d.RenewStatus==='قيد التجديد'?'قيد التجديد':'',go:'codocs',upd:'go:codocs',coid:d.id})})}catch(x){console.warn('v76 co',x)}return L}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v77 · صفحة السيارة: الوثائق في جدول واحد مع ملفاتها (الخيار 1) · المرفقات بعد التجديد تُطلب من جديد ===================== */
+/* سجل الملفات لكل مجلد (مع تاريخ الرفع) */
+const FD77={};
+{const o=driveList;driveList=async function(path){const L=await o.apply(this,arguments);try{FD77[path]=Array.isArray(L)?L:[]}catch(e){}return L}}
+const day77=s=>String(s||'').slice(0,10);
+/* مفتاح الوثيقة لكل نوع مرفق: إذا جُدِّدت الوثيقة بعد رفع الصورة، تُطلب صورة جديدة */
+const PK77={emp:{'الإقامة':'iq','الجواز':'pp','بطاقة السائق':'dc'},veh:{'الاستمارة':'reg','الفحص الدوري':'insp','التأمين':'ins','كرت التشغيل':'op'}};
+function renewedOn77(kind,o,k){try{const d=o&&o._d&&o._d[k];return d&&d.RenewedOn?day77(d.RenewedOn):''}catch(e){return ''}}
+function stale77(kind,o,names,times){const out=[];if(!times)return out;const P=PK77[kind];for(const p in P){const R=renewedOn77(kind,o,P[p]);if(!R)continue;const fs=names.filter(f=>f.startsWith(p));if(!fs.length)continue;const last=fs.map(f=>day77(times[f])).filter(Boolean).sort().pop();if(last&&last<R)out.push(p)}return out}
+function applyStale77(){if(!IMGCACHE)return;const C=IMGCACHE;if(!C.raw)C.raw=C.d;C.st={emp:{},veh:{}};const d={emp:{},veh:{}};
+ for(const kind of ['emp','veh']){const R=C.raw[kind]||{};for(const id in R){const names=R[id]||[];const o=kind==='emp'?S.employees.find(x=>x.id==id):S.vehicles.find(x=>x.id==id);const t=C.t&&C.t[kind]&&C.t[kind][id];const st=o?stale77(kind,o,names,t):[];C.st[kind][id]=st;d[kind][id]=st.length?names.filter(f=>!st.some(p=>f.startsWith(p))):names}}
+ C.d=d}
+{const o=scanImages;scanImages=async function(){const fresh=!!window.__force33||!(()=>{try{const c=JSON.parse(localStorage.getItem('img33:'+(S.realMe||S.me||''))||'null');return c&&c.d&&Date.now()-c.at<30*60e3}catch(e){return false}})();
+ const r=await o.apply(this,arguments);try{if(!IMGCACHE)return r;
+  if(fresh||!IMGCACHE.raw){IMGCACHE.raw=JSON.parse(JSON.stringify(IMGCACHE.raw||IMGCACHE.d));const t={emp:{},veh:{}};let any=false;
+   visEmp().forEach(e=>{const L=FD77[empFolder(e)];if(L){t.emp[e.id]={};L.forEach(f=>t.emp[e.id][f.name]=f.createdDateTime);any=true}});
+   visVeh().forEach(v=>{const L=FD77[vehFolder(v)];if(L){t.veh[v.id]={};L.forEach(f=>t.veh[v.id][f.name]=f.createdDateTime);any=true}});
+   if(any)IMGCACHE.t=t}
+  applyStale77();try{localStorage.setItem('img33:'+(S.realMe||S.me||''),JSON.stringify(IMGCACHE))}catch(e){}
+  if(!document.getElementById('layer').innerHTML)render()}catch(x){console.warn('v77 stale',x)}return r}}
+/* الاسم في «بيانات ناقصة»: يوضّح أن المطلوب صورة بعد التجديد */
+{const oe=REQIMG.emp,ov=REQIMG.veh;const lab=(kind,id,L)=>{try{const st=(IMGCACHE&&IMGCACHE.st&&IMGCACHE.st[kind][id])||[];return st.length?L.map(n=>st.includes(n[0])?[n[0],n[1]+' (بعد التجديد)']:n):L}catch(e){return L}};
+ REQIMG.emp=e=>lab('emp',e.id,oe(e));REQIMG.veh=v=>lab('veh',v.id,ov(v))}
+/* وثائق الشركة: إذا جُدِّدت بعد رفع ملفها تُطلب نسخة جديدة */
+{const o=coMiss65;coMiss65=function(){const L=o.apply(this,arguments);if(!L||!coFiles30)return L;try{const ids=new Set(L.map(d=>d.id));
+ coDocs65().forEach(d=>{if(ids.has(d.id)||!d.RenewedOn)return;const fs=coFiles30.filter(f=>f.name.startsWith(d.id+' - '));const last=fs.map(f=>day77(f.createdDateTime)).sort().pop();if(last&&last<day77(d.RenewedOn))L.push(d)})}catch(x){}return L}}
+
+/* ---------- صفحة السيارة: جدول الوثائق ---------- */
+const HJ77=d=>{try{const m=String(d||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return '';return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(+m[3],+m[2]-1,+m[1]))).replace(' هـ','')}catch(e){return ''}};
+const left77=n=>n==null?'':n<0?(n===-1?'منتهٍ منذ يوم':n===-2?'منتهٍ منذ يومين':-n<=10?`منتهٍ منذ ${-n} أيام`:`منتهٍ منذ ${-n} يوماً`):n===0?'ينتهي اليوم':n===1?'ينتهي غداً':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يوماً`;
+function st77(v,k,date,n){const rn=(k==='reg'&&v.regRn)||(k==='ins'&&v.insRn)||(v._d[k]&&v._d[k].RenewStatus==='قيد التجديد');
+ if(k==='op'&&v.op==='none')return pill('لا يوجد كرت','exp');if(k==='ins'&&!date)return pill(v.ins==='ما فيه'?'لا يوجد تأمين':v.ins,v.ins==='ساري'?'ok':v.ins==='قيد التجديد'?'info':'exp');
+ if(!date)return pill('غير مسجل','gray');if(rn&&n>=0)return pill('قيد التجديد','info');if(n<0)return pill(rn?'منتهٍ · قيد التجديد':'منتهٍ','exp');if(n<=(typeof win56==='function'?win56(k):30))return pill('قريب الانتهاء','soon');return pill('ساري','ok')}
+function vehDocs77(v){const rows=VDOCT.filter(d=>d[0]!=='op'||v.op).map(([k,l,i])=>{
+  const date=k==='ins'?(v._d.ins&&v._d.ins.ExpiryDate?iso2(v._d.ins.ExpiryDate):''):(v[k]&&v[k]!=='none'?v[k]:'');const n=date?days(date):null;
+  const sub=k==='ins'&&!date?'حسب أبشر':k==='op'&&v.op==='none'?'لا يوجد كرت':left77(n);
+  return `<div class="vd77r"><div class="vd77n"><span class="ico">${ic(i,18)}</span><b>${l}</b></div>
+   <div class="vd77d">${date?`<b>${esc(date)}</b><small>${esc(HJ77(date))}</small>`:'<span class="mini">غير مسجل</span>'}</div>
+   <div class="vd77s">${st77(v,k,date,n)}${sub?`<small class="${n!=null&&n<0?'x':''}">${esc(sub)}</small>`:''}</div>
+   <div class="vd77f" data-vf77="${k}"><span class="mini">…</span></div>
+   <div class="vd77a">${btn('تحديث','edit','sm',`doc:veh:${v.id}:${k}`)}</div></div>`}).join('');
+ return `<section class="card vd77"><div class="vd77h"><b>الوثائق</b><small>كل وثيقة: تاريخها وحالتها وملفها في سطر واحد</small></div>
+  <div class="vd77r vd77t"><span>الوثيقة</span><span>تاريخ الانتهاء</span><span>الحالة</span><span>الملف</span><span></span></div>${rows}</section>`}
+function vehInfo77(v){const f=[['المستخدم الفعلي',v.user||'غير محدد',!v.user],['نوع التفويض',v.authType||'بدون',!v.authType],['ينتهي التفويض',v.auth||'—',false],['الشركة',v.co||'—',false]];
+ return `<section class="card vi77"><div class="vd77h"><b>بيانات السيارة</b><span style="flex:1"></span>${btn('تعديل','edit','sm',`vedit:${v.id}`)}</div><div class="vi77g">${f.map(x=>`<div><small>${x[0]}</small><b class="${x[2]?'w':''}">${esc(x[1])}</b></div>`).join('')}</div></section>`}
+function fillVeh77(v){const L=FD77[vehFolder(v)];if(!L)return;document.querySelectorAll('[data-vf77]').forEach(el=>{const k=el.dataset.vf77;const p=DOCFILE[k];const fs=L.filter(f=>f.name.startsWith(p)).sort((a,b)=>String(b.createdDateTime).localeCompare(String(a.createdDateTime)));const f=fs[0];
+ const R=renewedOn77('veh',v,k);const old=f&&R&&day77(f.createdDateTime)<R;
+ el.innerHTML=f&&!old?`<a class="btn sm vf77o" href="${esc(f.webUrl)}" target="_blank" rel="noopener" title="${esc(f.name)}">${ic('file',14)}عرض الملف</a>`:`<button class="btn sm vf77u" data-act="upm:veh:${v.id}:${k}">${ic('upload',14)}${old?'صورة بعد التجديد':'رفع الصورة'}</button>`})}
+{const o=loadVehFiles;loadVehFiles=async function(v){const r=await o.apply(this,arguments);try{fillVeh77(v)}catch(x){console.warn('v77 fill',x)}return r}}
+{const o=PAGES.veh;PAGES.veh=function(prm){let h=o.apply(this,arguments);try{const v=S.vehicles.find(x=>x.id==prm.id);if(!v||S.me==='k')return h;
+ const t=document.createElement('template');t.innerHTML=h;
+ const row=[...t.content.querySelectorAll('.row')].find(r=>/الاستخدام والتفويض/.test(r.textContent)&&/حدّث التاريخ بعد كل تجديد|حدّث التاريخ/.test(r.textContent));
+ if(row){row.insertAdjacentHTML('beforebegin',vehDocs77(v)+vehInfo77(v));row.remove()}
+ /* شريط «ناقص في ملف السيارة» أصبح داخل الجدول */
+ t.content.querySelectorAll('.banner').forEach(bn=>{if(!/ناقص في ملف السيارة/.test(bn.textContent))return;bn.querySelectorAll('[data-act^="upm:"]').forEach(x=>x.remove());if(!bn.querySelector('[data-act]'))bn.remove()});
+ const fl=t.content.querySelector('#vehfiles');if(fl){const sc=fl.closest('section');const h3=sc&&sc.querySelector('h3');if(h3)h3.textContent='كل ملفات السيارة';const s=sc&&sc.querySelector('.ch .s');if(s)s.textContent='كل ما رُفع للسيارة: الوثائق، رخصة السائق، صور السيارة…'}
+ h=t.innerHTML;setTimeout(()=>{try{fillVeh77(v)}catch(x){}},0)}catch(x){console.warn('v77 veh',x)}return h}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
