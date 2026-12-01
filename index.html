@@ -1604,6 +1604,17 @@ th.n73,td.n73{width:36px;text-align:center}
 .nf85s button{background:none;border:0;padding:1px 0;font:inherit;font-size:12.5px;color:#556;cursor:pointer;text-align:right}
 .nf85s button:hover{color:var(--br,#0F7C86);text-decoration:underline}.nf85s button.nw{color:inherit;font-weight:700}
 .nf85f{padding:10px 16px;font-size:12px;color:#5E6B6B;background:#F2F8F7;border-top:1px solid #DCEBE8;line-height:1.9}
+/* v86 · مراجعة الجوال */
+@media(max-width:600px){
+ .tl35{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .tl35::-webkit-scrollbar{display:none}.tl35>*{flex:none}
+ .ex22{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0}
+ .ex22::-webkit-scrollbar{display:none}.ex22>*{flex:none}.fl22{min-width:0}
+ .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ div[style*="repeat(7,minmax(90px"]{grid-template-columns:repeat(7,minmax(0,1fr))!important;min-width:0!important;gap:3px!important}
+ div[style*="repeat(7,minmax(90px"]>div{min-width:0;padding-left:3px!important;padding-right:3px!important}
+ div[style*="repeat(7,minmax(90px"]>div *{font-size:10px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3890,7 +3901,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202005013';
+const APPV18='20261202005516';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
