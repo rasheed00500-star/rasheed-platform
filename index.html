@@ -3761,7 +3761,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201102429';
+const APPV18='20261201140503';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7012,6 +7012,19 @@ function vehCard74(v){return `<section class="card ec74"><div class="ec74h"><spa
 {const o=saveDate10;saveDate10=async function(k,kind,id,d){const r=await o.apply(this,arguments);
  try{if(k==='iq'&&kind==='emp'){const e=S.employees.find(x=>x.id==id);const w=e&&e._d&&e._d.wp;if(e&&!e.saudi&&!(w&&w.ExpiryDate&&String(w.ExpiryDate).slice(0,10)===d))await o.call(this,'wp','emp',id,d)}}catch(x){console.warn('v75 wp',x)}
  return r}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v76 · إخفاء «تأكيد التواريخ» من الواجهة (تبقى السجلات محفوظة) · وثائق الشركة في «الانتهاءات» ===================== */
+/* 1) لا تظهر بطاقة «تأكيد التواريخ» في ملف الموظف أو السيارة، ولا تنبيهات «تواريخ تحتاج تأكيد» */
+try{confBox28=function(){return ''}}catch(e){}
+try{unconf28=function(){return []}}catch(e){}
+{const o=healthIdx28;healthIdx28=function(){const H=o.apply(this,arguments);try{if(H&&Array.isArray(H.P))H.P=H.P.filter(x=>x.k!=='conf')}catch(x){}return H}}
+{const o=PAGES.health;if(o)PAGES.health=function(){let h=o.apply(this,arguments);try{const t=document.createElement('template');t.innerHTML=h;const s=t.content.querySelector('#uc28');if(s){s.remove();h=t.innerHTML}}catch(x){}return h}}
+/* 2) وثائق الشركة (الغرفة التجارية، ترخيص النقل، العلامة التجارية، عقد الإيجار…) تظهر في «الانتهاءات» */
+try{if(!EXT.some(x=>x[0]==='co'))EXT.push(['co','وثائق الشركة','co','file']);SOON56.co=60}catch(e){}
+{const o=expRows;expRows=function(){const L=o.apply(this,arguments);try{if(typeof coDocs30!=='function')return L;
+ coDocs30().forEach(d=>{if(!d.ExpiryDate)return;const dt=iso2(d.ExpiryDate);L.push({k:'co',owner:d.DocType||d.Title||'وثيقة',sub:'وثيقة الشركة · '+(d.Company||coInfo44().n),date:dt,n:days(dt),note:d.RenewStatus==='قيد التجديد'?'قيد التجديد':'',go:'codocs',upd:'go:codocs',coid:d.id})})}catch(x){console.warn('v76 co',x)}return L}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
