@@ -1759,7 +1759,7 @@ PAGES.docs=()=>{if(S.me==='k')return noAccess();const d=DOCT.find(x=>x[0]===ui.d
  <section class="card" style="overflow:hidden"><div class="tbl"><table><thead><tr><th>الموظف</th><th>تاريخ الانتهاء</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${L.map(e=>{const pr=S.procs.find(p=>p.emp===e.id&&p.done<p.steps.length);return `<tr class="click" data-go="emp-${e.id}"><td><b style="font-weight:600">${esc(e.name)}</b><span class="sub">${esc(e.job)}</span></td><td>${e[d[0]]||'—'}</td><td>${e[d[0]]?pill(...dstat(e[d[0]],d[0])):pill('غير مسجل','gray')}</td><td>${pr&&d[0]==='iq'?pill(`جاري · ${pr.done} من ${pr.steps.length}`,'info'):e[d[0]]&&days(e[d[0]])<=90&&d[0]==='iq'?pill('يبدأ تلقائياً قبل 30 يوم','gray',0):'<span class="mini">—</span>'}</td></tr>`}).join('')}</tbody></table></div></section>`};
 
 /* ---- vehicles ---- */
-PAGES.vehicles=()=>{if(S.me==='k')return noAccess();const V=visVeh();const F={all:['الكل',()=>true],bad:['بها عنصر منتهٍ',v=>vehIssues(v).some(x=>['reg','insp','ins','op'].includes(x))],nouser:['بدون مستخدم فعلي ولا تفويض داخلي',noCover],intl:['تفويض دولي',authIntl],trk:['شاحنات النقل',v=>/نقل/.test(v.t)]};if(!F[ui.vf])ui.vf='all';const L=V.filter(F[ui.vf][1]);
+PAGES.vehicles=()=>{if(S.me==='k')return noAccess();const V=visVeh();const F={all:['الكل',()=>true],bad:['بها وثيقة منتهية',v=>vehIssues(v).some(x=>['reg','insp','ins','op'].includes(x))],nouser:['بدون مستخدم فعلي ولا تفويض داخلي',noCover],intl:['تفويض دولي',authIntl],trk:['شاحنات النقل',v=>/نقل/.test(v.t)]};if(!F[ui.vf])ui.vf='all';const L=V.filter(F[ui.vf][1]);
  return `<div class="ph"><div><h1>السيارات</h1><p>${V.length} سيارة</p></div><div class="acts">${btn('تقرير السيارات','chart','','go:reports')}</div></div>
  <div class="grid g6">${[['car','gray','كل السيارات',V.length,'all'],['umb','exp','تأمين منتهي',V.filter(v=>vehIssues(v).includes('ins')).length,'bad'],['idc','exp','استمارة منتهية',V.filter(v=>vehIssues(v).includes('reg')).length,'bad'],['tool','exp','فحص منتهي',V.filter(v=>v.insp&&days(v.insp)<0).length,'bad'],['userx','soon','بدون مستخدم فعلي ولا تفويض',V.filter(noCover).length,'nouser'],['shield','gray','تفويض دولي',V.filter(authIntl).length,'intl']].map(k=>`<button class="mk" data-vf="${k[4]}"><span class="ico t-${k[1]}">${ic(k[0],20)}</span><div><div class="mini" style="font-weight:600">${k[2]}</div><b style="${k[1]==='exp'&&k[3]?'color:var(--red)':''}">${k[3]}</b></div></button>`).join('')}</div>
  <section class="card" style="overflow:hidden"><div style="display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap">${Object.entries(F).map(([k,v])=>`<button class="chip ${ui.vf===k?'on':''}" data-vf="${k}">${v[0]} <span class="c">${V.filter(v[1]).length}</span></button>`).join('')}</div>
@@ -2853,7 +2853,7 @@ function contractRows10(){const out=[];const seen=new Set();
  return out.sort((a,b)=>a.n-b.n)}
 PAGES.contracts=()=>{if(S.me!=='r')return noAccess();const L=contractRows10();ui.cd=ui.cd||{};
  const dec=x=>(ui.cd[x.rid]||{}).d||'';const cY=L.filter(x=>dec(x)==='y').length,cN=L.filter(x=>dec(x)==='n').length,cL=L.length-cY-cN;
- return `<div class="ph"><div><h1>قرارات تجديد العقود</h1><p>${L.length} عقد ينتهي خلال 90 يوم وينتظر قرارك · بعد الاعتماد تنتقل لشيخة تحدّثها في قوى</p></div></div>
+ return `<div class="ph"><div><h1>قرارات تجديد العقود</h1><p>${L.length===1?'عقد واحد ينتهي':L.length===2?'عقدان ينتهيان':L.length<=10?L.length+' عقود تنتهي':L.length+' عقداً تنتهي'} خلال 90 يوماً و${L.length===1?'ينتظر':L.length===2?'ينتظران':'تنتظر'} قرارك · بعد الاعتماد تنتقل لشيخة تحدّثها في قوى</p></div></div>
  <section class="card" style="overflow:hidden"><div class="tbl"><table><thead><tr><th>الموظف</th><th>ينتهي</th><th>المتبقي</th><th>مدة التجديد</th><th>القرار</th></tr></thead><tbody>${L.map(x=>{const c=ui.cd[x.rid]||{};const d=c.d||'';return `<tr><td><button class="lnk" data-go="emp-${x.r.id}" style="background:none;border:0;padding:0;text-align:right"><b style="font-weight:600">${esc(x.r.Title)}</b><span class="sub">${esc(x.r.JobTitle||'')}${x.p?' · الإجراء مفتوح':''}</span></button></td><td style="white-space:nowrap">${x.ce}</td><td>${pill(x.n<0?'انتهى من '+(-x.n)+' يوم':x.n+' يوم',x.n<0?'exp':x.n<=45?'soon':'info')}</td><td><select class="inp cd10u" data-cdu="${x.rid}" ${d==='n'?'disabled':''} aria-label="مدة التجديد · ${esc(x.r.Title)}"><option value="1" ${(c.u||'1')==='1'?'selected':''}>سنة</option><option value="2" ${c.u==='2'?'selected':''}>سنتين</option></select></td><td><div class="seg cd10s"><button class="${d==='y'?'on y':''}" data-act="cd10:${x.rid}:y">${ic('tick',14)} جدّد</button><button class="${d==='n'?'on n':''}" data-act="cd10:${x.rid}:n">${ic('x',14)} لن نجدّد</button><button class="${d===''||d==='l'?'on':''}" data-act="cd10:${x.rid}:l">لاحقاً</button></div></td></tr>`}).join('')||`<tr><td colspan="5" class="empty">${ic('ok',22,'var(--br)')} لا توجد عقود بانتظار قرار</td></tr>`}</tbody></table></div></section>
  ${L.length?`<div class="v7strip" style="background:var(--card,#fff);border-color:var(--line)"><b>اخترت: ${cY} تجديد · ${cN} عدم تجديد · ${cL} بدون قرار</b><span class="mini">من لا يُجدَّد عقده يُفتح له إجراء إنهاء خدمة ومخالصة، ويُرسل إلى شيخة</span><div style="margin-inline-start:auto"><button class="btn pri" data-act="cd10ok" ${cY+cN?'':'disabled'}>${ic('tick',16)}اعتمد القرارات (${cY+cN})</button></div></div>`:''}`};
 CR.contracts=['الإجراءات','قرارات العقود'];
@@ -3784,7 +3784,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201152952';
+const APPV18='20261201160646';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5020,7 +5020,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 {const _p30=prio28;prio28=function(){const L=_p30.apply(this,arguments);if(L._h30)return L;L._h30=1;
  try{if(canWs11()){H14().forEach(h=>{const A=S.tasks.filter(t=>!t.done&&!t.steps&&canSeeTask(t)&&hOf14(t)===h&&t.who!==S.me&&t.due&&days(t.due)<=0);if(!A.length)return;
   const late=A.filter(t=>days(t.due)<0).length;const key='h30:'+h+':'+A.length+':'+ymd(new Date());if(snz28(key))return;
-  L.push({lv:late?'i':'f',key,i:'user',t:`عند ${h} ${A.length===1?'مهمة':A.length===2?'مهمتان':A.length+' مهام'} ${late?'فات موعدها':'موعدها اليوم'}`,s:A.slice(0,2).map(t=>t.title.slice(0,35)).join('، ')+(A.length>2?'…':'')+` · يتابعها ${[...new Set(A.map(t=>PEOPLE[t.who].name))].join(' و')}`,go:'helpers'})});
+  L.push({lv:late?'i':'f',key,i:'user',t:`عند ${h} ${A.length===1?'مهمة':A.length===2?'مهمتان':A.length+' مهام'} ${late?(A.length===2?'فات موعدهما':'فات موعدها'):(A.length===2?'موعدهما اليوم':'موعدها اليوم')}`,s:A.slice(0,2).map(t=>t.title.slice(0,35)).join('، ')+(A.length>2?'…':'')+` · يتابعها ${[...new Set(A.map(t=>PEOPLE[t.who].name))].join(' و')}`,go:'helpers'})});
   const o={u:0,i:1,f:2};L.sort((a,b)=>o[a.lv]-o[b.lv])}}catch(e){}return L}}
 /* صفحة المتابعة: النص يناسب إن الشغلة ممكن يتابعها غيرك */
 {const _h30=PAGES.helpers;PAGES.helpers=prm=>{let h=_h30(prm);return h.replace('ليس لديه حساب · تُسند إليه المهمة وتحدّث حالتها يومياً','ليس لديه حساب · جميع مهامه هنا (المسندة منك أو من رشيد)، وتحدّث حالتها يومياً')}}
@@ -7140,6 +7140,55 @@ window.addEventListener('click',async ev=>{
  const l=ev.target.closest&&ev.target.closest('a[href]');if(!l||l.closest('.fs78')||l.dataset.raw!=null)return;if(!l.closest('#main,#layer'))return;
  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;const u=l.getAttribute('href');if(!isFile78(u))return;
  ev.preventDefault();ev.stopImmediatePropagation();const t=(l.getAttribute('title')||'').trim();sheet78(u,t&&!/^افتح/.test(t)?t:fname78(u).replace(/\.[^.]+$/,''))},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v79 · مراجعة الصياغة في المنصة كلها: تصحيح العبارات العامية والأخطاء النحوية (نصوص المنصة والبيانات المحفوظة) ===================== */
+const dN79=n=>{n=+n;return n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً'};
+const FX79=[
+ ['المنصة تتذكر بدالكم','المنصة تتذكّر نيابةً عنكم'],
+ ['اسأله وحدّث','اسأله وحدّث الحالة'],
+ ['الإجراءات والشغل الجاري','الإجراءات والأعمال الجارية'],
+ ['الشغل الخارجي للعملاء والشركات الثانية','الأعمال الخارجية للعملاء والشركات الأخرى'],
+ ['شغل شركة أركان','أعمال شركة أركان'],
+ ['العملاء الخارجيين','العملاء الخارجيون'],
+ ['الفحص منتهي','الفحص منتهٍ'],
+ ['تذكيرات انسجلت','تذكيرات مسجّلة'],
+ ['الاستمارة ساري حتى','الاستمارة سارية حتى'],
+ ['تأكد إن كل سيارة لها مستخدم فعلي وتفويض ساري','تأكد أن لكل سيارة مستخدماً فعلياً أو تفويضاً سارياً'],
+ ['شيئين عاجلة','أمران عاجلان'],
+ ['سيارات النقل وسائقيها','سيارات النقل وسائقوها'],
+ ['اليوزرات والباسوردات','أسماء المستخدمين وكلمات المرور'],
+ ['كيف يشتغل التلقائي؟','كيف تعمل الإجراءات التلقائية؟'],
+ ['ما ذكّرته حتى الآن','لم تذكّره حتى الآن'],
+ ['متأخرين عن العودة','متأخرون عن العودة'],
+ ['ما تتغيّر','لا تتغيّر'],
+ ['مهمتان موعدها','مهمتان موعدهما'],
+ ['وفيه إجراء واحد متأخر · تُراجع من','ويوجد إجراء واحد متأخر · يُراجع من'],
+ ['وثائق تحدّثت','وثائق حُدِّثت'],
+ ['«ابدأ إجراء»','«بدء إجراء»'],
+ ['التأكد إن أيهم سدد','التأكد من سداد أيهم'],
+ ['التأكد إن الفحص الدوري والتأمين ساريين','التأكد من أن الفحص الدوري والتأمين ساريان'],
+ ['التأكد إن ','التأكد من أن '],
+ ['وتأكد إن ','وتأكد أن '],
+ ['هل فيه موظفين يحتاجون تبرير','هل يوجد موظفون يحتاجون إلى تبرير'],
+ ['أسماء موظفين بالإنجليزي','أسماء موظفين باللغة الإنجليزية'],
+ ['لا يتجددان بدون فحص ساري','لا يتجددان دون فحص دوري ساري'],
+ ['احجز موعد من','احجز موعداً من'],
+ ['قيد التجديد من زمان','قيد التجديد منذ مدة طويلة'],
+ ['أيهم سدد اليوم الصبح','سدّد أيهم اليوم صباحاً']];
+const RX79=[
+ [/^شغّالة$/,'مفعّلة'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
+ [/منتهي من (\d+) (يوم|أيام|يوماً)/g,(m,n)=>'منتهٍ منذ '+dN79(n)],
+ [/عقدان ينتهي (خلال [^·]*?) وينتظر قرارك/g,'عقدان ينتهيان $1 وينتظران قرارك'],
+ [/يبدأ بـ«([^»]+)» وينتهي بـ«\1»\./g,'خطوة واحدة: «$1».']];
+const TST79=new RegExp(FX79.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|^شغّال|^موقف$|منتهي من \\d|عقدان ينتهي|وينتهي بـ«');
+function fx79s(v){let r=v;for(const [a,b] of FX79)if(r.includes(a))r=r.split(a).join(b);const t=r.trim();for(const [re,to] of RX79){if(re.source.startsWith('^')){if(re.test(t))r=r.replace(t,t.replace(re,to))}else r=r.replace(re,to)}return r}
+function fix79(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.isContentEditable)return NodeFilter.FILTER_REJECT;return TST79.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});const L=[];let n;while((n=tw.nextNode()))L.push(n);for(const x of L){const v=x.nodeValue;const r=fx79s(v);if(r!==v)x.nodeValue=r}
+ try{root.querySelectorAll&&root.querySelectorAll('textarea').forEach(t=>{if(t.dataset.fx79)return;t.dataset.fx79=1;const v=t.value;if(TST79.test(v)){const r=fx79s(v);if(r!==v)t.value=r}})}catch(e){}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{fix79(document.getElementById('app'))}catch(e){}return r}}
+{const o=modal;modal=function(){const r=o.apply(this,arguments);try{fix79(document.getElementById('layer'))}catch(e){}return r}}
+{let pend=false;const mo=new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;try{fix79(document.getElementById('layer'));document.querySelectorAll('.toast,#toast').forEach(fix79)}catch(e){}})});const st=()=>{try{const l=document.getElementById('layer');if(l)mo.observe(l,{childList:true,subtree:true,characterData:false})}catch(e){}};if(document.readyState!=='loading')setTimeout(st,0);else document.addEventListener('DOMContentLoaded',st)}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
