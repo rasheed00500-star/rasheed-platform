@@ -1543,6 +1543,26 @@ th.n73,td.n73{width:36px;text-align:center}
 .u82k{display:flex;align-items:center;gap:6px;margin:4px 0 2px;font-size:13px;font-weight:700;color:#C23B32;cursor:pointer}
 .ub82{display:flex;align-items:center;gap:8px;padding:9px 14px;margin-bottom:12px;border-radius:12px;background:#F4F6F6;color:#5E6B6B;font-size:13px;flex-wrap:wrap}
 .ub82.on{background:#FDECEA;color:#C23B32}
+
+/* v83 · قيد التجديد */
+.rn83{padding:0;overflow:hidden;margin:0 0 16px;border-top:3px solid #B4690E}
+.rn83h{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--ln,#EEE);flex-wrap:wrap}
+.rn83h b{font-size:15px}.rn83h .pill{background:#FFF3E0;color:#B4690E;font-weight:800;padding:1px 9px;border-radius:99px;font-size:12px}
+.rn83h .nt{font-size:12px;color:var(--mu,#7A8585)}
+.rn83w{border-bottom:1px solid var(--ln,#EEE)}
+.rn83r{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.rn83r .k{width:22px;height:22px;border-radius:50%;background:#F1F4F4;color:#667;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rn83r .ico{width:34px;height:34px;border-radius:10px;background:#FFF3E0;color:#B4690E;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rn83r .tx{flex:1 1 260px;min-width:0;cursor:pointer}.rn83r .tx b{font-size:14px}
+.rn83r .tx small{display:block;font-size:12px;margin-top:2px;color:var(--mu,#667)}.rn83r .tx small.x{color:#C23B32}
+.rn83r .bt{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.rn83f{margin:0 16px 14px;padding:14px;border-radius:12px;background:#F2F8F7;border:1px solid #CFE6E2}
+.rn83t{font-weight:800;font-size:14px;margin-bottom:10px;color:#0F7C86;display:flex;align-items:center;gap:6px}
+.rn83g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rn83g .mini{margin-top:4px}
+.rn83f [data-act="rn83i"].on{border-color:#0F7C86;color:#0F7C86;background:#E6F4F1}
+.rn83a{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.rn83a .mini{margin-inline-start:auto}
+.rn83n{padding:10px 16px;font-size:12px;color:var(--mu,#7A8585);background:#FAFBFB}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3829,7 +3849,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201181221';
+const APPV18='20261201183021';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7286,7 +7306,7 @@ function cards81(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').fo
  const more=X.length>8?`<div class="mini wk81m">و${X.length-8} غيرها في «الانتهاءات»</div>`:'';
  const M=[];try{if(IMGCACHE){let n=0;visEmp().forEach(e=>{const nm=IMGCACHE.d.emp[e.id]||[];n+=REQIMG.emp(e).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});visVeh().forEach(v=>{const nm=IMGCACHE.d.veh[v.id]||[];n+=REQIMG.veh(v).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});if(n)M.push(row81('upload',R,`${n} ${n===1?'صورة مستند ناقصة':n===2?'صورتا مستندين ناقصتان':n<=10?'صور مستندات ناقصة':'صورة مستند ناقصة'}`,'الإقامات والجوازات والعقود وصور الاستمارات',`<button class="btn sm" data-act="wk81i">صور المستندات</button>`))}}catch(e){}
  const nc=visVeh().filter(noCover);if(nc.length)M.push(row81('userx',R,`${nc.length===1?'سيارة واحدة':nc.length===2?'سيارتان':nc.length<=10?nc.length+' سيارات':nc.length+' سيارة'} بلا مستخدم فعلي ولا تفويض داخلي`,esc(nc.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(nc.length>3?'…':'')),`<button class="btn sm" data-act="wk81v">عرض</button>`));
- const rn=visVeh().filter(v=>v.regRn).sort((a,b)=>days(a.reg||'01/01/2100')-days(b.reg||'01/01/2100'));if(rn.length)M.push(row81('repeat',R,`${rn.length===1?'استمارة واحدة':rn.length===2?'استمارتان':rn.length+' استمارات'} «قيد التجديد»`,esc(rn.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(rn.length>3?'…':'')),`<button class="btn sm" data-go="veh-${rn[0].id}">تحقّق</button>`));
+ const rn=visVeh().filter(v=>v.regRn).sort((a,b)=>days(a.reg||'01/01/2100')-days(b.reg||'01/01/2100'));if(rn.length)M.push(row81('repeat',R,`${rn.length===1?'استمارة واحدة':rn.length===2?'استمارتان':rn.length+' استمارات'} «قيد التجديد»`,esc(rn.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(rn.length>3?'…':'')),`<button class="btn sm" data-go="expiry">تحقّق</button>`));
  const ix=visVeh().filter(v=>v.insp&&days(v.insp)<0);if(ix.length)M.push(row81('tool',R,`${ix.length===1?'فحص دوري منتهٍ':ix.length===2?'فحصان دوريان منتهيان':ix.length+' فحوص دورية منتهية'}`,esc(ix.slice(0,4).map(v=>v.l+' '+v.n).join('، ')+(ix.length>4?'…':'')),`<button class="btn sm" data-act="wk81x">عرض</button>`));
  const cA=`<section class="card wk81c" style="border-top-color:#B4690E"><div class="wk81h"><b>${X.some(r=>r.n<0)?'منتهية أو تنتهي خلال 35 يوماً':'تنتهي خلال 35 يوماً'}</b>${X.length?pill(String(X.length),X.some(r=>r.n<0)?'exp':'soon',0):''}<span style="flex:1"></span><button class="lnk" data-go="expiry">الانتهاءات ‹</button></div>${rowsA||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا يوجد ما ينتهي خلال 35 يوماً</div>`}${more}</section>`;
  const cB=`<section class="card wk81c" style="border-top-color:#C23B32"><div class="wk81h"><b>نواقص تحتاج متابعة</b>${M.length?pill(String(M.length),'exp',0):''}<span style="flex:1"></span><button class="lnk" data-go="missing">بيانات ناقصة ‹</button></div>${M.join('')||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا توجد نواقص</div>`}</section>`;
@@ -7370,6 +7390,49 @@ const ubar82=t=>{if(!t||t.done)return '';const u=isUrg82(t);return `<div class="
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="u82t:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=+b.dataset.act.slice(5);const t=S.tasks.find(x=>x.id===id);if(!t||!t.raw)return;const u=!isUrg82(t);
  act(async()=>{const f={Priority:u?'عاجل':'عادي'};await spPatch('Tasks',t.id,{Priority:f.Priority},{label:(u?'تحديد مهمة عاجلة: ':'إلغاء العاجل: ')+t.title});t.raw.Priority=f.Priority;try{const r=(RAW.Tasks||[]).find(x=>x.id==t.id);if(r)r.Priority=f.Priority}catch(e){}PR28C=null;
   if(u&&t.who!==S.me){try{await notify(PEOPLE[t.who].name,`${PEOPLE[S.me].name} ${S.me==='s'?'حدّدت':'حدّد'} مهمة عاجلة: ${t.title}`,'تظهر لك في «العاجل جداً»',goOf28(t),'alert')}catch(e){}}},u?'أصبحت المهمة عاجلة ✓':'أُلغي العاجل ✓')},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v83 · «قيد التجديد · تحقّق هل تجدّدت» أعلى صفحة «الانتهاءات» ===================== */
+const DK83={'استمارة':'reg','فحص دوري':'insp','تأمين مركبة':'ins','كرت تشغيل':'op','إقامة':'iq','رخصة عمل':'wp','جواز سفر':'pp','تأمين طبي':'med'};
+const ISO83=s=>String(s||'').slice(0,10);
+const dmy83=iso=>iso?iso.split('-').reverse().join('/'):'';
+function list83(){const out=[];const today=ymd(TODAY);const sn=(SET10&&SET10.rn83)||{};
+ const docs=(RAW.Documents||[]).filter(d=>d.RenewStatus==='قيد التجديد');if(!docs.length)return out;
+ const VV=(typeof visVeh==='function'?visVeh():S.vehicles)||[],EE=(typeof visEmp==='function'?visEmp():S.employees)||[];let CO=[];try{CO=coDocs30()}catch(e){}
+ docs.forEach(d=>{if(sn[d.id]&&sn[d.id]>today)return;let o=null;
+  const v=VV.find(x=>x.title===d.BelongsTo);if(v){const k=DK83[d.DocType];if(k&&v._d&&v._d[k]&&v._d[k]!==d)return;o={kind:'veh',id:v.id,owner:v.l+' '+v.n,lbl:d.DocType==='تأمين مركبة'?'تأمين':d.DocType,i:d.DocType==='تأمين مركبة'?'umb':'car',key:k,go:'veh-'+v.id}}
+  if(!o){const e=EE.find(x=>x.name===d.BelongsTo);if(e){const k=DK83[d.DocType];if(k&&e._d&&e._d[k]&&e._d[k]!==d)return;o={kind:'emp',id:e.id,owner:e.name,lbl:d.DocType,i:'idc',key:k,go:'emp-'+e.id}}}
+  if(!o&&CO.includes(d))o={kind:'co',id:d.id,owner:d.Company||'الشركة',lbl:d.DocType||d.Title||'وثيقة',i:'file',key:null,go:'codocs'};
+  if(!o)return;const ex=ISO83(d.ExpiryDate);const n=ex?days(dmy83(ex)):null;
+  let since=null;try{if(d.Modified)since=Math.max(0,Math.round((TODAY-new Date(new Date(d.Modified).setHours(0,0,0,0)))/864e5))}catch(e){}
+  out.push(Object.assign(o,{d,ex,n,since}))});
+ return out.sort((a,b)=>(a.n==null?9e9:a.n)-(b.n==null?9e9:b.n))}
+const dd83=n=>typeof dy79==='function'?dy79(n):n+' يوم';
+const next83=ex=>{const b=ex?new Date(ex+'T12:00:00'):new Date(TODAY);const x=new Date(b);x.setFullYear(x.getFullYear()+1);return ymd(x)};
+function card83(){const L=list83();if(!L.length)return '';const op=window.__rn83o||null;
+ const tag=x=>x.n==null?'':x.n<0?'<span class="tg82 u">منتهية</span>':x.n<=35?'<span class="tg82 l">تنتهي قريباً</span>':'<span class="tg82">سارية</span>';
+ const sub=x=>[x.ex?(x.n<0?`انتهت ${dmy83(x.ex)} · منذ ${dd83(-x.n)}`:x.n===0?`تنتهي اليوم ${dmy83(x.ex)}`:`تنتهي ${dmy83(x.ex)} · بعد ${dd83(x.n)}`):'بدون تاريخ انتهاء',x.since==null?'قيد التجديد':x.since===0?'قيد التجديد · آخر تحديث اليوم':`قيد التجديد · آخر تحديث منذ ${dd83(x.since)}`].join(' · ');
+ const form=x=>{const nx=next83(x.ex);let hj='';try{hj=hij29(new Date(nx+'T12:00:00'))}catch(e){}return `<div class="rn83f"><div class="rn83t">${ic('tick',15)} تأكيد تجديد ${esc(x.lbl)} · ${esc(x.owner)}</div>
+  <div class="rn83g"><div class="field"><label for="rn83d">تاريخ الانتهاء الجديد</label><input id="rn83d" type="date" class="inp" value="${nx}"><div class="mini" id="rn83h">${hj}${x.ex?' · بعد سنة من التاريخ السابق':''}</div></div>
+  ${x.key?`<div class="field"><label>صورة ${esc(x.lbl)} الجديدة (اختياري)</label><button class="btn" type="button" style="width:100%;justify-content:center" data-act="rn83i">${ic('upload',15)} <span id="rn83it">رفع الصورة بعد الحفظ</span></button><div class="mini">إن لم ترفعها الآن تُطلب في «بيانات ناقصة»</div></div>`:''}</div>
+  <div class="rn83a"><button class="btn pri" data-act="rn83s:${x.d.id}">${ic('tick',15,'#fff')}حفظ · أصبحت سارية</button><button class="btn" data-act="rn83c">إلغاء</button><span class="mini">بعد الحفظ: تختفي من هنا ومن «العاجل»، وتُسجَّل في سجل التغييرات</span></div></div>`};
+ return `<section class="card rn83" id="rn83"><div class="rn83h"><span style="color:#B4690E;display:inline-flex">${ic('repeat',18)}</span><b>قيد التجديد · تحقّق هل تجدّدت</b><span class="pill">${L.length}</span><span class="nt">وثائق سجّلتموها «قيد التجديد» · أكّد التجديد بإدخال التاريخ الجديد</span></div>
+ ${L.map((x,k)=>`<div class="rn83w"><div class="rn83r"><span class="k">${k+1}</span><span class="ico">${ic(x.i,17)}</span><div class="tx" data-go="${x.go}" role="button" tabindex="0"><b>${esc(x.lbl)} · ${esc(x.owner)}</b>${tag(x)}<small class="${x.n!=null&&x.n<0?'x':''}">${esc(sub(x))}</small></div>${op===x.d.id?'':`<div class="bt"><button class="btn sm pri" data-act="rn83o:${x.d.id}">${ic('tick',14,'#fff')}تجدّدت</button><button class="btn sm" data-act="rn83z:${x.d.id}">${ic('clock',14)}ذكّرني بعد أسبوع</button></div>`}</div>${op===x.d.id?form(x):''}</div>`).join('')}
+ <div class="rn83n">${ic('clock',13)} عند «ذكّرني بعد أسبوع» تختفي الوثيقة من هنا وتعود بعد 7 أيام إن لم تُحدَّث · الوثيقة المنتهية تبقى في «العاجل جداً» حتى تؤكَّد</div></section>`}
+{const o=PAGES.expiry;if(o)PAGES.expiry=function(){let h=o.apply(this,arguments);try{const c=card83();if(!c)return h;const t=document.createElement('template');t.innerHTML=h;const ph=t.content.querySelector('.ph');let a=ph;while(a&&a.nextElementSibling&&!/card|grid|g2|row/.test(a.nextElementSibling.className||'')&&a.nextElementSibling.querySelector&&a.nextElementSibling.querySelector('button,.chip,[data-act]'))a=a.nextElementSibling;
+ if(a)a.insertAdjacentHTML('afterend',c);else t.content.prepend(document.createRange().createContextualFragment(c));return t.innerHTML}catch(x){console.warn('v83',x);return h}}}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='rn83d'){try{const v=e.target.value;const h=document.getElementById('rn83h');if(h&&v)h.textContent=hij29(new Date(v+'T12:00:00'))}catch(x){}}});
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="rn83"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.act;
+ if(a.startsWith('rn83o:')){window.__rn83o=+a.slice(6);window.__rn83img=0;render();setTimeout(()=>{const i=document.getElementById('rn83d');if(i){i.scrollIntoView({block:'center'});i.focus()}},50);return}
+ if(a==='rn83c'){window.__rn83o=null;render();return}
+ if(a==='rn83i'){window.__rn83img=window.__rn83img?0:1;const t=document.getElementById('rn83it');if(t)t.textContent=window.__rn83img?'✓ تُفتح نافذة الرفع بعد الحفظ':'رفع الصورة بعد الحفظ';b.classList.toggle('on',!!window.__rn83img);return}
+ if(a.startsWith('rn83z:')){const id=+a.slice(6);const x=new Date(TODAY);x.setDate(x.getDate()+7);const until=ymd(x);
+  act(async()=>{await updSet10(s=>{s.rn83=s.rn83||{};const td=ymd(TODAY);Object.keys(s.rn83).forEach(k=>{if(s.rn83[k]<=td)delete s.rn83[k]});s.rn83[id]=until})},'تمام · نذكّرك بعد أسبوع');return}
+ if(a.startsWith('rn83s:')){const id=+a.slice(6);const x=list83().find(y=>y.d.id===id);if(!x)return;const v=(document.getElementById('rn83d')||{}).value;if(!v){toast('اختر تاريخ الانتهاء الجديد');return}
+  if(days(dmy83(v))<=0){toast('تاريخ الانتهاء الجديد يجب أن يكون بعد اليوم');return}const img=window.__rn83img&&x.key;
+  act(async()=>{const fl={ExpiryDate:v+'T12:00:00Z',RenewStatus:'ساري',RenewedOn:toIso(TODAY)};await spPatch('Documents',x.d.id,fl,{label:`تأكيد تجديد ${x.lbl}: ${x.owner} · حتى ${dmy83(v)}`});Object.assign(x.d,fl);window.__rn83o=null;window.__rn83img=0;try{build()}catch(e){}try{PR28C=null}catch(e){}
+   if(img)setTimeout(()=>{try{upModal(x.kind,x.id,x.key)}catch(e){}},300)},`تم · ${x.lbl} ${x.owner} أصبحت سارية حتى ${dmy83(v)} ✓`);return}},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
