@@ -3901,7 +3901,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202005516';
+const APPV18='20261202010445';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7128,7 +7128,7 @@ const rk74=()=>view.route+(view.params&&view.params.id!=null?'-'+view.params.id:
 function lab74(k){const m=String(k).match(/^([a-z0-9]+)-(\d+)$/);
  if(m){const [,r,id]=m;if(r==='emp'){const e=S.employees.find(x=>x.id==id);return e?e.name:'ملف الموظف'}if(r==='veh'){const v=S.vehicles.find(x=>x.id==id);return v?'السيارة '+v.l+' '+v.n:'ملف السيارة'}
   if(r==='proc'){const p=S.procs.find(x=>x.id==id);return p?String(p.title).split('·')[0].trim():'الإجراء'}if(r==='task')return 'المهمة';if(r==='client'){const c=(S.clients||[]).find(x=>x.id==id);return c?c.name:'العميل'}return (CR[r]||['الصفحة السابقة']).slice(-1)[0]}
- if(k==='dash')return 'الرئيسية';const c=CR[k];if(c&&c.length)return c[c.length-1];const n=(NAV[S.me]||[]).find(x=>Array.isArray(x)&&x[2]===k);return n?(typeof n[1]==='function'?n[1]():n[1]):'الصفحة السابقة'}
+ if(k==='dash')return 'لوحة التحكم';const c=CR[k];if(c&&c.length)return c[c.length-1];const n=(NAV[S.me]||[]).find(x=>Array.isArray(x)&&x[2]===k);return n?(typeof n[1]==='function'?n[1]():n[1]):'الصفحة السابقة'}
 function back74(){let k=HIST74.pop();while(k&&k===rk74())k=HIST74.pop();if(!k){BACK74=true;try{go('dash')}finally{BACK74=false}return}BACK74=true;try{go(k)}finally{BACK74=false}}
 window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="back74"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();back74()},true);
 /* يظهر الزر أعلى كل صفحة لها صفحة سابقة */
@@ -7303,6 +7303,8 @@ const FX79=[
  ['ما فيه شي ينتهي خلال 35 يوم','لا يوجد ما ينتهي خلال 35 يوماً'],
  ['أقرب المستندات اللي تحتاج تجديد','أقرب المستندات التي تحتاج إلى تجديد'],
  ['للجهة اللي طلبتها','للجهة التي طلبتها'],
+ ['عشان يطلع التنبيه قبل موعد العودة','ليظهر التنبيه قبل موعد العودة'],
+ ['مراجعة الوثائق اللي تنتهي قريب','مراجعة الوثائق التي تنتهي قريباً'],
  ['مهام فوريستا اللي حوّلها لك','مهام فوريستا المحوّلة إليك']];
 const RX79=[
  [/^شغّالة$/,'مفعّلة'],[/^ما فيه$/,'لا يوجد'],[/^(\d+) يوم$/,(m,n)=>dN79(n)],[/^ابدأ إجراء$/,'بدء إجراء'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
