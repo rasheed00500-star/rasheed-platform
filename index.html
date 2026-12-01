@@ -1550,7 +1550,7 @@ const iso2=s=>{if(!s)return '';const d=new Date(s);return fmt(new Date(d.getFull
 const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T12:00:00Z`;
 const days=s=>s?Math.round((D(s)-TODAY)/864e5):null;
 /* v58 · نافذة «قريب الانتهاء»: الإقامات والجوازات 35 يوماً · بقية الوثائق 60 يوماً */
-const SOON56={iq:35,wp:35,pp:35,op:45,dc:45};const win56=k=>SOON56[k]||35;
+const SOON56={iq:35,wp:35,pp:35,op:35,dc:35};const win56=k=>SOON56[k]||35;
 const dstat=(s,k)=>{if(!s)return['—','gray'];const n=days(s);return n<0?['منتهي','exp']:n<=win56(k)?[`متبقٍ ${n} يوم`,'soon']:['ساري','ok']};
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MONN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const todayLong=()=>`${DAYN[TODAY.getDay()]} ${TODAY.getDate()} ${MONN[TODAY.getMonth()]} ${TODAY.getFullYear()}`;
@@ -2564,11 +2564,11 @@ function approvals7(){if(S.me!=='r')return '';const lv=S.leaves.filter(l=>l.stat
  const n=lv.length+ad.length+dec.length;if(!n)return '';
  const ch=[...lv.map(l=>[`إجازة · ${esc(l.emp.split(' ')[0])}`,'leaves','plane']),...ad.map(a=>[`سلفة · ${esc((a.emp||'').split(' ')[0])}`,'forms','wallet']),...(()=>{const g={};dec.forEach(p=>{const k=shortStep(p.steps[p.done][0]);(g[k]=g[k]||[]).push(p)});return Object.entries(g).map(([k,a])=>a.length>1?[esc(k)+' ('+a.length+')','procs','layers']:[esc(k)+' · '+esc((a[0].empName||a[0].title).split(' ').slice(0,2).join(' ')),'proc-'+a[0].id,'layers'])})()];
  return `<div class="v7c v7appr"><span class="v7ti" style="background:#F0EDFB;color:#6650C2">${ic('inbox',20)}</span><b style="font-size:15.5px">تنتظر قرارك (${n})</b><div class="chs">${ch.slice(0,8).map(c=>`<button class="chip" data-go="${c[1]}">${ic(c[2],14)}${c[0]}</button>`).join('')}</div></div>`}
-function upcoming7(){const X=expRows().filter(r=>r.n<=45).sort((a,b)=>a.n-b.n);const L=X.slice(0,8);
+function upcoming7(){const X=expRows().filter(r=>r.n<=35).sort((a,b)=>a.n-b.n);const L=X.slice(0,8);
  const act=r=>{const p=r.eid?S.procs.find(p=>p.emp===r.eid&&p.done<p.steps.length&&(r.k!=='iq'||/إقامة/.test(p.title))):null;return p?`<span class="mini" style="color:var(--br);font-weight:600">إجراء جاري · ${p.done+1}/${p.steps.length}</span>`:r.k==='iq'&&r.n<=30?'<span class="mini">يبدأ تلقائياً</span>':''};
- return `<div class="v7c">${head7('file','الاستحقاقات القادمة','أقرب المستندات التي تحتاج تجديداً خلال 45 يوماً',lnk7(`عرض الكل (${X.length})`,'expiry'))}
+ return `<div class="v7c">${head7('file','الاستحقاقات القادمة','أقرب المستندات اللي تحتاج تجديد خلال 35 يوم',lnk7(`عرض الكل (${X.length})`,'expiry'))}
  <div class="v7t"><table><thead><tr><th>المستند</th><th>الاسم</th><th>تاريخ الانتهاء</th><th>المتبقي</th></tr></thead><tbody>
- ${L.map(r=>{const c=EXI7[r.k]||EXI7.iq;return `<tr class="cl" data-go="${r.go}"><td><span class="v7nm">${ti7(c[0],c[1],c[2])}<b>${expLbl(r.k)}</b></span></td><td><span class="v7nm"><span><b>${esc(r.owner)}</b><small>${esc(r.sub||'')}</small></span></span></td><td>${r.date?dateH7(r.date):`<span class="mini">${esc(r.note||'—')}</span>`}</td><td>${left7(r.n)}<div style="margin-top:5px">${act(r)}</div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">لا يوجد ما ينتهي خلال 45 يوماً</td></tr>'}
+ ${L.map(r=>{const c=EXI7[r.k]||EXI7.iq;return `<tr class="cl" data-go="${r.go}"><td><span class="v7nm">${ti7(c[0],c[1],c[2])}<b>${expLbl(r.k)}</b></span></td><td><span class="v7nm"><span><b>${esc(r.owner)}</b><small>${esc(r.sub||'')}</small></span></span></td><td>${r.date?dateH7(r.date):`<span class="mini">${esc(r.note||'—')}</span>`}</td><td>${left7(r.n)}<div style="margin-top:5px">${act(r)}</div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">ما فيه شي ينتهي خلال 35 يوم</td></tr>'}
  </tbody></table></div></div>`}
 function donut7(){const X=expRows();const ok=X.filter(r=>r.n>W18k(r.k)).length,so=X.filter(r=>r.n>=0&&r.n<=W18k(r.k)).length,bd=X.filter(r=>r.n<0).length,tot=X.length||1;
  const S2=176,sw=24,r=(S2-sw)/2,C=2*Math.PI*r;let off=0;const seg=(v,c)=>{if(!v)return '';const l=C*v/tot;const s=`<circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${Math.max(l-2,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${S2/2} ${S2/2})"/>`;off+=l;return s};
@@ -3785,7 +3785,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201161425';
+const APPV18='20261201162942';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6332,7 +6332,7 @@ const NZ60=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replac
 const opx60=()=>SET10&&SET10.opx60&&typeof SET10.opx60==='object'?SET10.opx60:{};
 const dcx60=()=>SET10&&SET10.dcx60&&typeof SET10.dcx60==='object'?SET10.dcx60:{};
 const isD60=s=>!!s&&/\//.test(s);
-const W60=45;
+const W60=35;
 function post60(){try{const DOCS=RAW.Documents||[];const ox=opx60(),dx=dcx60();
  (S.vehicles||[]).forEach(v=>{v.opx=!!ox[v.id];if(v.opx)v.op=''});
  (S.employees||[]).forEach(e=>{const a=DOCS.filter(d=>d.DocType==='بطاقة سائق'&&NZ60(d.BelongsTo)===NZ60(e.name)).sort((x,y)=>new Date(y.ExpiryDate||0)-new Date(x.ExpiryDate||0));const doc=a[0];
@@ -6878,7 +6878,7 @@ const PT70=[
  [/تجديد عقد/,{n:'تجديد العقد',p:'نقرر التجديد أو عدمه، ثم نحدّث العقد في قوى ويوافق عليه الموظف من حسابه، ثم نحدّث تاريخ نهاية العقد في المنصة.',d:'3–5 أيام',w:'عدم التجديد يحتاج إشعار الموظف قبل نهاية العقد بالمدة المنصوص عليها في عقده',r:'قرار الإدارة · مدة العقد الجديدة'}],
  [/إنهاء خدمة/,{n:'إنهاء الخدمة',p:'نحسب المخالصة ونعتمدها ويسددها أيهم، ثم ننهي العقد في قوى ونستبعد الموظف من التأمينات، ثم الخروج النهائي أو نقل الخدمات من مقيم.',d:'أسبوع إلى أسبوعين',w:'لا يُنهى العقد في قوى قبل اعتماد المخالصة وسدادها',r:'تاريخ آخر يوم عمل · سبب انتهاء الخدمة'}],
  [/تجديد جواز/,{n:'تجديد الجواز',p:'الموظف يجدد جوازه من سفارته ويرسل صورته، ثم نحدّث بيانات الجواز في مقيم وفي المنصة.',d:'حسب السفارة',w:'بدون تحديث الجواز في مقيم لا يمكن تجديد الإقامة',r:'صورة الجواز الجديد (صفحة البيانات)'}],
- [/كرت تشغيل|كرت التشغيل/,{n:'كرت التشغيل',p:'سيارات النقل تحتاج كرت تشغيل ساري، وتجديده يتطلب استمارة وفحصاً دورياً ساريين وبطاقة سائق سارية، ثم نطلبه من هيئة النقل بعد سداد أيهم للرسوم.',d:'أسبوع تقريباً',w:'انتهاء كرت التشغيل تترتب عليه غرامات كبيرة · التنبيه يبدأ قبل 45 يوماً',r:'استمارة سارية · فحص دوري ساري · بطاقة سائق سارية'}],
+ [/كرت تشغيل|كرت التشغيل/,{n:'كرت التشغيل',p:'سيارات النقل تحتاج كرت تشغيل ساري، وتجديده يتطلب استمارة وفحصاً دورياً ساريين وبطاقة سائق سارية، ثم نطلبه من هيئة النقل بعد سداد أيهم للرسوم.',d:'أسبوع تقريباً',w:'انتهاء كرت التشغيل تترتب عليه غرامات كبيرة · التنبيه يبدأ قبل 35 يوماً',r:'استمارة سارية · فحص دوري ساري · بطاقة سائق سارية'}],
  [/تجديد استمارة/,{n:'تجديد الاستمارة',p:'نتأكد أن الفحص الدوري والتأمين ساريان، ويسدد أيهم الرسوم، ثم نجدد الاستمارة من منصة تم ونحدّث التاريخ في المنصة.',d:'يومان',w:'الاستمارة لا تتجدد إلا إذا كان الفحص الدوري والتأمين ساريين',r:'فحص دوري ساري · تأمين ساري'}],
  [/تفويض/,{n:'تفويض القيادة',p:'نختار السائق ونتأكد من رخصته، ثم نصدر التفويض من منصة تم ونرسله له ونحدّث المستخدم في المنصة.',d:'يوم واحد',w:'رخصة قيادة السائق يجب أن تكون سارية',r:'رقم هوية السائق · رخصة قيادة سارية'}],
  [/فحص دوري/,{n:'الفحص الدوري',p:'نحجز موعد الفحص ونرسل السيارة، ثم نحدّث تاريخ الفحص الجديد في المنصة.',d:'يوم إلى 3 أيام',w:'الاستمارة وكرت التشغيل لا يتجددان بدون فحص ساري',r:'الاستمارة · السيارة جاهزة للفحص'}],
