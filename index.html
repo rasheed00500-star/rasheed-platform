@@ -1499,6 +1499,14 @@ th.n73,td.n73{width:36px;text-align:center}
 .fs78o.w{border-color:#BFE3CB;background:#F1FAF4}.fs78o.w .fs78i{color:#1E9E52;background:#fff}
 .fs78i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--bg);flex:none}
 .fs78t{display:flex;flex-direction:column;gap:2px;min-width:0}.fs78t b{font-size:15px}.fs78t small{color:var(--mute);font-size:12.5px}
+/* v80 · الأسماء الإنجليزية */
+.n80{padding:0;overflow:hidden;margin-bottom:16px;border:1px solid #F1D7A6}
+.n80h{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#FFF9EF;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.n80h b{font-size:15.5px}.n80h .ico{background:#FFF1D6;color:#B4690E;width:36px;height:36px;flex:none}
+.n80r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:0 14px;align-items:center;padding:11px 20px;border-top:1px solid var(--line)}
+.n80t{background:var(--bg);font-size:12.5px;font-weight:700;color:var(--mute);padding:9px 20px;border-top:0}
+.n80c{text-align:right;font-size:13.5px;overflow-wrap:anywhere}.n80r .inp{height:38px}
+@media (max-width:760px){.n80t{display:none}.n80r{grid-template-columns:1fr;gap:6px}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3785,7 +3793,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261201162942';
+const APPV18='20261201163902';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7191,6 +7199,38 @@ function fix79(root){if(!root)return;const tw=document.createTreeWalker(root,Nod
 {const o=render;render=function(){const r=o.apply(this,arguments);try{fix79(document.getElementById('app'))}catch(e){}return r}}
 {const o=modal;modal=function(){const r=o.apply(this,arguments);try{fix79(document.getElementById('layer'))}catch(e){}return r}}
 {let pend=false;const mo=new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;try{fix79(document.getElementById('layer'));document.querySelectorAll('.toast,#toast').forEach(fix79)}catch(e){}})});const st=()=>{try{const l=document.getElementById('layer');if(l)mo.observe(l,{childList:true,subtree:true,characterData:false})}catch(e){}};if(document.readyState!=='loading')setTimeout(st,0);else document.addEventListener('DOMContentLoaded',st)}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v80 · تصحيح الأسماء المكتوبة بالإنجليزية من مكان واحد («بيانات ناقصة») ===================== */
+const EN80=/[A-Za-z]{2,}/;
+const BR80={CHEVROLET:'شيفروليه',TAHOE:'تاهو',TOYOTA:'تويوتا',HYUNDAI:'هيونداي',KIA:'كيا',NISSAN:'نيسان',FORD:'فورد',ISUZU:'ايسوزو',HONDA:'هوندا',MERCEDES:'مرسيدس',BENZ:'بنز',GMC:'جي إم سي',LEXUS:'لكزس',MITSUBISHI:'ميتسوبيشي',MAZDA:'مازدا',CAMRY:'كامري',COROLLA:'كورولا',LANDCRUISER:'لاندكروزر',HILUX:'هايلكس',YUKON:'يوكن',ACCENT:'اكسنت',ELANTRA:'النترا',SONATA:'سوناتا',TUCSON:'توسان',SUBURBAN:'سوبربان',SILVERADO:'سلفرادو',CAPRICE:'كابريس',DYNA:'دينا',PICKUP:'بيك أب'};
+const sug80=s=>{const t=String(s||'').replace(/[A-Za-z]+/g,w=>BR80[w.toUpperCase()]||w);return EN80.test(t)?'':t};
+function list80(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return [];
+ const E=visEmp().filter(e=>EN80.test(e.name||'')).map(e=>({k:'emp',id:e.id,cur:e.name,sub:[e.job,e.nat].filter(Boolean).join(' · '),sug:''}));
+ const V=visVeh().filter(v=>EN80.test(v.m||'')).map(v=>({k:'veh',id:v.id,cur:v.m,sub:v.l+' '+v.n,sug:sug80(v.m)}));return E.concat(V)}
+function card80(){const L=list80();if(!L.length)return '';
+ return `<section class="card n80"><div class="n80h"><span class="ico">${ic('edit',18)}</span><div style="flex:1;min-width:0"><b>أسماء مكتوبة بالإنجليزية (${L.length})</b><div class="mini">تظهر هكذا في التقارير والرسائل · اكتب الاسم بالعربي كما في الإقامة أو الاستمارة ثم اضغط «حفظ»</div></div>${L.length>1?`<button class="btn sm pri" data-act="n80all">${ic('tick',14)}حفظ الكل</button>`:''}</div>
+ <div class="n80r n80t"><span>المكتوب حالياً</span><span>الموظف / السيارة</span><span>الاسم بالعربي</span><span></span></div>
+ ${L.map(x=>`<div class="n80r"><b dir="ltr" class="n80c">${esc(x.cur)}</b><span class="mini">${ic(x.k==='veh'?'car':'user',13)} ${esc(x.sub||'')}</span><input class="inp" data-n80="${x.k}:${x.id}" value="${esc(x.sug)}" placeholder="${x.k==='veh'?'اكتب الموديل بالعربي':'اكتب الاسم بالعربي'}"><button class="btn sm" data-act="n80s:${x.k}:${x.id}">${ic('tick',14)}حفظ</button></div>`).join('')}</section>`}
+{const o=PAGES.missing;PAGES.missing=function(){let h=o.apply(this,arguments);try{if(ui.mt==='img')return h;const c=card80();if(!c)return h;return tplIns19(h,'.ph',c)}catch(x){console.warn('v80',x);return h}}}
+const tx80=(s,a,b)=>String(s||'').split(a).join(b);
+async function renameEmp80(e,nm){const old=e.name;const raw=(RAW.Employees||[]).find(x=>x.id===e.id);if(!raw)throw new Error('الموظف غير موجود');
+ const oldFolder=empFolder(e);
+ await spPatch('Employees',e.id,{Title:nm},{label:'تغيير الاسم إلى العربية: '+nm});raw.Title=nm;
+ for(const d of (RAW.Documents||[]).filter(d=>d.BelongsTo===old)){const f={BelongsTo:nm,Title:tx80(d.Title,old,nm)};await spPatch('Documents',d.id,f);Object.assign(d,f)}
+ for(const t of (RAW.Tasks||[]).filter(t=>t.EmpName===old||String(t.Title||'').includes(old))){const f={Title:tx80(t.Title,old,nm)};if(t.EmpName===old)f.EmpName=nm;await spPatch('Tasks',t.id,f);Object.assign(t,f)}
+ for(const L of ['Leaves','Travel','Requests','LettersLog'])for(const r of (RAW[L]||[]).filter(r=>r.EmployeeName===old)){const f={EmployeeName:nm,Title:tx80(r.Title,old,nm)};await spPatch(L,r.id,f);Object.assign(r,f)}
+ for(const v of (RAW.Vehicles||[]).filter(v=>v.Driver===old)){const f={Driver:nm};await spPatch('Vehicles',v.id,f);Object.assign(v,f)}
+ try{await G(`/sites/${SITE}/drive/root:/${drivePath(oldFolder)}`,{method:'PATCH',body:JSON.stringify({name:nm.replace(/["*:<>?\/\\|#%]/g,'')})})}catch(x){if(!/404|itemNotFound/.test(String(x&&x.message)))console.warn('v80 folder',x)}}
+async function save80(k,id,val){const nm=String(val||'').replace(/\s+/g,' ').trim();if(!nm)throw new Error('اكتب الاسم أولاً');if(EN80.test(nm))throw new Error('الاسم ما زال بالإنجليزية');
+ if(k==='veh'){const v=S.vehicles.find(x=>x.id==id);if(!v)return;const f={VehicleType:[nm,v.t].filter(Boolean).join(' · ')};await spPatch('Vehicles',v.id,f,{label:'موديل السيارة بالعربية: '+v.l+' '+v.n});syncRaw('Vehicles',v.id,f);return}
+ const e=S.employees.find(x=>x.id==id);if(!e)return;if(S.employees.some(x=>x.id!==e.id&&x.name===nm))throw new Error('يوجد موظف آخر بهذا الاسم');await renameEmp80(e,nm)}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="n80"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
+ const val=sel=>{const i=document.querySelector(`[data-n80="${sel}"]`);return i?i.value:''};
+ if(b.dataset.act==='n80all'){const L=[...document.querySelectorAll('[data-n80]')].map(i=>[i.dataset.n80,i.value]).filter(x=>x[1].trim());if(!L.length){toast('اكتب الأسماء أولاً');return}
+  act(async()=>{for(const [s,v] of L){const [k,id]=s.split(':');await save80(k,+id,v)}},L.length===1?'تم حفظ الاسم ✓':`تم حفظ ${L.length===2?'اسمين':L.length+' أسماء'} ✓`);return}
+ const [,k,id]=b.dataset.act.split(':');act(async()=>{await save80(k,+id,val(k+':'+id))},'تم الحفظ ✓')},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
