@@ -3986,7 +3986,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202231123';
+const APPV18='20261202234357';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6279,7 +6279,7 @@ function vcOpen46(){vcKill46();const can=!!SR46();
  modal(`<div class="mh"><b>${ic('mic46',18,'var(--br)')} إضافة بالصوت</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb vc46">
  ${can?`<button class="vc46m" data-act="vc46r" aria-label="ابدأ التسجيل">${ic('mic46',38,'#fff')}</button><div class="vc46s" id="vc46s">اضغط الميكروفون وتحدّث بشكل طبيعي</div>`:`<div class="vc46s">اضغط ميكروفون لوحة المفاتيح 🎤 وتحدّث ليُكتب كلامك هنا</div>`}
  <textarea id="vc46t" class="inp" rows="3" placeholder="مثال: ذكّر شيخة بكرة تجدد إقامة أحمد السيراوي"></textarea>
- <div class="vc46ex"><b>أمثلة:</b> «خالد يتابع السجل التجاري لشركة فراس نهاية الأسبوع» · «موعد مع أيهم الثلاثاء الساعة عشر» · «ذكّرني بكرة أراجع مسير الرواتب»</div></div>
+ <div class="vc46ex"><b>أمثلة:</b> «خالد يتابع السجل التجاري لشركة فراس نهاية الأسبوع» · «موعد مع أيهم يوم الثلاثاء الساعة 10» · «ذكّرني غداً بمراجعة مسير الرواتب»</div></div>
  <div class="mf"><button class="btn pri" id="vc46x" data-act="vc46x" style="display:none">${ic('tick',15,'#fff')}انتهيت</button><button class="btn pri" data-act="vc46p">${ic('tick',15,'#fff')}فهم الطلب</button><button class="btn" data-act="closeov">إلغاء</button></div>`);
  if(!can)setTimeout(()=>document.getElementById('vc46t')?.focus(),50)}
 /*FUSHA-OFF*/
@@ -7390,13 +7390,21 @@ const FX79=[
  ['للجهة اللي طلبتها','للجهة التي طلبتها'],
  ['عشان يطلع التنبيه قبل موعد العودة','ليظهر التنبيه قبل موعد العودة'],
  ['مراجعة الوثائق اللي تنتهي قريب','مراجعة الوثائق التي تنتهي قريباً'],
- ['مهام فوريستا اللي حوّلها لك','مهام فوريستا المحوّلة إليك']];
+ ['مهام فوريستا اللي حوّلها لك','مهام فوريستا المحوّلة إليك'],
+ ['انفتح إجراء إنهاء الخدمة','فُتح إجراء إنهاء الخدمة'],['انفتحت ','فُتحت '],['نموذج الإجازة يطلع بشعار الشركة','يصدر نموذج الإجازة بشعار الشركة'],['بتطلع في التقرير','ستظهر في التقرير'],
+ ['انقفل الحساب وانخفى من القائمة','أُغلق الحساب وأُخفي من القائمة'],['يشوفه','يطّلع عليه'],['رجّعها','أعِدها'],['الشغلة','المهمة'],['صور مستندات','صور للمستندات']];
 const RX79=[
  [/^شغّالة$/,'مفعّلة'],[/^ما فيه$/,'لا يوجد'],[/^(\d+) يوم$/,(m,n)=>dN79(n)],[/^ابدأ إجراء$/,'بدء إجراء'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
  [/منتهي من (\d+) (يوم|أيام|يوماً)/g,(m,n)=>'منتهٍ منذ '+dN79(n)],
  [/عقدان ينتهي (خلال [^·]*?) وينتظر قرارك/g,'عقدان ينتهيان $1 وينتظران قرارك'],
- [/يبدأ بـ«([^»]+)» وينتهي بـ«\1»\./g,'خطوة واحدة: «$1».']];
-const TST79=new RegExp(FX79.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|^شغّال|^موقف$|^ابدأ إجراء$|^ما فيه$|^\\d+ يوم$|منتهي من \\d|عقدان ينتهي|وينتهي بـ«');
+ [/يبدأ بـ«([^»]+)» وينتهي بـ«\1»\./g,'خطوة واحدة: «$1».'],
+ [/(^|[^\d\/:.])1 طلب جارية/g,'$1طلب واحد جارٍ'],[/(^|[^\d\/:.])(\d+) طلب جارية/g,(m,a,n)=>a+NN79(+n,'طلب')+' جارية'],
+ [/(^|[^\d\/:.])(\d+) (ملاحظة|ملاحظات|صورة|صور|شهر|أشهر|طلب|طلبات|خطوة|خطوات|سيارة|سيارات|إجراء|إجراءات|فحص|مستند|مستندات|وثيقة|وثائق)(?= عميل)/g,(m,a,n,w)=>a+(+n===1?NF79[NK79[w]][0]:NN79(+n,w))],
+ [/(^|[^\d\/:.])(\d+) (ملاحظة|ملاحظات|صورة|صور|شهر|أشهر|طلب|طلبات|خطوة|خطوات|سيارة|سيارات|إجراء|إجراءات|فحص|مستند|مستندات|وثيقة|وثائق)(?=$|[\s·،.)\]:»])/g,(m,a,n,w)=>a+NN79(+n,w)]];
+const NK79={'ملاحظة':'n','ملاحظات':'n','صورة':'p','صور':'p','شهر':'m','أشهر':'m','طلب':'r','طلبات':'r','خطوة':'s','خطوات':'s','سيارة':'c','سيارات':'c','إجراء':'a','إجراءات':'a','فحص':'f','مستند':'d','مستندات':'d','وثيقة':'w','وثائق':'w'};
+const NF79={n:['ملاحظة','ملاحظة واحدة','ملاحظتان','ملاحظات','ملاحظةً'],p:['صورة','صورة واحدة','صورتان','صور','صورةً'],m:['شهر','شهر واحد','شهران','أشهر','شهراً'],r:['طلب','طلب واحد','طلبان','طلبات','طلباً'],s:['خطوة','خطوة واحدة','خطوتان','خطوات','خطوةً'],c:['سيارة','سيارة واحدة','سيارتان','سيارات','سيارةً'],a:['إجراء','إجراء واحد','إجراءان','إجراءات','إجراءً'],f:['فحص','فحص واحد','فحصان','فحوصات','فحصاً'],d:['مستند','مستند واحد','مستندان','مستندات','مستنداً'],w:['وثيقة','وثيقة واحدة','وثيقتان','وثائق','وثيقةً']};
+function NN79(n,w){const f=NF79[NK79[w]];if(!f)return n+' '+w;return n===1?f[1]:n===2?f[2]:n>=3&&n<=10?n+' '+f[3]:n===0?'0 '+f[3]:n+' '+f[4]}
+const TST79=new RegExp(FX79.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|\\d+ (ملاحظة|ملاحظات|صورة|صور|شهر|أشهر|طلب|طلبات|خطوة|خطوات|سيارة|سيارات|إجراء|إجراءات|فحص|مستند|مستندات|وثيقة|وثائق)|^شغّال|^موقف$|^ابدأ إجراء$|^ما فيه$|^\\d+ يوم$|منتهي من \\d|عقدان ينتهي|وينتهي بـ«');
 function fx79s(v){let r=v;for(const [a,b] of FX79)if(r.includes(a))r=r.split(a).join(b);const t=r.trim();for(const [re,to] of RX79){if(re.source.startsWith('^')){if(re.test(t))r=r.replace(t,t.replace(re,to))}else r=r.replace(re,to)}return r}
 function fix79(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.isContentEditable)return NodeFilter.FILTER_REJECT;return TST79.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});const L=[];let n;while((n=tw.nextNode()))L.push(n);for(const x of L){const v=x.nodeValue;const r=fx79s(v);if(r!==v)x.nodeValue=r}
  try{root.querySelectorAll&&root.querySelectorAll('textarea').forEach(t=>{if(t.dataset.fx79)return;t.dataset.fx79=1;const v=t.value;if(TST79.test(v)){const r=fx79s(v);if(r!==v)t.value=r}})}catch(e){}}
@@ -7806,10 +7814,10 @@ const addD88=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return ymd(d)}
 function sub88(t){const m=(ui.tp88||{})[t.id];if(m==='w'){const s=ui.tp88s||'doc';return `<div class="tp88x"><b class="tt">بانتظار ماذا؟</b><div class="ch88">${WK88.map(x=>`<button type="button" class="${s===x[0]?'on':''}" data-act="tp88k:${x[0]}">${ic(x[2],14)}${x[1]}</button>`).join('')}</div>
   ${s==='doc'?`<div class="mini" style="margin-top:2px">من؟</div><div class="ch88">${WHO88.map(w=>`<button type="button" class="${(ui.tp88o||'')===w?'on':''}" data-act="tp88o:${w}">${w}</button>`).join('')}</div>`:''}
   ${s==='gov'||s==='oth'||s==='doc'?`<input id="tp88x" class="inp" placeholder="${s==='gov'?'اسم الجهة (اختياري) · مثال: وزارة الموارد البشرية':s==='doc'?'المستند (اختياري) · مثال: صورة الجواز':'بانتظار ماذا؟'}" value="${esc(ui.tp88xv||'')}">`:''}
-  <div class="mini" style="margin-top:2px">ذكّرني بعد</div><div class="ch88">${[[1,'يوم'],[2,'يومين'],[3,'3 أيام'],[7,'أسبوع']].map(([n,l])=>`<button type="button" class="${(ui.tp88f||2)===n?'on':''}" data-act="tp88f:${n}">${l}</button>`).join('')}<input id="tp88fd" type="date" class="inp" style="max-width:170px;height:36px" min="${addD88(1)}" value="${addD88(ui.tp88f||2)}"></div>
+  <div class="mini" style="margin-top:2px">ذكّرني بعد</div><div class="ch88">${[[1,'يوم واحد'],[2,'يومين'],[3,'3 أيام'],[7,'أسبوع']].map(([n,l])=>`<button type="button" class="${(ui.tp88f||2)===n?'on':''}" data-act="tp88f:${n}">${l}</button>`).join('')}<input id="tp88fd" type="date" class="inp" style="max-width:170px;height:36px" min="${addD88(1)}" value="${addD88(ui.tp88f||2)}"></div>
   <div class="mini">المهمة تبقى عندك ولا تُحذف · تختفي من «المتأخر» وتعود إليك يوم التذكير</div>
   <div class="rw"><button class="btn pri" data-act="tp88ws:${t.id}">${ic('tick',15,'#fff')}حفظ · بانتظار</button><button class="btn" data-act="tp88m:${t.id}:">إلغاء</button></div></div>`}
- if(m==='p')return `<div class="tp88x"><b class="tt">تأجيل إلى</b><div class="ch88">${[[1,'بكرة'],[3,'بعد 3 أيام'],[7,'بعد أسبوع'],[14,'بعد أسبوعين']].map(([n,l])=>`<button type="button" data-act="tp88p:${t.id}:${n}">${ic('clock',14)}${l}</button>`).join('')}</div>
+ if(m==='p')return `<div class="tp88x"><b class="tt">تأجيل إلى</b><div class="ch88">${[[1,'غداً'],[3,'بعد 3 أيام'],[7,'بعد أسبوع'],[14,'بعد أسبوعين']].map(([n,l])=>`<button type="button" data-act="tp88p:${t.id}:${n}">${ic('clock',14)}${l}</button>`).join('')}</div>
   <div class="rw"><input id="tp88pd" type="date" class="inp" style="max-width:170px;height:38px" min="${addD88(1)}" value="${addD88(1)}"><button class="btn pri" data-act="tp88p:${t.id}:d">${ic('tick',15,'#fff')}تأجيل لهذا التاريخ</button><button class="btn" data-act="tp88m:${t.id}:">إلغاء</button></div></div>`;
  return ''}
 const btns88=(t,extra)=>{const m=(ui.tp88||{})[t.id];return `${extra||''}<button class="btn ${m==='w'?'on88':''}" data-act="tp88m:${t.id}:w">${ic('repeat',15)}بانتظار…</button><button class="btn ${m==='p'?'on88':''}" data-act="tp88m:${t.id}:p">${ic('clock',15)}تأجيل</button><button class="btn" data-act="${t.steps?'tp88t':'transfer'}:${t.id}">${ic('send',15)}تحويل</button>`};
@@ -7885,7 +7893,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
  if(k==='tp88s'){const c=ctx88(t);if(!c||c.type!=='renew')return;if(!canDoc88()){toast('ليست لديك صلاحية التعديل');return}const d=V88('tp88d');if(!d){toast('اكتب تاريخ الانتهاء الجديد');return}
   if(days(d.split('-').reverse().join('/'))<=0){toast('تاريخ الانتهاء الجديد يجب أن يكون بعد اليوم');return}const fl=(document.getElementById('tp88f')||{}).files;const file=fl&&fl[0];if(file&&file.size>4*1024*1024){toast('حجم الملف أكبر من 4MB');return}
   const note=V88('tp88n').trim();const nice=d.split('-').reverse().join('/');const nm=c.kind==='emp'?c.o.name:c.o.title;
-  act(async()=>{await saveDate10(c.k,c.kind,c.id,d);if(file){const ut=upType63(c.kind,c.k);if(ut)try{await uploadTyped(c.kind,c.id,ut,file)}catch(e){console.warn('v88 up',e)}}
+  act(async()=>{window.__cl88=1;try{await saveDate10(c.k,c.kind,c.id,d)}finally{window.__cl88=0}if(file){const ut=upType63(c.kind,c.k);if(ut)try{await uploadTyped(c.kind,c.id,ut,file)}catch(e){console.warn('v88 up',e)}}
    const r=rawTask(t.id);if(r&&r.Status!=='منجزة'){let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const by=PEOPLE[S.me].name,on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=by;s.on=on}});const f={Status:'منجزة',DoneOn:new Date().toISOString(),Steps:JSON.stringify(st)};await spPatch('Tasks',r.id,f,{label:r.Title});Object.assign(r,f)}
    try{await addMsg(t.id,`تم التجديد · ${c.lab} سارية حتى ${nice}م (${hstr88(d)})${c.k==='iq'&&!c.o.saudi?' · ورخصة العمل معها':''}${note?'\n'+note:''}`,'إنجاز')}catch(e){}
    try{if(SET10&&SET10.wait31&&SET10.wait31[t.id])await updSet10(S2=>{delete S2.wait31[t.id]})}catch(e){}
@@ -7942,6 +7950,19 @@ window.addEventListener('popstate',()=>{try{if(!S.loaded)return;const k=(locatio
 /* تحديث رخصة العمل منفرداً يفتح تجديد الإقامة (تاريخها يُكتب بعد الإقامة) */
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="doc:emp:"],[data-act^="rn63:wp:emp:"]');if(!b)return;const a=b.dataset.act;let m=/^doc:emp:(\d+):wp$/.exec(a)||/^rn63:wp:emp:(\d+)$/.exec(a);if(!m)return;const e=S.employees.find(x=>x.id==+m[1]);if(!e||e.saudi)return;
  ev.preventDefault();ev.stopImmediatePropagation();toast('رخصة العمل تتحدث مع الإقامة · سجّل تاريخ الإقامة الجديد');const p=run63('iq','emp',e.id);if(p){go('proc-'+p.id);return}try{renModal63('iq','emp',e.id)}catch(x){docModal('emp',e.id,'iq')}},true);
+/* ---------- تجديد الوثيقة من أي مكان يُنجز إجراءها الجاري (ترابط كامل) ---------- */
+async function close88(d,why){try{const k=TY2K88[d.DocType];if(!k)return false;const kind=d.Category==='سيارة'?'veh':'emp';const o=kind==='emp'?S.employees.find(e=>e.name===d.BelongsTo):S.vehicles.find(v=>v.title===d.BelongsTo);if(!o)return false;
+ const p=run63(k,kind,o.id);if(!p||!p.task||p.task.done)return false;const r=rawTask(p.id);if(!r||r.Status==='منجزة')return false;let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const by=PEOPLE[S.me]?PEOPLE[S.me].name:'المنصة',on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=by;s.on=on}});
+ const f={Status:'منجزة',DoneOn:new Date().toISOString(),Steps:JSON.stringify(st)};await spPatch('Tasks',r.id,f,{label:r.Title});Object.assign(r,f);p.task.done=true;
+ try{await addMsg(r.id,why||`أُنجز الإجراء تلقائياً · تحدّث تاريخ ${DK88[k][1]} إلى ${iso2(d.ExpiryDate)}`,'إنجاز')}catch(e){}try{await readN88(['task-'+r.id,'proc-'+r.id])}catch(e){}try{if(SET10&&SET10.wait31&&SET10.wait31[r.id])await updSet10(S2=>{delete S2.wait31[r.id]})}catch(e){}try{PR28C=null}catch(e){}return true}catch(e){console.warn('v88 close',e);return false}}
+{const o=spPatch;spPatch=async function(list,id,f){const r=await o.apply(this,arguments);try{if(list==='Documents'&&f&&f.ExpiryDate&&(!f.RenewStatus||f.RenewStatus==='ساري')&&!window.__cl88){const n=Math.round((new Date(String(f.ExpiryDate).slice(0,10)+'T12:00:00')-TODAY)/864e5);if(n>30){const d=(RAW.Documents||[]).find(x=>x.id==id);if(d){window.__cl88=1;try{build();await close88(Object.assign({},d,{ExpiryDate:f.ExpiryDate}))}finally{window.__cl88=0}}}}}catch(e){console.warn('v88 cl',e)}return r}}
+/* مرة في كل جلسة: إجراءات تجديد بقيت مفتوحة مع أن الوثيقة تجدّدت بعد بدئها */
+async function sweep88(){if(window.__sw88||!S.loaded||!['r','s'].includes(S.realMe||S.me))return;window.__sw88=1;let n=0;
+ for(const p of (S.procs||[]).filter(p=>p.task&&!p.task.done)){const c=ctx88(p.task);if(!c||c.type!=='renew')continue;const d=c.o._d&&c.o._d[c.k];if(!d||!d.ExpiryDate||!d.RenewedOn)continue;const cr=String((p.task.raw||{}).Created||'').slice(0,10);
+  if(!cr||String(d.RenewedOn).slice(0,10)<cr)continue;const left=Math.round((new Date(String(d.ExpiryDate).slice(0,10)+'T12:00:00')-TODAY)/864e5);if(left<=30)continue;
+  if(await close88(d,`أُنجز الإجراء تلقائياً · ${c.lab} تجدّدت حتى ${iso2(d.ExpiryDate)}`))n++}
+ if(n){try{build();render();toast(n===1?'أُنجز إجراء تجديد واحد تلقائياً لأن وثيقته تجدّدت':n===2?'أُنجز إجراءا تجديد تلقائياً لأن وثيقتيهما تجدّدتا':`أُنجزت ${n} إجراءات تجديد تلقائياً لأن وثائقها تجدّدت`)}catch(e){}}}
+{let tm=null;const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&!window.__sw88&&!tm)tm=setTimeout(()=>{tm=null;sweep88()},8000)}catch(e){}return r}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
