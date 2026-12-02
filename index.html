@@ -1615,6 +1615,33 @@ th.n73,td.n73{width:36px;text-align:center}
  div[style*="repeat(7,minmax(90px"]>div{min-width:0;padding-left:3px!important;padding-right:3px!important}
  div[style*="repeat(7,minmax(90px"]>div *{font-size:10px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* v87 · وثائق الشركة */
+.od87{display:flex;flex-direction:column;gap:16px}
+.sum87{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sum87>div{background:var(--card,#fff);border:1px solid var(--line2,#E8ECEC);border-radius:12px;padding:12px 14px}.sum87 b{font-size:22px;display:block}.sum87 small{color:var(--mu,#7A8585)}
+.bar87{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ch87{padding:6px 14px;border-radius:99px;border:1px solid var(--line2,#E3E8E8);background:var(--card,#fff);font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.ch87.on{background:#E6F4F1;border-color:#BFE0D9;color:#0F7C86;font-weight:700}
+.sr87{margin-inline-start:auto;display:flex;align-items:center;gap:6px;width:min(280px,100%);border:1px solid var(--line2,#E3E8E8);border-radius:10px;padding:6px 10px;background:var(--card,#fff);color:#99a}
+.sr87 input{border:0;outline:0;background:none;font:inherit;font-size:13px;flex:1;min-width:0;color:var(--tx,#1F2A2A)}
+.sc87{padding:0;overflow:hidden}
+.gh87{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2,#EEE)}.gh87 b{font-size:15px}
+.gh87 .gi{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+.rw87{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2,#F1F1F1)}
+.rw87.hd87{padding:6px 16px;background:var(--bg,#FAFBFB);font-size:12px;color:var(--mu,#7A8585);font-weight:700}
+.rw87 .nm b{font-size:14px}.rw87 .nm small{display:flex;align-items:center;gap:4px;color:var(--mu,#7A8585);font-size:12px;margin-top:2px}
+.cp87{background:none;border:0;padding:2px;cursor:pointer;color:var(--mu,#7A8585);display:inline-flex}.cp87:hover{color:var(--br,#0F7C86)}
+.mi87{color:#B4690E!important}
+.rw87 .dt{font-size:12.5px;color:#556;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rw87 .dt b{font-size:13.5px;color:var(--tx,#1F2A2A)}
+.tg82.ok87{background:#E6F4F1;color:#0F7C86}
+.fl87{display:flex;gap:6px;flex-wrap:wrap}.fl87 .btn.sm{padding:4px 10px}
+.nf87{color:#C23B32;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.ac87{display:flex;gap:4px}
+.ex87{background:#F7FAFA;border-bottom:1px solid var(--line2,#EEE);padding:12px 16px 14px}
+.kv87{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.kv87>div{background:var(--card,#fff);border:1px solid var(--line2,#E8ECEC);border-radius:10px;padding:8px 12px;min-width:0}.kv87 small{display:block;color:var(--mu,#7A8585);font-size:11.5px}.kv87 span{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:760px){.sum87{grid-template-columns:repeat(2,minmax(0,1fr))}.rw87{grid-template-columns:minmax(0,1fr) auto}.rw87.hd87{display:none}.rw87 .dt,.rw87 .fl87{grid-column:1/-1}.rw87 .ac87{grid-row:1;grid-column:2}.sr87{margin-inline-start:0;width:100%}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3901,7 +3928,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202144450';
+const APPV18='20261202151443';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7448,7 +7475,7 @@ PAGES.all82=()=>{let h=page82();try{if(typeof ON35!=='function'||ON35())h=tabs35
 {const o=newTask;newTask=function(){const r=o.apply(this,arguments);try{const f=document.querySelector('form[data-form="newtask"] #nt-n');if(f&&!document.getElementById('nt-u82')){f.closest('.field').insertAdjacentHTML('afterend',`<label class="u82k"><input type="checkbox" id="nt-u82"> ${ic('alert',15)} عاجلة · تظهر فوراً في «العاجل جداً» عند المسؤول</label>`)}}catch(e){}return r}}
 {const o=spCreate;spCreate=async function(L,f){if(L==='Tasks'&&window.__u82&&f&&!f.Priority){f=Object.assign({},f,{Priority:'عاجل'});window.__u82=0}return o.call(this,L,f,...[].slice.call(arguments,2))}}
 document.addEventListener('submit',e=>{try{if(e.target&&e.target.matches&&e.target.matches('form[data-form="newtask"]')){const c=document.getElementById('nt-u82');window.__u82=c&&c.checked?1:0}}catch(x){}},true);
-const ubar82=t=>{if(!t||t.done)return '';const u=isUrg82(t);return `<div class="ub82 ${u?'on':''}">${ic('alert',16)}<span>${u?'هذه المهمة <b>عاجلة</b>'+(byWho82(t)?' · '+byWho82(t).replace('عاجلة ',''):''):'أولوية عادية'}</span><span style="flex:1"></span><button class="btn sm" data-act="u82t:${t.id}">${u?'إلغاء العاجل':'تحديدها عاجلة'}</button></div>`};
+const ubar82=t=>{if(!t||t.done)return '';const u=isUrg82(t);return `<div class="ub82 ${u?'on':''}">${ic('alert',16)}<span>${u?'هذه المهمة <b>عاجلة</b>'+(byWho82(t)?' · '+byWho82(t).replace('عاجلة ',''):''):'أولوية عادية'}</span><span style="flex:1"></span><button class="btn sm" data-act="u82t:${t.id}">${u?'إلغاء العاجل':'تحديدها عاجلة'}</button><button class="btn sm" data-act="te86:${t.id}">${ic('edit',14)}${t.steps?'تعديل الإجراء':'تعديل المهمة'}</button></div>`};
 {const o=PAGES.task;PAGES.task=function(prm){const h=o.apply(this,arguments);try{const t=S.tasks.find(x=>x.id==(prm&&prm.id));if(t&&canSeeTask(t))return ubar82(t)+h}catch(e){}return h}}
 {const o=PAGES.proc;PAGES.proc=function(prm){const h=o.apply(this,arguments);try{const p=S.procs.find(x=>x.id==(prm&&prm.id));if(p&&p.task)return ubar82(p.task)+h}catch(e){}return h}}
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="u82t:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=+b.dataset.act.slice(5);const t=S.tasks.find(x=>x.id===id);if(!t||!t.raw)return;const u=!isUrg82(t);
@@ -7576,6 +7603,77 @@ async function clean85(){if(window.__nc85run||!S.loaded||!S.realMe)return;window
  for(const [n,why] of todo.slice(0,120)){try{await spPatch('Notifications',n.id,{IsRead:true});const r=(RAW.Notifications||[]).find(x=>x.id==n.id);if(r)r.IsRead=true;n.new=false;st[why]++}catch(e){break}}
  window.__nc85=st;if(st.done||st.dup){try{build();render()}catch(e){}}}
 {let tm=null;const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&!window.__nc85run&&!tm)tm=setTimeout(()=>{tm=null;clean85()},6000)}catch(e){}return r}}
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v86 · «تعديل المهمة / الإجراء»: العنوان والشركة والموعد والتفاصيل والأولوية ===================== */
+const iso86=d=>{if(!d)return '';const m=String(d).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:String(d).slice(0,10)};
+function edit86(id){const t=S.tasks.find(x=>x.id==id);if(!t||!t.raw)return;const r=t.raw;const proc=!!t.steps;
+ const cos=['فوريستا'].concat((S.clients||[]).map(c=>c.name)).filter((v,i,a)=>v&&a.indexOf(v)===i);const cur=r.Company||'';if(cur&&!cos.includes(cur))cos.push(cur);
+ modal(`<div class="mh"><b>${proc?'تعديل الإجراء':'تعديل المهمة'}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div>
+ <form data-form="te86" data-id="${t.id}"><div class="mb">
+ <div class="field"><label for="te-t">العنوان</label><input id="te-t" class="inp" required value="${esc(r.Title||t.title||'')}"></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+  <div class="field"><label for="te-c">الشركة / العميل</label><select id="te-c" class="inp">${cos.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('')}<option value="" ${!cur?'selected':''}>أخرى</option></select></div>
+  ${proc?'':`<div class="field"><label for="te-d">الموعد</label><input id="te-d" type="date" class="inp" value="${iso86(t.due)}"></div>`}
+  <div class="field"><label for="te-p">الأولوية</label><select id="te-p" class="inp"><option value="عادي">عادية</option><option value="عاجل" ${r.Priority==='عاجل'?'selected':''}>عاجلة</option></select></div></div>
+ <div class="field"><label for="te-n">التفاصيل</label><textarea id="te-n" class="inp" rows="3">${esc(r.Notes||'')}</textarea></div>
+ <div class="banner" style="background:var(--brT)">${ic('info',16,'var(--br)')}<span>${proc?'لتغيير المسؤول استخدم «تحويل» · مواعيد الخطوات تُعدّل من الخطوة نفسها':'لتغيير المسؤول استخدم «تحويل»'} · كل تعديل يُسجَّل في المحادثة وسجل التغييرات</span></div></div>
+ <div class="mf"><button class="btn pri" type="submit">${ic('tick',16,'#fff')}حفظ التعديل</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
+document.addEventListener('submit',ev=>{const f=ev.target;if(!f||!f.matches||!f.matches('form[data-form="te86"]'))return;ev.preventDefault();ev.stopImmediatePropagation();
+ const t=S.tasks.find(x=>x.id==+f.dataset.id);if(!t||!t.raw)return;const r=t.raw;const v=id=>{const e=document.getElementById(id);return e?e.value:null};
+ const nt=String(v('te-t')||'').replace(/\s+/g,' ').trim();if(!nt){toast('اكتب العنوان');return}
+ const F={},ch=[];if(nt!==(r.Title||'')){F.Title=nt;ch.push(`العنوان: «${nt}»`)}
+ const co=v('te-c');if(co!==null&&co!==(r.Company||'')){F.Company=co;ch.push(`الشركة: ${co||'أخرى'}`)}
+ const d=v('te-d');if(d!==null&&d!==iso86(t.due)){F.DueDate=d?d+'T12:00:00Z':null;ch.push(`الموعد: ${d?d.split('-').reverse().join('/'):'بدون موعد'}`)}
+ const p=v('te-p');if(p!==null&&p!==(r.Priority==='عاجل'?'عاجل':'عادي')){F.Priority=p;ch.push(p==='عاجل'?'الأولوية: عاجلة':'الأولوية: عادية')}
+ const n=v('te-n');if(n!==null&&n!==(r.Notes||'')){F.Notes=n;ch.push('التفاصيل')}
+ if(!ch.length){closeModal();toast('لا يوجد تغيير');return}
+ act(async()=>{await spPatch('Tasks',t.id,F,{label:'تعديل '+(t.steps?'الإجراء':'المهمة')+': '+(F.Title||r.Title)});Object.assign(r,F);try{const x=(RAW.Tasks||[]).find(y=>y.id==t.id);if(x&&x!==r)Object.assign(x,F)}catch(e){}
+  try{await addMsg(t.id,'عدّلت: '+ch.join(' · '),'تعديل')}catch(e){}try{PR28C=null}catch(e){}closeModal()},'تم حفظ التعديل ✓')},true);
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="te86:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();edit86(+b.dataset.act.slice(5))},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v87 · «وثائق الشركة»: جدول مقسّم بالأقسام + ملخص + تصفية وبحث + تفاصيل منظّمة ===================== */
+const GR87={A:['الهوية النظامية للشركة','idc','#0F7C86','#E6F4F1'],B:['التراخيص والعلامات','shield','#6B4FA8','#F1ECFA'],C:['العقارات وعقود الإيجار','home','#B4690E','#FFF3E0']};
+const grp87=d=>{const t=(d.DocType||d.Title||'');return /إيجار/.test(t)?'C':/ترخيص|رخصة|علامة/.test(t)?'B':'A'};
+const ico87=d=>{const t=d.DocType||'';return /إيجار/.test(t)?'home':/نقل/.test(t)?'truck':/علامة/.test(t)?'shield':/السجل/.test(t)?'idc':/الغرفة/.test(t)?'bldg':'file'};
+const dd87=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً';
+const left87=n=>{if(n>=365){const y=Math.floor(n/365),m=Math.floor((n%365)/30);return (y===1?'سنة':y===2?'سنتين':y<=10?y+' سنوات':y+' سنة')+(m?(' و'+(m===1?'شهر':m===2?'شهرين':m+' أشهر')):'')}if(n>=60){const m=Math.round(n/30);return m<=10?m+' أشهر':m+' شهراً'}return dd87(n)};
+const lbl87=d=>/السجل التجاري/.test(d.DocType||'')?'التأكيد السنوي':/إيجار/.test(d.DocType||'')?'ينتهي':'تنتهي';
+function kv87(notes){const out=[];String(notes||'').split(/\s+·\s+/).map(s=>s.trim()).filter(Boolean).forEach(p=>{let m;
+ if((m=/^([^:]{2,40}):\s*(.+)$/.exec(p)))out.push([m[1].trim(),m[2].trim()]);
+ else if((m=/^(.{3,40}?)\s+((?:[\dA-Za-z][\dA-Za-z\/\-,.]*|من \d).*)$/.exec(p))&&!/^\d/.test(p))out.push([m[1].trim(),m[2].trim()]);
+ else out.push([/^(وزارة|هيئة|الهيئة|منصة|غرفة)/.test(p)?'الجهة':/مسؤولية محدودة|شخص واحد|مساهمة|تضامن/.test(p)?'الشكل القانوني':/سجل (رئيسي|فرعي)/.test(p)?'نوع السجل':/سكني|تجاري/.test(p)?'الاستخدام':'تفاصيل',p])});return out}
+PAGES.codocs=()=>{if(!coCan30())return noAccess();const ed=S.me!=='k'||grants8('k').foresta;const all=coDocs30();const f=ui.cof87||'all';const open=ui.coo87||{};
+ const L=all.slice().sort((a,b)=>(coN30(a)??9e9)-(coN30(b)??9e9));
+ const nOk=L.filter(d=>{const n=coN30(d);return n!==null&&n>35}).length,nSoon=L.filter(d=>{const n=coN30(d);return n!==null&&n>=0&&n<=35}).length,nExp=L.filter(d=>{const n=coN30(d);return n!==null&&n<0}).length;
+ const cnt=k=>L.filter(d=>grp87(d)===k).length;
+ const st=n=>n===null?'<span class="tg82">بدون انتهاء</span>':n<0?'<span class="tg82 u">منتهية</span>':n<=35?'<span class="tg82 l">تنتهي قريباً</span>':'<span class="tg82 ok87">سارية</span>';
+ const row=d=>{const n=coN30(d);const K=kv87(d.Notes);const o=!!open[d.id];const ex=d.ExpiryDate?iso2(d.ExpiryDate):'';
+  return `<div class="rw87" data-q87="${esc(((d.DocType||'')+' '+(d.DocNo||'')+' '+(d.Notes||'')).toLowerCase())}"><div class="nm"><b>${ic(ico87(d),14)} ${esc(d.DocType||d.Title)}</b>${d.DocNo?`<small><span dir="ltr">${esc(d.DocNo)}</span><button class="cp87" data-act="co87c:${esc(d.DocNo)}" title="نسخ الرقم" aria-label="نسخ الرقم">${ic('copy',12)}</button></small>`:'<small class="mi87">الرقم غير مسجل</small>'}</div>
+  <div class="dt">${st(n)}${ex?`<div>${lbl87(d)} <b>${ex}</b>${n!==null&&n>=0?` · بعد ${left87(n)}`:n!==null?` · منذ ${left87(-n)}`:''}</div>`:''}</div>
+  <div class="fl87" data-cof30="${d.id}"><span class="mini">…</span></div>
+  <div class="ac87">${K.length?`<button class="ib sm" data-act="co87x:${d.id}" title="${o?'إخفاء التفاصيل':'التفاصيل'}" aria-label="التفاصيل"><span style="display:inline-flex;${o?'transform:rotate(180deg)':''}">${ic('down',15)}</span></button>`:''}${ed?`<label class="ib sm" style="cursor:pointer" title="رفع ملف">${ic('upload',15)}<input type="file" hidden data-up="codoc30:${d.id}"></label><button class="ib sm" data-act="co30e:${d.id}" title="تعديل" aria-label="تعديل">${ic('edit',15)}</button>`:''}</div></div>
+  ${o&&K.length?`<div class="ex87"><div class="kv87">${K.map(x=>`<div><small>${esc(x[0]||'تفاصيل')}</small><span>${esc(x[1])}</span></div>`).join('')}</div></div>`:''}`};
+ const sec=k=>{const G=GR87[k];const R=L.filter(d=>grp87(d)===k);if(!R.length||(f!=='all'&&f!==k))return '';
+  return `<section class="card sc87" data-g87="${k}"><div class="gh87"><span class="gi" style="background:${G[3]};color:${G[2]}">${ic(G[1],16)}</span><b>${G[0]}</b><span class="tg82">${R.length}</span></div>
+  <div class="rw87 hd87"><span>الوثيقة والرقم</span><span>الحالة والتاريخ</span><span>الملفات</span><span></span></div>${R.map(row).join('')}</section>`};
+ setTimeout(async()=>{try{await coLoad30()}catch(e){}try{let nf=0;document.querySelectorAll('.fl87[data-cof30]').forEach(el=>{if(!el.querySelector('a')){el.innerHTML=`<span class="nf87">${ic('alert',13)} لا يوجد ملف</span>`}});
+  nf=L.filter(d=>!(coFiles30||[]).some(x=>x.name.startsWith(d.id+' - '))).length;const e=document.getElementById('co87nf');if(e)e.textContent=nf}catch(e){}},0);
+ const chip=(k,t,n)=>`<button class="ch87 ${f===k?'on':''}" data-act="co87f:${k}">${t} · ${n}</button>`;
+ return `<div class="ph"><div><h1>وثائق الشركة</h1><p>${esc(coInfo44().full)} · مرتّبة حسب النوع · اضغط السهم لعرض تفاصيل أي وثيقة · التي تنتهي خلال 35 يوماً تظهر في «الانتهاءات»</p></div>${ed?`<div class="acts"><button class="btn pri" data-act="co30e:0">${ic('plus',16,'#fff')}وثيقة جديدة</button></div>`:''}</div>
+ ${L.length?`<div class="od87"><div class="sum87"><div><b>${L.length}</b><small>وثيقة مسجلة</small></div><div><b style="color:#0F7C86">${nOk}</b><small>سارية</small></div><div><b style="color:#B4690E">${nSoon}</b><small>تنتهي خلال 35 يوماً</small></div><div>${nExp?`<b style="color:#C23B32">${nExp}</b><small>منتهية</small>`:`<b style="color:#C23B32" id="co87nf">…</b><small>بلا ملف مرفوع</small>`}</div></div>
+ <div class="bar87">${chip('all','الكل',L.length)}${cnt('A')?chip('A','الهوية النظامية',cnt('A')):''}${cnt('B')?chip('B','التراخيص والعلامات',cnt('B')):''}${cnt('C')?chip('C','العقارات والإيجار',cnt('C')):''}<label class="sr87">${ic('search',14)}<input id="co87q" placeholder="ابحث باسم الوثيقة أو رقمها…" value="${esc(ui.coq87||'')}" autocomplete="off"></label></div>
+ ${sec('A')}${sec('B')}${sec('C')}<div class="empty" id="co87e" hidden style="padding:24px">لا توجد وثيقة بهذا البحث</div></div>`:`<section class="card"><div class="empty" style="padding:30px">لا توجد وثائق · أضف السجل التجاري والغرفة التجارية وغيرها</div></section>`}`};
+const q87=()=>{const q=String(ui.coq87||'').trim().toLowerCase();let any=0;document.querySelectorAll('.sc87').forEach(s=>{let v=0;s.querySelectorAll('.rw87[data-q87]').forEach(r=>{const ok=!q||r.dataset.q87.includes(q);r.hidden=!ok;const nx=r.nextElementSibling;if(nx&&nx.classList.contains('ex87'))nx.hidden=!ok;if(ok)v++});s.hidden=!v;any+=v});const e=document.getElementById('co87e');if(e)e.hidden=!!any};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='co87q'){ui.coq87=e.target.value;q87()}});
+{const o=render;render=function(){const r=o.apply(this,arguments);try{if(view.route==='codocs'&&ui.coq87)q87()}catch(e){}return r}}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="co87"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.act;
+ if(a.startsWith('co87f:')){ui.cof87=a.slice(6);render();return}
+ if(a.startsWith('co87x:')){const id=a.slice(6);ui.coo87=ui.coo87||{};ui.coo87[id]=!ui.coo87[id];render();return}
+ if(a.startsWith('co87c:')){const v=a.slice(6);try{navigator.clipboard.writeText(v).then(()=>toast('تم نسخ الرقم ✓'),()=>toast(v))}catch(e){toast(v)}return}},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
