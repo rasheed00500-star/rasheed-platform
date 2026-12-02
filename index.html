@@ -1700,6 +1700,11 @@ th.n73,td.n73{width:36px;text-align:center}
 .up88 span{display:inline-flex;align-items:center;gap:6px;min-width:0}.up88 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
 .up88.on{border-style:solid;background:var(--brT)}
 .tk17 .nw88{align-self:center}
+.cx88b{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.cx88{color:#C23B32!important;display:inline-flex;align-items:center;gap:4px;font-weight:700;background:none;border:0;cursor:pointer;font:inherit;font-size:13px}
+.cx88row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.cx88row .ic{width:28px;height:28px;border-radius:8px;background:#FDECEA;color:#C23B32;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cx88row .tx{flex:1;min-width:0;cursor:pointer}.cx88row .tx b{display:block;font-size:14px}.cx88row .tx small{color:var(--mute);font-size:12.5px}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3986,7 +3991,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261202234956';
+const APPV18='20261203000643';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -7963,6 +7968,40 @@ async function sweep88(){if(window.__sw88||!S.loaded||!['r','s'].includes(S.real
   if(await close88(d,`أُنجز الإجراء تلقائياً · ${c.lab} تجدّدت حتى ${iso2(d.ExpiryDate)}`))n++}
  if(n){try{build();render();toast(n===1?'أُنجز إجراء تجديد واحد تلقائياً لأن وثيقته تجدّدت':n===2?'أُنجز إجراءا تجديد تلقائياً لأن وثيقتيهما تجدّدتا':`أُنجزت ${n} إجراءات تجديد تلقائياً لأن وثائقها تجدّدت`)}catch(e){}}}
 {let tm=null;const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&!window.__sw88&&!tm)tm=setTimeout(()=>{tm=null;sweep88()},8000)}catch(e){}return r}}
+/* ---------- إلغاء المهمة أو الإجراء (لمن أنشأها أو هي عنده أو رشيد) · يُسجَّل من ألغى ومتى ولماذا ---------- */
+CR.cancelled=['مهامي','الملغاة'];
+const canCx88=t=>!!t&&!t.done&&(S.me==='r'||t.who===S.me||t.by===S.me||(t.chain||[]).includes(S.me)||(t.steps&&S.me==='s'));
+const CXR88=['أُدخلت بالخطأ أو للتجربة','لم تعد مطلوبة','مكررة'];
+const cxInfo88=id=>{const M=(RAW.Messages||[]).filter(m=>m.TaskId==id&&m.Kind==='إلغاء').sort((a,b)=>new Date(b.Created||0)-new Date(a.Created||0));const m=M[0];if(!m)return null;const rs=/السبب: (.+)$/.exec(m.Body||'');return {by:m.ByUser||'',at:m.Created?iso2(m.Created):'',why:rs?rs[1]:''}};
+function cxModal88(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;const k=t.steps?'الإجراء':'المهمة';ui.cx88r='';
+ modal(`<div class="mh"><div><b>إلغاء ${k}</b><div class="mini" style="margin-top:2px">${esc(t.title)}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
+ <div class="mini" style="margin-bottom:8px">سبب الإلغاء</div><div class="ch88" id="cx88c">${CXR88.map(r=>`<button type="button" data-act="cx88r:${r}">${esc(r)}</button>`).join('')}</div>
+ <div class="field" style="margin-top:10px"><label for="cx88x">سبب آخر أو ملاحظة (اختياري)</label><input id="cx88x" class="inp" placeholder="مثال: أُضيفت بالصوت بالخطأ"></div>
+ <div class="banner" style="background:#FFF8EC;margin-top:10px">${ic('info',16,'#B4690E')}<span>${k==='المهمة'?'تختفي':'يختفي'} من مهامي والعاجل والتنبيهات، ${k==='المهمة'?'وتُحفظ':'ويُحفظ'} في «الملغاة» مع اسمك والتاريخ والسبب · يمكن ${k==='المهمة'?'استرجاعها':'استرجاعه'} في أي وقت</span></div></div>
+ <div class="mf"><button class="btn danger" data-act="cx88ok:${t.id}">${ic('x',16)}تأكيد الإلغاء</button><button class="btn" data-act="closeov">تراجع</button></div>`)}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="cx88"],[data-act^="ucx88:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const a=b.dataset.act;const i=a.indexOf(':');const k=a.slice(0,i),x=a.slice(i+1);
+ if(k==='cx88'){cxModal88(+x);return}
+ if(k==='cx88r'){ui.cx88r=ui.cx88r===x?'':x;document.querySelectorAll('#cx88c button').forEach(z=>z.classList.toggle('on',z.dataset.act==='cx88r:'+ui.cx88r));return}
+ if(k==='cx88ok'){const t=S.tasks.find(q=>q.id==+x);if(!t||!canCx88(t)){toast('ليست لديك صلاحية الإلغاء');return}const why=[ui.cx88r,V88('cx88x').trim()].filter(Boolean).join(' · ');const nm=PEOPLE[S.me].name;const kk=t.steps?'الإجراء':'المهمة';const vb=S.me==='s'?'ألغت':'ألغى';
+  closeModal();act(async()=>{const r=rawTask(t.id);const f={Status:'ملغاة'};await spPatch('Tasks',t.id,f,{label:'إلغاء '+kk+': '+(r.Title||t.title)});Object.assign(r,f);
+   await addMsg(t.id,`${vb} ${nm} ${kk}${why?' · السبب: '+why:''}`,'إلغاء');try{await readN88(['task-'+t.id,'proc-'+t.id])}catch(e){}
+   try{if(SET10&&SET10.wait31&&SET10.wait31[t.id])await updSet10(S2=>{delete S2.wait31[t.id]})}catch(e){}
+   const to=new Set([t.who,t.by].concat(t.chain||[]).filter(p=>p&&PEOPLE[p]&&p!==S.me));for(const p of to){try{await notify(PEOPLE[p].name,`${nm} ${vb} «${t.title.slice(0,60)}»`,why||'',`task-${t.id}`,'ok')}catch(e){}}
+   try{PR28C=null}catch(e){}},`تم إلغاء ${kk} ✓ · تجده في «الملغاة»`);setTimeout(()=>{if(/^(task|proc)$/.test(view.route))go('cancelled')},400);return}
+ if(k==='ucx88'){const r=rawTask(+x)||(RAW.Tasks||[]).find(q=>q.id==+x);if(!r)return;const kk=r.Steps?'الإجراء':'المهمة';act(async()=>{const f={Status:'مفتوحة'};await spPatch('Tasks',r.id,f,{label:'استرجاع '+kk+': '+r.Title});Object.assign(r,f);await addMsg(r.id,`${S.me==='s'?'استرجعت':'استرجع'} ${PEOPLE[S.me].name} ${kk} من «الملغاة»`,'استرجاع');try{PR28C=null}catch(e){}},`تم استرجاع ${kk} ✓`);setTimeout(()=>go((r.Steps?'proc-':'task-')+r.id),400);return}},true);
+const cxList88=()=>(S.cancelled||[]).filter(c=>{try{return typeof canSeeTask!=='function'||canSeeTask(c.task)}catch(e){return true}}).map(c=>({c,i:cxInfo88(c.id)})).sort((a,b)=>String((b.i&&b.i.at)||'').split('/').reverse().join('').localeCompare(String((a.i&&a.i.at)||'').split('/').reverse().join('')));
+PAGES.cancelled=()=>{const L=cxList88();
+ return `<div class="ph"><div><h1>الملغاة</h1><p>المهام والإجراءات الملغاة · مع اسم من ألغاها والتاريخ والسبب · يمكن استرجاع أي منها</p></div></div>
+ <section class="card" style="padding:0;overflow:hidden">${L.length?L.map(({c,i})=>`<div class="cx88row"><span class="ic">${ic('x',14)}</span><div class="tx" role="button" tabindex="0" data-go="${c.plain?'task':'proc'}-${c.id}"><b>${esc(c.title)}</b><small>${c.plain?'مهمة':'إجراء'}${c.co?' · '+esc(c.co):''}${i?` · ${i.by.split(' ')[0]==='شيخة'?'ألغتها':'ألغاها'} ${esc(i.by)}${i.at?' في '+esc(i.at):''}${i.why?' · السبب: '+esc(i.why):''}`:''}</small></div><button class="btn sm" data-act="ucx88:${c.id}">${ic('hist',14)}استرجاع</button></div>`).join(''):`<div class="empty" style="padding:24px">${ic('ok',18,'var(--br)')} لا توجد مهام ملغاة</div>`}</section>`};
+function cxPage88(id){const c=(S.cancelled||[]).find(x=>x.id==id);if(!c)return null;const i=cxInfo88(id);const M=(RAW.Messages||[]).filter(m=>m.TaskId==id).sort((a,b)=>new Date(a.Created||0)-new Date(b.Created||0));
+ return `<div class="ph"><div><div class="mini">${c.plain?'مهمة':'إجراء'} ملغاة${c.co?' · '+esc(c.co):''}</div><h1>${esc(c.title)}</h1></div></div>
+ <section class="card tp88" style="border-top-color:#C23B32"><div class="tp88h"><span class="n" style="background:#FDECEA;color:#C23B32">${ic('x',13)}</span><b>${i?`${i.by.split(' ')[0]==='شيخة'?'ألغتها':'ألغاها'} ${esc(i.by)}${i.at?' في '+esc(i.at):''}`:'ملغاة'}</b>${i&&i.why?`<span class="mini">السبب: ${esc(i.why)}</span>`:''}</div><div class="tp88b"><div class="mini">لا تظهر في المهام ولا العاجل ولا التنبيهات</div><div class="rw"><button class="btn pri" data-act="ucx88:${id}">${ic('hist',15,'#fff')}استرجاع</button><button class="btn" data-go="cancelled">كل الملغاة</button></div></div></section>
+ ${M.length?`<section class="card" style="padding:14px 18px;margin-top:14px"><b>المحادثة والسجل</b>${M.map(m=>`<div class="mini" style="margin-top:8px"><b>${esc(m.ByUser||'')}</b> · ${m.Created?iso2(m.Created):''} · ${esc(m.Body||'')}</div>`).join('')}</section>`:''}`}
+{const o=PAGES.task;PAGES.task=function(prm){if(!S.tasks.find(x=>x.id==prm.id)){const h=cxPage88(prm.id);if(h)return h}return o.apply(this,arguments)}}
+{const o=PAGES.proc;PAGES.proc=function(prm){if(!S.procs.find(x=>x.id==prm.id)){const h=cxPage88(prm.id);if(h)return h}return o.apply(this,arguments)}}
+/* زر الإلغاء في لوحة الإجراء + رابط «الملغاة» في مهامي */
+{const o=panel88;panel88=function(t,c){let h=o.apply(this,arguments);try{if(h&&canCx88(t)){const kk=t.steps?'الإجراء':'المهمة';const x=`<div class="cx88b"><span class="mini">أُدخلت بالخطأ أو لم تعد مطلوبة؟</span><button class="lnk cx88" data-act="cx88:${t.id}">${ic('x',13)}إلغاء ${kk}</button></div>`;const i=h.lastIndexOf('</div></section>');if(i>0)h=h.slice(0,i)+x+h.slice(i)}}catch(e){}return h}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&view.route==='tasks'){const a=document.querySelector('#main .ph .acts');const n=cxList88().length;if(a&&n&&!a.querySelector('.cxl88'))a.insertAdjacentHTML('afterbegin',`<button class="btn cxl88" data-go="cancelled">${ic('x',15)}الملغاة (${n})</button>`)}}catch(e){}return r}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
