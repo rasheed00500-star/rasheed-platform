@@ -1712,6 +1712,9 @@ th.n73,td.n73{width:36px;text-align:center}
 .vu88g small{font-size:11.5px;color:var(--mute)}.vu88g b{font-weight:700;font-size:14px;display:inline}
 .vu88g .vv{display:flex;align-items:center;gap:6px}
 .vu88l{background:none!important;border:0!important;padding:0!important;color:var(--br)!important;font-weight:700;font-size:12.5px;cursor:pointer}
+.ms89{padding:0;overflow:hidden;border-top:3px solid #B4690E;margin-bottom:16px}
+.ms89h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);flex-wrap:wrap;color:#B4690E}.ms89h b{color:var(--ink);font-size:15px}.ms89h .mini{margin-inline-start:auto}
+.ms89r{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line2)}.ms89r .tx{flex:1;min-width:0;cursor:pointer}.ms89r b{display:block;font-size:14px}.ms89r small{color:var(--mute);font-size:12.5px}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3998,7 +4001,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261203004948';
+const APPV18='20261203120129';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8031,6 +8034,44 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 document.addEventListener('submit',ev=>{const f=ev.target;if(!f||!f.matches||!f.matches('form[data-form^="vu88:"]'))return;ev.preventDefault();ev.stopImmediatePropagation();const v=S.vehicles.find(x=>x.id==+f.dataset.form.slice(5));if(!v)return;
  const id=V88('vu88i').replace(/\D/g,''),ph=V88('vu88p').replace(/[^\d+]/g,''),dob=V88('vu88d');if(id&&!/^[12]\d{9}$/.test(id)){toast('رقم الإقامة أو الهوية يتكون من 10 أرقام ويبدأ بـ1 أو 2');return}if(ph&&!/^(05\d{8}|\+?9665\d{8})$/.test(ph)){toast('رقم الجوال غير صحيح · مثال: 05XXXXXXXX');return}
  const n=v.user.trim();act(async()=>{await updSet10(S2=>{S2.vu88=S2.vu88||{};S2.vu88[n]={id,phone:ph,dob,by:S.me,at:new Date().toISOString()}});try{AUDIT_HOOK('تعديل','Vehicles',v.id,{},{المستخدم:n,'رقم الإقامة/الهوية':id,'الجوال':ph,'تاريخ الميلاد':dob},null,'بيانات المستخدم الفعلي: '+n)}catch(e){}closeModal()},'تم حفظ بيانات المستخدم الفعلي ✓')},true);
+/*FUSHA-ON*/
+
+/*FUSHA-OFF*/
+/* ===================== v89 · «الانتهاءات» و«مهامي» لا يظهر فيهما إلا ما هو منتهٍ فعلاً أو إجراء مطلوب
+   - الوثيقة التي تجدّدت (تاريخها بعيد) لا تبقى «قيد التجديد» · تُصحَّح حالتها تلقائياً
+   - ما ليس له تاريخ مسجّل ينتقل إلى «بيانات ناقصة» بدل «الانتهاءات» و«العاجل»
+   - إجراء التجديد يُنجز تلقائياً إذا تحدّث تاريخ وثيقته بعد بدئه ===================== */
+const W89=35;
+const left89=iso=>{const s=String(iso||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;return Math.round((new Date(s+'T12:00:00')-TODAY)/864e5)};
+/* 1) بطاقة «قيد التجديد»: لا تعرض وثيقة تاريخها بعيد (تجدّدت فعلاً) */
+{const o=list83;list83=function(){return o.apply(this,arguments).filter(x=>x.n==null||x.n<=W89)}}
+/* 2) أي تحديث لتاريخ وثيقة إلى تاريخ بعيد يجعل حالتها «ساري» تلقائياً */
+{const o=spPatch;spPatch=async function(list,id,f){try{if(list==='Documents'&&f&&f.ExpiryDate&&!('RenewStatus' in f)){const n=left89(f.ExpiryDate);const d=(RAW.Documents||[]).find(x=>x.id==id);if(n!=null&&n>W89&&d&&d.RenewStatus==='قيد التجديد'){f.RenewStatus='ساري';if(!f.RenewedOn&&!d.RenewedOn)f.RenewedOn=new Date().toISOString()}}}catch(e){}return o.apply(this,arguments)}}
+/* 3) ما لا تاريخ له لا يُحسب «منتهياً»: يُعرض في «بيانات ناقصة» */
+const isMiss89=r=>!!r&&(r.miss||(!r.date&&r.n===-1));
+const expAll89=expRows;
+expRows=function(){const L=expAll89.apply(this,arguments);try{if(view&&view.route==='reports')return L;return L.filter(r=>!isMiss89(r))}catch(e){return L}};
+function missCard89(){let L=[];try{L=expAll89().filter(isMiss89)}catch(e){}if(!L.length)return '';
+ const lab=r=>{try{return expLbl(r.k)}catch(e){return r.k}};
+ return `<section class="card ms89"><div class="ms89h">${ic('file',17)}<b>وثائق لم يُسجَّل لها تاريخ</b><span class="pill">${L.length}</span><span class="mini">ليست منتهية · سجّل تاريخها أو أصدرها لتُتابَع في «الانتهاءات»</span></div>
+ ${L.map(r=>`<div class="ms89r"><div class="tx" role="button" tabindex="0" data-go="${esc(r.go)}"><b>${esc(lab(r))} · ${esc(r.owner)}</b><small>${esc(r.note||'التاريخ غير مسجّل')}${r.sub?' · '+esc(r.sub):''}</small></div>${r.upd&&(S.me!=='k'||canDoc88())?`<button class="btn sm" data-act="${esc(r.upd)}">${ic('edit',14)}تسجيل</button>`:''}</div>`).join('')}</section>`}
+{const o=PAGES.missing;PAGES.missing=function(){let h=o.apply(this,arguments);try{if(S.me==='k'&&!canDoc88())return h;const c=missCard89();if(!c)return h;const t=document.createElement('template');t.innerHTML=h;const ph=t.content.querySelector('.ph');if(ph)ph.insertAdjacentHTML('afterend',c);else t.content.prepend(document.createRange().createContextualFragment(c));h=t.innerHTML}catch(e){console.warn('v89 miss',e)}return h}}
+/* 4) مرة في كل جلسة: تصحيح الحالات القديمة + إنجاز إجراءات وثائق تجدّدت */
+async function sweep89(){if(window.__sw89||!S.loaded||!['r','s'].includes(S.realMe||S.me))return;window.__sw89=1;let fx=0,cl=0;
+ for(const d of (RAW.Documents||[]).filter(d=>d.RenewStatus==='قيد التجديد')){const n=left89(d.ExpiryDate);if(n==null||n<=W89)continue;
+  try{const f={RenewStatus:'ساري'};if(!d.RenewedOn&&d.Modified)f.RenewedOn=d.Modified;await spPatch('Documents',d.id,f,{label:'تصحيح الحالة إلى ساري: '+(d.DocType||'')+' · '+(d.BelongsTo||'')});Object.assign(d,f);fx++}catch(e){break}}
+ if(fx)try{build()}catch(e){}
+ for(const p of (S.procs||[]).filter(p=>p.task&&!p.task.done)){const c=ctx88(p.task);if(!c||c.type!=='renew')continue;const d=c.o._d&&c.o._d[c.k];if(!d||!d.ExpiryDate)continue;const n=left89(d.ExpiryDate);if(n==null||n<=60)continue;
+  const cr=String((p.task.raw||{}).Created||'').slice(0,10);const md=String(d.RenewedOn||d.Modified||'').slice(0,10);if(!cr||!md||md<cr)continue;
+  if(await close88(d,`أُنجز الإجراء تلقائياً · ${c.lab} تجدّدت حتى ${iso2(d.ExpiryDate)}`))cl++}
+ if(fx||cl){try{PR28C=null}catch(e){}try{build();render()}catch(e){}const m=[];if(fx)m.push(fx===1?'صُحّحت حالة وثيقة واحدة تجدّدت':fx===2?'صُحّحت حالة وثيقتين تجدّدتا':`صُحّحت حالة ${fx} وثائق تجدّدت`);if(cl)m.push(cl===1?'وأُنجز إجراء تجديد واحد':cl===2?'وأُنجز إجراءا تجديد':`وأُنجزت ${cl} إجراءات تجديد`);try{toast(m.join(' '))}catch(e){}}}
+{let tm=null;const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&!window.__sw89&&!tm)tm=setTimeout(()=>{tm=null;sweep89()},9000)}catch(e){}return r}}
+/* 5) «العاجل جداً»: سطر واحد لكل إجراء (لا يتكرر الإجراء مرة لخطوته ومرة لوثيقته) · وما هو «بانتظار» حتى يوم التذكير لا يظهر فيه */
+{const o=urg82;urg82=function(){const R=o.apply(this,arguments);try{const today=ymd(TODAY);
+ const waiting=g=>{const m=/^(task|proc)-(\d+)$/.exec(g||'');if(!m)return false;const t=S.tasks.find(x=>x.id==+m[2]);const w=t&&typeof wOf31==='function'?wOf31(t):null;return !!(w&&w.f&&w.f>today)};
+ const seen=new Map(),out=[];R.forEach(x=>{if(waiting(x.go))return;const p=seen.get(x.go);
+  if(p){const m=/^انتهت ([^·]+)· منذ ([^·]+)/.exec(x.s||'');if(m&&!/^انتهت|الوثيقة انتهت/.test(p.s||''))p.s=(p.s?p.s+' · ':'')+`الوثيقة انتهت ${m[1].trim()} منذ ${m[2].trim()}`;return}
+  const y=Object.assign({},x);seen.set(x.go,y);out.push(y)});return out}catch(e){console.warn('v89 urg',e);return R}}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
