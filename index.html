@@ -1705,6 +1705,13 @@ th.n73,td.n73{width:36px;text-align:center}
 .cx88row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2)}
 .cx88row .ic{width:28px;height:28px;border-radius:8px;background:#FDECEA;color:#C23B32;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .cx88row .tx{flex:1;min-width:0;cursor:pointer}.cx88row .tx b{display:block;font-size:14px}.cx88row .tx small{color:var(--mute);font-size:12.5px}
+.vu88{border-top:1px solid var(--line2);padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.vu88h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}.vu88h b{font-size:15px}
+.vu88g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.vu88g>div{background:#F7F8F7;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.vu88g small{font-size:11.5px;color:var(--mute)}.vu88g b{font-weight:700;font-size:14px;display:inline}
+.vu88g .vv{display:flex;align-items:center;gap:6px}
+.vu88l{background:none!important;border:0!important;padding:0!important;color:var(--br)!important;font-weight:700;font-size:12.5px;cursor:pointer}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -3991,7 +3998,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261203000643';
+const APPV18='20261203004948';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8002,6 +8009,28 @@ function cxPage88(id){const c=(S.cancelled||[]).find(x=>x.id==id);if(!c)return n
 /* زر الإلغاء في لوحة الإجراء + رابط «الملغاة» في مهامي */
 {const o=panel88;panel88=function(t,c){let h=o.apply(this,arguments);try{if(h&&canCx88(t)){const kk=t.steps?'الإجراء':'المهمة';const x=`<div class="cx88b"><span class="mini">أُدخلت بالخطأ أو لم تعد مطلوبة؟</span><button class="lnk cx88" data-act="cx88:${t.id}">${ic('x',13)}إلغاء ${kk}</button></div>`;const i=h.lastIndexOf('</div></section>');if(i>0)h=h.slice(0,i)+x+h.slice(i)}}catch(e){}return h}}
 {const o=render;render=function(){const r=o.apply(this,arguments);try{if(S.loaded&&view.route==='tasks'){const a=document.querySelector('#main .ph .acts');const n=cxList88().length;if(a&&n&&!a.querySelector('.cxl88'))a.insertAdjacentHTML('afterbegin',`<button class="btn cxl88" data-go="cancelled">${ic('x',15)}الملغاة (${n})</button>`)}}catch(e){}return r}}
+/* ---------- ملف السيارة: بيانات المستخدم الفعلي (رقم الإقامة/الهوية · الجوال · تاريخ الميلاد) ---------- */
+const vu88=n=>((SET10&&SET10.vu88)||{})[String(n||'').trim()]||{};
+function vuData88(name){const e=S.employees.find(x=>x.name===name);const r=e?(RAW.Employees||[]).find(x=>x.id===e.id)||{}:{};const s=vu88(name);
+ return {e,id:s.id||String(r.IdNo||(e&&e._d&&e._d.iq&&e._d.iq.DocNo)||''),phone:s.phone||(e&&e.phone)||'',dob:s.dob||'',saudi:e?!!e.saudi:/^1/.test(s.id||'')}}
+const age88=d=>{const g=g2d88(d);if(!g)return '';const t=new Date();let a=t.getFullYear()-g.getUTCFullYear();if(t.getMonth()<g.getUTCMonth()||(t.getMonth()===g.getUTCMonth()&&t.getDate()<g.getUTCDate()))a--;return a>0&&a<100?a+' سنة':''};
+function vuBlock88(v){const n=(v.user||'').trim();if(!n)return `<div class="vu88"><div class="vu88h"><b>بيانات المستخدم الفعلي</b></div><div class="mini">لا يوجد مستخدم فعلي مسجّل · أضفه من «تعديل المستخدم والتفويض»</div></div>`;
+ const x=vuData88(n);const cell=(l,val,cp)=>`<div><small>${l}</small>${val?`<span class="vv"><b dir="ltr">${esc(val)}</b>${cp?cp88(val):''}</span>`:'<span class="mini">غير مسجل</span>'}</div>`;
+ return `<div class="vu88"><div class="vu88h">${ic('user',16)}<b>بيانات المستخدم الفعلي</b>${x.e?`<button class="lnk vu88l" data-go="emp-${x.e.id}">موظف في الشركة · ملفه ‹</button>`:''}<span style="flex:1"></span>${S.me!=='k'||canDoc88()?`<button class="btn sm" data-act="vu88e:${v.id}">${ic('edit',14)}تعديل</button>`:''}</div>
+ <div class="vu88g"><div><small>الاسم</small><b>${esc(n)}</b></div>${cell(x.saudi?'رقم الهوية':'رقم الإقامة / الهوية',x.id,1)}${cell('الجوال',x.phone,1)}<div><small>تاريخ الميلاد</small>${x.dob?`<b>${x.dob.split('-').reverse().join('/')}م</b><span class="mini" style="display:block">${hstr88(x.dob)}${age88(x.dob)?' · العمر '+age88(x.dob):''}</span>`:'<span class="mini">غير مسجل</span>'}</div></div></div>`}
+{const o=PAGES.veh;PAGES.veh=function(prm){let h=o.apply(this,arguments);try{const v=S.vehicles.find(x=>x.id==prm.id);if(!v||!h.includes('vi77'))return h;const t=document.createElement('template');t.innerHTML=h;const c=t.content.querySelector('section.vi77');if(!c)return h;c.insertAdjacentHTML('beforeend',vuBlock88(v));h=t.innerHTML}catch(e){console.warn('v88 vu',e)}return h}}
+function vuModal88(vid){const v=S.vehicles.find(x=>x.id==vid);if(!v||!v.user)return;const x=vuData88(v.user);
+ modal(`<div class="mh"><div><b>بيانات المستخدم الفعلي</b><div class="mini" style="margin-top:2px">${esc(v.user)} · ${esc(v.l+' '+v.n)}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div>
+ <form data-form="vu88:${v.id}"><div class="mb"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+ <div class="field"><label for="vu88i">رقم الإقامة أو الهوية</label><input id="vu88i" class="inp" dir="ltr" inputmode="numeric" maxlength="10" value="${esc(x.id)}" placeholder="10 أرقام"></div>
+ <div class="field"><label for="vu88p">رقم الجوال</label><input id="vu88p" class="inp" dir="ltr" inputmode="tel" value="${esc(x.phone)}" placeholder="05XXXXXXXX"></div>
+ <div class="field"><label for="vu88d">تاريخ الميلاد</label><input id="vu88d" type="date" class="inp" value="${esc(x.dob)}" max="${ymd(TODAY)}"></div></div>
+ ${x.e?`<div class="banner" style="background:var(--brT);margin-top:10px">${ic('info',16,'var(--br)')}<span>المستخدم موظف في الشركة · البيانات تظهر أيضاً في كل سيارة يستخدمها</span></div>`:`<div class="banner" style="margin-top:10px">${ic('info',16,'var(--blu)')}<span>البيانات تُحفظ باسم المستخدم وتظهر في كل سيارة يستخدمها</span></div>`}</div>
+ <div class="mf"><button class="btn pri" type="submit">${ic('tick',16,'#fff')}حفظ</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="vu88e:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();vuModal88(+b.dataset.act.slice(6))},true);
+document.addEventListener('submit',ev=>{const f=ev.target;if(!f||!f.matches||!f.matches('form[data-form^="vu88:"]'))return;ev.preventDefault();ev.stopImmediatePropagation();const v=S.vehicles.find(x=>x.id==+f.dataset.form.slice(5));if(!v)return;
+ const id=V88('vu88i').replace(/\D/g,''),ph=V88('vu88p').replace(/[^\d+]/g,''),dob=V88('vu88d');if(id&&!/^[12]\d{9}$/.test(id)){toast('رقم الإقامة أو الهوية يتكون من 10 أرقام ويبدأ بـ1 أو 2');return}if(ph&&!/^(05\d{8}|\+?9665\d{8})$/.test(ph)){toast('رقم الجوال غير صحيح · مثال: 05XXXXXXXX');return}
+ const n=v.user.trim();act(async()=>{await updSet10(S2=>{S2.vu88=S2.vu88||{};S2.vu88[n]={id,phone:ph,dob,by:S.me,at:new Date().toISOString()}});try{AUDIT_HOOK('تعديل','Vehicles',v.id,{},{المستخدم:n,'رقم الإقامة/الهوية':id,'الجوال':ph,'تاريخ الميلاد':dob},null,'بيانات المستخدم الفعلي: '+n)}catch(e){}closeModal()},'تم حفظ بيانات المستخدم الفعلي ✓')},true);
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
