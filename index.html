@@ -1715,6 +1715,7 @@ th.n73,td.n73{width:36px;text-align:center}
 .ms89{padding:0;overflow:hidden;border-top:3px solid #B4690E;margin-bottom:16px}
 .ms89h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);flex-wrap:wrap;color:#B4690E}.ms89h b{color:var(--ink);font-size:15px}.ms89h .mini{margin-inline-start:auto}
 .ms89r{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line2)}.ms89r .tx{flex:1;min-width:0;cursor:pointer}.ms89r b{display:block;font-size:14px}.ms89r small{color:var(--mute);font-size:12.5px}
+.nf89i{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);background:#F2F8F7;border-bottom:1px solid var(--line2);padding:8px 14px;line-height:1.7}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -4001,7 +4002,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261203120129';
+const APPV18='20261203154404';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8072,6 +8073,30 @@ async function sweep89(){if(window.__sw89||!S.loaded||!['r','s'].includes(S.real
  const seen=new Map(),out=[];R.forEach(x=>{if(waiting(x.go))return;const p=seen.get(x.go);
   if(p){const m=/^انتهت ([^·]+)· منذ ([^·]+)/.exec(x.s||'');if(m&&!/^انتهت|الوثيقة انتهت/.test(p.s||''))p.s=(p.s?p.s+' · ':'')+`الوثيقة انتهت ${m[1].trim()} منذ ${m[2].trim()}`;return}
   const y=Object.assign({},x);seen.set(x.go,y);out.push(y)});return out}catch(e){console.warn('v89 urg',e);return R}}}
+/* 6) الإدخال بالصوت: عنوان واضح بالفصحى (بدون كلام الأوامر والوقت والتاريخ) + فهم «بكرة» و«الأسبوع الجاي» */
+const VB89=[[/(^|\s)(ات|أت|ا)صل(\s|$)/g,'$1الاتصال$3'],[/(^|\s)(أ|ا|ن|ي|ت)?راجع(\s|$)/g,'$1مراجعة$3'],[/(^|\s)(أ|ا|ن|ي|ت)?رفع(\s|$)/g,'$1رفع$3'],[/(^|\s)(أ|ا|ن|ي|ت)جدد(\s|$)/g,'$1تجديد$3'],[/(^|\s)(أ|ا|ن|ي|ت)طلع(\s|$)/g,'$1إصدار$3'],[/(^|\s)(أ|ا|ن|ي|ت)رسل(\s|$)/g,'$1إرسال$3'],[/(^|\s)(أ|ا|ن|ي|ت)كلم(\s|$)/g,'$1التواصل مع$3'],[/(^|\s)(أ|ا|ن|ي|ت)سدد(\s|$)/g,'$1سداد$3'],[/(^|\s)(أ|ا|ن|ي|ت)قدم(\s|$)/g,'$1تقديم$3'],[/(^|\s)(أ|ا|ن|ي|ت)حجز(\s|$)/g,'$1حجز$3']];
+const DW89=/(^|\s)(بعد\s+بكر[ةه]|بكر[ةه]|غدا?ً?|اليوم|الحين|الأسبوع\s+(الجاي|القادم|الجاي)|الاسبوع\s+(الجاي|القادم)|الشهر\s+(الجاي|القادم)|يوم\s+(الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الثلاثا|الأربعاء|الاربعاء|الخميس|الجمعة|السبت)|(الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|السبت)(?=\s|$))/g;
+function clean89(t,R){let x=' '+String(t||'')+' ';
+ x=x.replace(/(^|\s)(تدخيل|تدخل|دخّل|دخل|أدخل|ادخل|سجّل|سجل|تسجيل|ضيف|أضف|اضف|حط|حطّ|أبغى|ابغى|ابغا|أبي|ابي|ودي|أبغاك|ابغاك|ذكّرني|ذكرني|نبهني|نبّهني)(\s+(لي|لنا|ليا))?(\s+(انا|أنا))?(\s+(مهمه|مهمة|موعد|تذكير))?(\s+(ل|لـ)?(شيخة|شيخه|خالد|رشيد|أيهم|ايهم))?(?=\s)/g,' ');
+ x=x.replace(/(^|\s)(انا|أنا|لي)(?=\s)/g,' ');
+ x=x.replace(/(^|\s)(ال)?ساع[ةه]\s*\d{1,2}([:.]\d{2})?(\s*(الصباح|الصبح|صباحاً|صباحا|ص|العصر|المساء|مساءً|مساء|م|الظهر|بالليل|الليل))?/g,' ');
+ x=x.replace(DW89,' ');
+ x=x.replace(/(^|\s)تبع\s+(ال)?(شرك[ةه]|مؤسس[ةه])?\s*\S+/g,' ').replace(/(^|\s)(عشان|علشان)(\s+موضوع)?(?=\s)/g,' بخصوص').replace(/(^|\s)موضوع(?=\s)/g,' ');
+ VB89.forEach(([re,to])=>{x=x.replace(re,to)});
+ x=x.replace(/(\S)ه(?=\s)/g,(m,a,i,str)=>{const w=str.slice(0,i+2).split(/\s/).pop();return /^(شرك|مهم|الساع|مؤسس|اقام|إقام|استمار|رخص|عمال|زيار)$/.test(w.slice(0,-1))?a+'ة':m});
+ x=x.replace(/(^|\s)ايهم(?=\s)/g,'$1أيهم').replace(/\s+/g,' ').replace(/^\s*(على|في|ب)\s+/,'').trim();if(R&&R.type==='appt'&&!/^موعد/.test(x))x='موعد '+x;
+ if(R&&R.emp){const fn=R.emp.name.split(' ')[0];const re=new RegExp('(^|\\s)'+fn+'(?=\\s|$)');x=x.replace(/\s*·\s*[^·]+$/,m=>m.includes(fn)?'':m);if(re.test(x)&&!x.includes(R.emp.name))x=x.replace(re,'$1'+R.emp.name);else if(!x.includes(R.emp.name))x=x+' · '+R.emp.name}
+ return x.replace(/\s(على|مع|بخصوص|عن|ل|إلى|الى)\s*·\s*/g,' $1 ').replace(/\s+/g,' ').trim()}
+function date89(raw,R){const t=' '+String(raw||'')+' ';const add=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return ymd(d)};
+ if(/\sبعد\s+بكر[ةه]\s/.test(t))return add(2);if(/\sبكر[ةه]\s|\sغدا?ً?\s/.test(t))return add(1);if(/\s(الأسبوع|الاسبوع)\s+(الجاي|القادم)\s/.test(t))return add(7);if(/\sالشهر\s+(الجاي|القادم)\s/.test(t)){const d=new Date(TODAY);d.setMonth(d.getMonth()+1);return ymd(d)}return null}
+{const o=vcParse46;vcParse46=function(raw){const R=o.apply(this,arguments);try{const d=date89(raw,R);if(d&&(!R.date||R.date===ymd(TODAY)))R.date=d;let c=clean89(R.title,R);if(c&&c.length>=3){if(R.time&&R.type!=='appt'&&!/الساعة/.test(c)){const [h,m]=R.time.split(':').map(Number);c+=` · الساعة ${h>12?h-12:h||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'صباحاً':'مساءً'}`}R.title=c}}catch(e){console.warn('v89 vc',e)}return R}}
+/* 7) الجرس لكلام الزملاء فقط: رسالة أو رد أو تحويل أو إعادة أو مهمة جديدة من شخص · لا تنبيهات تلقائية (الانتهاءات والمهام في صفحاتها) */
+const PPL89='(رشيد|شيخة|شيخه|خالد|أيهم)';
+const KEEP89=new RegExp('^(رسالة من|رسالة جديدة من|رد من|ردّ من|مهمة جديدة من|مهام جديدة من|طلب من)|^'+PPL89+'\\s+(كتب|كتبت|حوّل|حوّلت|حول|حولت|أعاد|أعادت|رجّع|رجّعت|رجع|أرسل|أرسلت|ردّ|ردّت|رد|ردت|طلب|طلبت|يطلب|تطلب|يحتاج|تحتاج|ينتظر|تنتظر|ذكرك|ذكرتك|كلّفك|كلّفتك|أعطاك|أعطتك|أسند|أسندت|أضاف لك|أضافت لك|سألك|سألتك)');
+const DROP89=/(أنهى|أنهت|ألغى|ألغت|استلم|استلمت|اعتمد|اعتمدت|استرجع|استرجعت)/;
+const bell89=n=>{const t=String(n.t||'').trim();if(DROP89.test(t.split('«')[0]))return false;return KEEP89.test(t)||(typeof MSG85==='function'&&MSG85(n)&&!/^(متأخرة|بدأ|سيارة|سائق|الفحص|الاستمارة|عقد)/.test(t))};
+{const o=build;build=function(){const r=o.apply(this,arguments);try{if(Array.isArray(S.notifs)){S.notifs=S.notifs.filter(bell89);S.notifs.forEach(n=>{n.info=false})}}catch(e){console.warn('v89 bell',e)}return r}}
+{const o=notifPop;notifPop=function(){let h=o.apply(this,arguments);try{h=h.replace(/<div class="nf85c">[\s\S]*?<\/div>/,`<div class="nf89i">${ic('inbox',14)} ما يرسله لك زملاؤك فقط: رسائل وردود وتحويلات ومهام جديدة · الانتهاءات والمهام في صفحاتها</div>`).replace(/لا توجد تنبيهات/g,'لا توجد رسائل أو تحويلات جديدة من زملائك')}catch(e){}return h}}
 /*FUSHA-ON*/
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
