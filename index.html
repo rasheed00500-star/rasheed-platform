@@ -2172,7 +2172,7 @@ const _vehPage=PAGES.vehicles;PAGES.vehicles=()=>_vehPage().replace(/<tr><td><sp
 const empOpts=sel=>visEmp().map(e=>`<option value="${e.id}" ${e.id==sel?'selected':''}>${esc(e.name)}</option>`).join('');
 function docModal(kind,id,key){const isE=kind==='emp';const o=isE?S.employees.find(x=>x.id==id):S.vehicles.find(x=>x.id==id);const type=DOCMAP[kind][key];const cur=o._d[key];
  modal(`<div class="mh"><div><b>تحديث ${type}</b><div class="mini" style="margin-top:2px">${esc(isE?o.name:o.l+' '+o.n)}${cur&&cur.ExpiryDate?' · الحالي ينتهي '+iso2(cur.ExpiryDate):''}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><form data-form="doc:${kind}:${id}:${key}"><div class="mb">
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><div class="field"><label for="dc-d">تاريخ الانتهاء الجديد</label><input id="dc-d" type="date" class="inp" value="${cur&&cur.ExpiryDate?isoIn(iso2(cur.ExpiryDate)):''}" ${key==='ins'?'':'required'}></div><div class="field"><label for="dc-s">الحالة</label><select id="dc-s" class="inp">${['ساري','قيد التجديد'].map(x=>`<option ${cur&&cur.RenewStatus===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><div class="field"><label for="dc-d">تاريخ الانتهاء الجديد</label><input id="dc-d" type="date" class="inp" value="${cur&&cur.ExpiryDate?isoIn(iso2(cur.ExpiryDate)):''}" ${key==='ins'?'':'required'}></div><div class="field" hidden><label for="dc-s">الحالة</label><select id="dc-s" class="inp">${['ساري'].map(x=>`<option ${cur&&cur.RenewStatus===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
  <div class="field"><label for="dc-n">ملاحظة (اختياري)</label><input id="dc-n" class="inp" placeholder="مثلاً: تم التجديد لمدة سنة"></div>
  <div class="banner" style="background:var(--brT)">${ic('ok',16,'var(--br)')}<span>بعد الحفظ تتحدّث الحالة في جميع الصفحات والتقارير، وإذا أصبح التاريخ بعيداً لا يُفتح له إجراء تلقائي.</span></div></div>
  <div class="mf"><button class="btn pri" type="submit">${ic('tick',16)}حفظ</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
@@ -4020,7 +4020,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205000032';
+const APPV18='20261205001722';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -6679,11 +6679,11 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 try{const b=BT21.find(x=>x[0]==='op');if(b)b[5]=[['التأكد إن الاستمارة والفحص الدوري ساريين','شيخة',0],['رسالة لأحمد شبراوي: السيارة تحتاج فحص دوري','شيخة',0],['إبلاغ الإدارة وأيهم بالفحص الدوري','شيخة',0],['استلام بلاغ أحمد شبراوي بإنهاء الفحص','شيخة',5],['إرسال طلب سداد رسوم الاستمارة لأيهم','شيخة',5],['تجديد الاستمارة من منصة تم','شيخة',7],['التأكد إن بطاقة السائق سارية','شيخة',7],['طلب كرت التشغيل من منصة هيئة النقل','شيخة',8],['إرسال طلب سداد رسوم كرت التشغيل لأيهم','شيخة',8],['التأكد إن أيهم سدد','شيخة',10],['إصدار الكرت وتحميله ورفعه في ملف السيارة','شيخة',11],['تحديث تاريخ كرت التشغيل في المنصة','شيخة',11]];
  if(!BT21.some(x=>x[0]==='dc'))BT21.push(['dc','emp','بطاقة سائق','idc','منصة لوجستي (وزارة النقل)',[['إصدار بطاقة السائق السنوية من منصة لوجستي','شيخة',0],['تحميل البطاقة ورفعها في ملف السائق','شيخة',1],['تحديث تاريخ بطاقة السائق في المنصة','شيخة',1]]])}catch(e){}
 try{AUTO23.forEach(a=>{if(a[0]==='op')a[3]=W60});if(!AUTO23.some(a=>a[0]==='dc'))AUTO23.push(['dc','dc','بطاقة السائق',W60,'emp']);kwA23.dc=/بطاقة سائق|بطاقة السائق/}catch(e){}
-/* تجديد إقامة سائق: خطاب لوجستي في البداية + بطاقة السائق في النهاية */
+/* تجديد إقامة سائق: خطاب لوجستي في البداية (بطاقة السائق لها تنبيه وإجراء مستقلان) */
 function drvSteps60(f){try{if(!f||!f.Steps||!/^تجديد إقامة/.test(String(f.Title||'').trim()))return f;const nm=f.EmpName||(String(f.Title).split('·')[1]||'').trim();
  const e=S.employees.find(x=>NZ60(x.name)===NZ60(nm));if(!e||!e.dcReq)return f;const st=JSON.parse(f.Steps);if(!Array.isArray(st)||!st.length||st.some(s=>/لوجستي/.test(s.t||'')))return f;
  const mk=(base,t)=>{const s={...base,t,ok:false,by:'',on:''};delete s.v;delete s.nt;return s};const last=st[st.length-1];
- st.unshift(mk(st[0],'إصدار خطاب تجديد الإقامة من منصة لوجستي (وزارة النقل)'));st.push(mk(last,'إصدار بطاقة السائق السنوية من منصة لوجستي'),mk(last,'تحديث تاريخ بطاقة السائق في المنصة'));st.forEach((s,i)=>{if('n' in s||i===0)s.n=i+1});
+ st.unshift(mk(st[0],'إصدار خطاب تجديد الإقامة من منصة لوجستي (وزارة النقل)'));/* بطاقة السائق مستقلة بتاريخها · لا تُضاف لإجراء الإقامة */st.forEach((s,i)=>{if('n' in s||i===0)s.n=i+1});
  return {...f,Steps:JSON.stringify(st)}}catch(x){return f}}
 {const o=spCreate;spCreate=function(list,f,...rest){if(list==='Tasks')f=drvSteps60(f);return o.call(this,list,f,...rest)}}
 /* الرسائل الجاهزة للخطوات الجديدة */
@@ -8194,6 +8194,11 @@ fin90=async function(t,c,msg){const r=rawTask(t.id);if(!r||r.Status==='منجز�
  const nx=st.find(s=>!s.ok);const f={Steps:JSON.stringify(st)};if(nx){if(nx.w)f.AssignedTo=nx.w}else{f.Status='منجزة';f.DoneOn=new Date().toISOString()}
  await spPatch('Tasks',r.id,f,{label:r.Title});Object.assign(r,f);try{await addMsg(t.id,(nx?msg.replace('أُنجز إجراء تجديد الإقامة','أُنجز تجديد الإقامة'):msg)+(nx?` · الخطوة التالية: «${nx.t}»`:''),'إنجاز')}catch(e){}};
 {const o=trk90;trk90=function(c,st){let h=o.apply(this,arguments);try{const S2=(c.p.task.steps||[]);const g=S2.find(s=>ST90(s.t)==='grp');if(g&&g.ok&&st==='pre')h=h.replace(/<li class="">(<span class="n">)3(<\/span><div><b>صورة التجديد<\/b><small>قروب الشركة<\/small><em>)[^<]*(<\/em>)/,`<li class="ok">$1${ic('tick',12,'#fff',3)}$2✓ أُرسلت$3`)}catch(e){}return h}}
+
+/* ===================== v92 · لا حالة «قيد التجديد»: الحالة من التاريخ فقط (ساري / تنتهي قريباً / منتهية) ===================== */
+{const fx=f=>{try{if(f&&f.RenewStatus==='قيد التجديد')f.RenewStatus='ساري'}catch(e){}return f};
+ const oP=spPatch;spPatch=function(list,id,f,...r){if(list==='Documents')fx(f);return oP.call(this,list,id,f,...r)};
+ const oC=spCreate;spCreate=function(list,f,...r){if(list==='Documents')fx(f);return oC.call(this,list,f,...r)}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
