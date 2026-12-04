@@ -1734,6 +1734,21 @@ th.n73,td.n73{width:36px;text-align:center}
 .ord91 svg{flex:none;margin-top:4px}
 .wk91{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #BFE3D6;background:#F3FBF8;border-radius:10px;padding:10px 12px;color:#12705E}
 .wk91>div{flex:1;min-width:200px}.wk91 b{display:block;font-size:13.5px}.wk91 small{display:block;color:var(--mute);font-size:12px;line-height:1.6}
+/* v93 · الخروج والعودة */
+.vt93w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.vt93{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.vt93>span{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.vt93 b{font-size:20px;display:block;line-height:1.2}.vt93 small{color:var(--mute);font-size:12.5px}
+.vz93l{display:grid;gap:10px;margin-bottom:14px}
+.vz93{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;border-inline-start:4px solid #12705E}
+.vz93.w{border-inline-start-color:#B4690E;background:#FFFCF5}.vz93.x{border-inline-start-color:#C23B32;background:#FFF8F7}
+.vz93h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vz93h .lnk{background:none;border:0;padding:0;font-size:15px;color:var(--ink);cursor:pointer}
+.vz93g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.vz93g small{display:block;color:var(--mute);font-size:11.5px}.vz93g b{display:block;font-size:14px}.vz93g em{display:block;font-style:normal;color:var(--mute);font-size:11.5px}
+.vz93f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line2);padding-top:9px}
+.vz93m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.ru93{padding:12px 16px}.ru93h{display:flex;gap:8px;align-items:center;color:#7A4B00}.ru93 ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.9;font-size:13px;color:var(--ink2)}
+@media (max-width:640px){.vt93w{grid-template-columns:repeat(2,minmax(0,1fr))}.vz93g{grid-template-columns:repeat(2,minmax(0,1fr))}.vz93m{grid-template-columns:minmax(0,1fr)}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -4020,7 +4035,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205001931';
+const APPV18='20261205024306';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8199,6 +8214,79 @@ fin90=async function(t,c,msg){const r=rawTask(t.id);if(!r||r.Status==='منجز�
 {const fx=f=>{try{if(f&&f.RenewStatus==='قيد التجديد')f.RenewStatus='ساري'}catch(e){}return f};
  const oP=spPatch;spPatch=function(list,id,f,...r){if(list==='Documents')fx(f);return oP.call(this,list,id,f,...r)};
  const oC=spCreate;spCreate=function(list,f,...r){if(list==='Documents')fx(f);return oC.call(this,list,f,...r)}}
+
+/* ===================== v93 · الخروج والعودة: التأشيرات السارية فقط · تنبيه قبل الانتهاء بأسبوع ===================== */
+const W93=10;
+const VZ93=()=>{try{return (SET10&&SET10.vz93)||{}}catch(e){return {}}};
+const EX93=n=>/^(انس|أنس|حسن|ادهم|أدهم)\s+عمر\s+عباس\s+(خرشه|خريشه)/.test(String(n||'').trim());
+const AP93=['أنس خرشه','أدهم خرشه','حسن خريشه'];
+const on93=()=>S.me==='r'||S.me==='s'||(S.me==='k'&&typeof grants8==='function'&&grants8('k').foresta);
+const ed93=()=>S.me==='r'||S.me==='s'||(S.me==='k'&&typeof grants8==='function'&&grants8('k').foresta);
+const ymd93=s=>s?String(s).split('/').reverse().join('-'):'';
+/* التأشيرة السارية: غير ملغاة · ولها تاريخ انتهاء · والمفردة لا تكون «عاد» (استُهلكت) */
+function list93(){try{const Z=VZ93();return S.travel.filter(t=>t.ret&&t.status!=='ملغاة'&&!(t.visa==='مفردة'&&t.status==='عاد')&&(S.me==='r'||visEmp().some(e=>e.name===t.emp))).map(t=>{const z=Z[t.id]||{};const n=days(t.ret);
+  return {id:t.id,t,emp:t.emp,eid:t.eid,type:t.visa==='متعددة'?'متعددة':'مفردة',no:z.no||'',iss:z.iss||'',ap:z.ap||'',out:t.status==='سافر',dep:t.dep,back:t.back,ret:t.ret,n}}).sort((a,b)=>a.n-b.n)}catch(e){console.warn('v93',e);return []}}
+const st93=v=>v.n<0?['منتهية · تُلغى وتصدر تأشيرة جديدة','u']:v.n<=W93?[v.n===0?'تنتهي اليوم':v.n===1?'تنتهي غداً':'تنتهي بعد '+dd29(v.n),'l']:['سارية · بعد '+dd29(v.n),'ok87'];
+function card93(v){const s=st93(v);const e=S.employees.find(x=>x.id===v.eid);const ed=ed93();
+ const A=[];if(ed){if(v.n<0){A.push(`<button class="btn sm pri" data-act="vz93new:${v.id}">${ic('plus',14,'#fff')}صدرت تأشيرة جديدة</button>`,`<button class="btn sm" data-act="vz93cx:${v.id}">${ic('x',14)}أُلغيت</button>`)}
+  else{A.push(`<button class="btn sm pri" data-act="vz93ex:${v.id}">${ic('cal',14,'#fff')}مُدّدت</button>`);if(v.type==='مفردة')A.push(`<button class="btn sm" data-act="vz93bk:${v.id}">${ic('tick',14)}استُعملت · عاد الموظف</button>`);A.push(`<button class="btn sm" data-act="vz93cx:${v.id}">${ic('x',14)}أُلغيت</button>`)}}
+ return `<div class="vz93 ${s[1]==='u'?'x':s[1]==='l'?'w':''}"><div class="vz93h"><button class="lnk" data-go="emp-${v.eid}"><b>${esc(v.emp)}</b></button><span class="tg82 ${v.type==='متعددة'?'':'l'}">${v.type}</span></div>
+  <div class="vz93g"><div><small>رقم التأشيرة</small><b>${esc(v.no||'—')}</b></div><div><small>تاريخ الإصدار</small><b>${esc(v.iss?nice90(v.iss):'—')}</b></div><div><small>تاريخ الانتهاء</small><b>${esc(v.ret)}</b><em>${esc(hstr88(ymd93(v.ret)))}</em></div><div><small>موافقة الإدارة</small><b>${v.type==='متعددة'?(EX93(v.emp)?'لا تحتاج':esc(v.ap||'غير مسجلة')):'—'}</b></div></div>
+  <div class="vz93f"><span class="tg82 ${s[1]}">${s[0]}</span><span style="margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap">${A.join('')}</span></div></div>`}
+PAGES.ere93=()=>{if(!on93())return noAccess();const L=list93();const mul=L.filter(v=>v.type==='متعددة'&&v.n>=0).length,soon=L.filter(v=>v.n>=0&&v.n<=W93).length,exp=L.filter(v=>v.n<0).length;
+ const tile=(i,c,n,t,s)=>`<div class="vt93"><span style="background:${c[0]};color:${c[1]}">${ic(i,18)}</span><div><b>${n}</b><small>${t}</small>${s?`<em>${s}</em>`:''}</div></div>`;
+ return `<div class="ph"><div><h1>الخروج والعودة</h1><p>التأشيرات السارية فقط · التنبيه قبل انتهاء التأشيرة بـ 10 أيام في مهامي والانتهاءات</p></div>${ed93()?`<div class="acts"><button class="btn pri" data-act="vz93new:0">${ic('plus',16,'#fff')}تأشيرة جديدة</button></div>`:''}</div>
+ <div class="vt93w">${tile('plane',['#E6F4F1','#0F7C86'],L.filter(v=>v.n>=0).length,'تأشيرة سارية')}${tile('pass',['#EAF1FB','#2364AA'],mul,'متعددة')}${tile('clock',['#FFF3E0','#B4690E'],soon,'تنتهي خلال 10 أيام')}${tile('alert',['#FDECEA','#C23B32'],exp,'منتهية')}</div>
+ ${L.length?`<div class="vz93l">${L.map(card93).join('')}</div>`:`<section class="card"><div class="empty" style="padding:30px">لا توجد تأشيرات خروج وعودة سارية</div></section>`}
+ <section class="card ru93"><div class="ru93h">${ic('layers',16)}<b>قواعد الخروج والعودة</b></div><ul>
+  <li>كل تأشيرة سارية (مفردة أو متعددة) تظهر في مهامي والانتهاءات قبل انتهائها بـ 10 أيام لمتابعة حالتها.</li>
+  <li>التمديد: نفس رقم التأشيرة مع تاريخ انتهاء جديد.</li>
+  <li>إذا انتهت التأشيرة تُلغى، وتصدر تأشيرة جديدة برقم وتواريخ جديدة.</li>
+  <li>المفردة تُستعمل مرة واحدة وتنتهي بعودة الموظف · المتعددة تبقى سارية حتى تاريخ انتهائها.</li>
+  <li>المتعددة تحتاج موافقة الإدارة (أنس، أو أدهم، أو حسن) لغير أنس وأدهم وحسن خرشه.</li></ul></section>`};
+/* الشريط الجانبي */
+try{const it=['plane','الخروج والعودة','ere93',()=>{try{return on93()?list93().filter(v=>v.n<=W93).length:0}catch(e){return 0}}];
+ ['r','s'].forEach(u=>{if(NAV[u]&&!NAV[u].some(n=>Array.isArray(n)&&n[2]==='ere93'))NAV[u].push(it)});if(typeof NAV8!=='undefined'&&NAV8.k&&!NAV8.k.some(n=>Array.isArray(n)&&n[2]==='ere93'))NAV8.k.push(it);
+ const g=GRP35.find(x=>x[0]==='فوريستا');if(g&&!g[1].includes('ere93'))g[1].splice(g[1].indexOf('leaves')+1,0,'ere93')}catch(e){console.warn('v93 nav',e)}
+/* التنبيهات: الانتهاءات + مهامي + العاجل */
+try{if(!EXT.some(x=>x[0]==='ere'))EXT.push(['ere','خروج وعودة','emp','plane']);SOON56.ere=W93;LAB62.ere='تأشيرة الخروج والعودة'}catch(e){}
+{const o=expRows;expRows=function(){const L=o.apply(this,arguments);try{if(on93())list93().forEach(v=>{if(v.n>W93)return;L.push({k:'ere',owner:v.emp,sub:(v.type==='متعددة'?'متعددة':'مفردة')+(v.no?' · '+v.no:''),date:v.ret,n:v.n,go:'ere93',upd:'go:ere93',eid:v.eid,ere:1})})}catch(e){}return L}}
+{const o=data82;data82=function(){const D=o.apply(this,arguments);try{(D.DC||[]).forEach(x=>{if(/^خروج وعودة · /.test(x.t)){x.go='ere93';x.btn=null;x.tag=['خروج وعودة','l'];const v=list93().find(z=>'خروج وعودة · '+z.emp===x.t);if(v)x.s=`تنتهي ${v.ret} · ${v.n===0?'اليوم':v.n===1?'غداً':'بعد '+dd82(v.n)} · ${v.type}${v.no?' · '+v.no:''}`}})}catch(e){}return D}}
+{const o=urg82;urg82=function(){const R=o.apply(this,arguments);try{R.forEach(x=>{if(/^خروج وعودة · /.test(x.t||'')){x.go='ere93';x.tag='منتهية';const v=list93().find(z=>'خروج وعودة · '+z.emp===x.t);if(v)x.s=`انتهت ${v.ret} · تُلغى وتصدر تأشيرة جديدة${v.no?' · '+v.no:''}`}})}catch(e){}return R}}
+/* النوافذ */
+function nw93(v){const E=visEmp().filter(e=>!e.saudi).sort((a,b)=>a.name.localeCompare(b.name,'ar'));const pre=v&&v.t?v:null;
+ modal(`<div class="mh"><div><b>${pre?'تأشيرة جديدة بدل المنتهية':'تأشيرة خروج وعودة جديدة'}</b><div class="mini" style="margin-top:2px">${pre?esc(pre.emp)+' · تُلغى التأشيرة '+esc(pre.no||'السابقة')+' تلقائياً':'تُسجَّل التأشيرات السارية فقط'}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
+ <div class="field"><label for="vz-e">الموظف</label><select id="vz-e" class="inp" ${pre?'disabled':''}>${pre?`<option value="${pre.eid}">${esc(pre.emp)}</option>`:'<option value="">اختر الموظف</option>'+E.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select></div>
+ <div class="vz93m"><div class="field"><label for="vz-t">النوع</label><select id="vz-t" class="inp"><option ${pre&&pre.type==='مفردة'?'selected':''}>مفردة</option><option ${pre&&pre.type==='متعددة'?'selected':''}>متعددة</option></select></div>
+ <div class="field"><label for="vz-n">رقم التأشيرة</label><input id="vz-n" class="inp" inputmode="numeric" placeholder="مثال: 215316829"></div>
+ <div class="field"><label for="vz-i">تاريخ الإصدار</label><input id="vz-i" type="date" class="inp" value="${ymd(TODAY)}"></div>
+ <div class="field"><label for="vz-r">تاريخ انتهاء التأشيرة</label><input id="vz-r" type="date" class="inp"></div>
+ <div class="field" id="vz-apw" style="grid-column:1/-1" ${pre&&pre.type==='متعددة'?'':'hidden'}><label for="vz-a">موافقة الإدارة (إلزامية للمتعددة)</label><select id="vz-a" class="inp"><option value="">اختر</option>${AP93.map(a=>`<option>${a}</option>`).join('')}</select></div></div>
+ <div class="mini">المتعددة تحتاج موافقة أنس أو أدهم أو حسن، إلا إذا كانت لأحدهم.</div></div>
+ <div class="mf"><button class="btn pri" data-act="vz93sv:${pre?pre.id:0}">${ic('tick',16,'#fff')}حفظ التأشيرة</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
+function dt93(title,sub,act,lab,val){modal(`<div class="mh"><div><b>${title}</b><div class="mini" style="margin-top:2px">${sub}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb"><div class="field"><label for="vz-d">${lab}</label><input id="vz-d" type="date" class="inp" value="${val||''}"></div></div><div class="mf"><button class="btn pri" data-act="${act}">${ic('tick',16,'#fff')}حفظ</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
+async function setZ93(id,z){await updSet10(S2=>{S2.vz93=S2.vz93||{};S2.vz93[id]=Object.assign({},S2.vz93[id]||{},z)})}
+async function pT93(id,f){await spPatch('Travel',id,f,{label:'خروج وعودة'});try{syncRaw('Travel',id,f)}catch(e){const r=RAW.Travel.find(x=>x.id==id);if(r)Object.assign(r,f)}}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="vz93"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();if(!ed93()){toast('ليست لديك صلاحية التعديل');return}
+ const [k,ids]=b.dataset.act.split(':');const v=list93().find(x=>x.id==ids);const V=id=>((document.getElementById(id)||{}).value||'').trim();
+ if(k==='vz93new'){nw93(+ids?v:null);return}
+ if(k==='vz93go'&&v){dt93('سافر · '+esc(v.emp),'تأشيرة '+v.type+(v.no?' · '+esc(v.no):''),'vz93gs:'+v.id,'تاريخ المغادرة',ymd(TODAY));return}
+ if(k==='vz93bk'&&v){dt93('استُعملت التأشيرة · '+esc(v.emp),'المفردة تنتهي بعودة الموظف وتختفي من القائمة والتنبيهات','vz93bs:'+v.id,'تاريخ العودة',ymd(TODAY));return}
+ if(k==='vz93ex'&&v){dt93('تمديد التأشيرة · '+esc(v.emp),'نفس الرقم '+esc(v.no||'')+' · التاريخ الحالي '+v.ret,'vz93es:'+v.id,'تاريخ الانتهاء الجديد','');return}
+ if(k==='vz93cx'&&v){modal(`<div class="mh"><b>إلغاء التأشيرة · ${esc(v.emp)}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb"><p style="margin:0;line-height:1.9">تُسجَّل التأشيرة ${esc(v.no||'')} ملغاة وتختفي من القائمة والتنبيهات.</p></div><div class="mf"><button class="btn pri" style="background:#C23B32;border-color:#C23B32" data-act="vz93cs:${v.id}">${ic('x',16,'#fff')}تأكيد الإلغاء</button><button class="btn" data-act="closeov">رجوع</button></div>`);return}
+ if(k==='vz93gs'&&v){const d=V('vz-d')||ymd(TODAY);act(async()=>{await pT93(v.id,{TrvStatus:'سافر',DepartedOn:d+'T12:00:00Z'});closeModal()},'تسجّلت المغادرة ✓');return}
+ if(k==='vz93bs'&&v){const d=V('vz-d')||ymd(TODAY);act(async()=>{await pT93(v.id,{TrvStatus:'عاد',ReturnedOn:d+'T12:00:00Z'});closeModal()},'انتهت التأشيرة المفردة ✓');return}
+ if(k==='vz93es'&&v){const d=V('vz-d');if(!d||days(nice90(d))<=0){toast('اختر تاريخ انتهاء بعد اليوم');return}act(async()=>{await pT93(v.id,{ReturnBy:d+'T12:00:00Z'});closeModal()},'تسجّل التمديد ✓');return}
+ if(k==='vz93cs'&&v){act(async()=>{await pT93(v.id,{TrvStatus:'ملغاة'});closeModal()},'أُلغيت التأشيرة');return}
+ if(k==='vz93sv'){const old=+ids?list93().find(x=>x.id==ids):null;const eid=old?old.eid:+V('vz-e');const e=S.employees.find(x=>x.id===eid);if(!e){toast('اختر الموظف');return}
+  const ty=V('vz-t'),no=V('vz-n').replace(/\D/g,''),iss=V('vz-i'),ret=V('vz-r'),ap=V('vz-a');
+  if(!no){toast('اكتب رقم التأشيرة');return}if(!ret){toast('اختر تاريخ انتهاء التأشيرة');return}if(days(nice90(ret))<0){toast('تاريخ الانتهاء منتهٍ · سجّل التأشيرات السارية فقط');return}
+  if(ty==='متعددة'&&!EX93(e.name)&&!ap){toast('المتعددة تحتاج موافقة الإدارة: اختر أنس أو أدهم أو حسن');return}
+  act(async()=>{if(old)await pT93(old.id,{TrvStatus:'ملغاة'});
+   const it=await spCreate('Travel',{Title:`خروج وعودة · ${e.name} · ${no}`,Company:e.co,EmployeeName:e.name,VisaType:ty,TravelDate:(iss||ymd(TODAY))+'T12:00:00Z',ReturnBy:ret+'T12:00:00Z',TrvStatus:'صادرة',CreatedByName:PEOPLE[S.me].name});RAW.Travel.push(it);
+   await setZ93(it.id,{no,iss,ap:ty==='متعددة'&&!EX93(e.name)?ap:''});closeModal()},'انحفظت التأشيرة ✓');return}},true);
+
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='vz-t'){const w=document.getElementById('vz-apw');if(w)w.hidden=e.target.value!=='متعددة'}});
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
