@@ -4020,7 +4020,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205001722';
+const APPV18='20261205001931';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5024,7 +5024,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 /* ---------- 7) مؤشر صحة البيانات ---------- */
 function healthIdx28(){const P=[];const X=expRows().filter(r=>r.date&&r.k!=='pe');const st=stale19();const stIds=new Set(st.map(x=>x.doc.id));
  const fx=(typeof fixRows10==='function'?fixRows10():[]).filter(r=>r.note!=='قيد التجديد');const uc=unconf28();
- P.push({k:'stale',n:st.length,t:'تواريخ «قيد التجديد» من أكثر من شهر',s:'غالباً تم تجديدها ولم يُحدَّث تاريخها',go:'stale',b:'أصلحها',c:'r'});
+ if(st.length)P.push({k:'stale',n:st.length,t:'تواريخ «قيد التجديد» من أكثر من شهر',s:'غالباً تم تجديدها ولم يُحدَّث تاريخها',go:'stale',b:'أصلحها',c:'r'});
  P.push({k:'exp',n:fx.length,t:'تواريخ منتهية',s:'تأكد أنها منتهية فعلاً، أو حدّثها',go:'fixdates',b:'حدّثها',c:'r'});
  P.push({k:'conf',n:uc.length,t:`تواريخ لم يتم التأكد منها منذ ${CONF28} يوماً`,s:'تحقّق منها في المنصة الحكومية ثم اضغط «أكّد»',go:'health',b:'أكّدها',c:'a'});
  let miss=0,cells=0;try{const canC=S.me==='r'||(typeof grants8==='function'&&grants8('s').clients);const T=[['emp',visEmp().length],['veh',visVeh().length]].concat(canC?[['cli',S.clients.length]]:[]);T.forEach(([t,n])=>{const d=mgData10(t);miss+=d.miss;cells+=n*d.C.length})}catch(e){}
