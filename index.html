@@ -1716,6 +1716,19 @@ th.n73,td.n73{width:36px;text-align:center}
 .ms89h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);flex-wrap:wrap;color:#B4690E}.ms89h b{color:var(--ink);font-size:15px}.ms89h .mini{margin-inline-start:auto}
 .ms89r{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line2)}.ms89r .tx{flex:1;min-width:0;cursor:pointer}.ms89r b{display:block;font-size:14px}.ms89r small{color:var(--mute);font-size:12.5px}
 .nf89i{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);background:#F2F8F7;border-bottom:1px solid var(--line2);padding:8px 14px;line-height:1.7}
+/* v90 · مسار تجديد الإقامة */
+.ir90t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ir90t li{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line2);border-radius:10px;padding:9px 10px;background:#fff;min-width:0}
+.ir90t li .n{width:22px;height:22px;border-radius:50%;background:#EEF1F1;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.ir90t li b{font-size:13.5px;display:block}
+.ir90t li small{font-size:11.5px;color:var(--mute);display:block;line-height:1.5}
+.ir90t li.on{border-color:var(--br);background:var(--brT)}
+.ir90t li.on .n{background:var(--br);color:#fff}
+.ir90t li.ok{border-color:#BFE3D6;background:#F3FBF8}
+.ir90t li.ok .n{background:#12705E}
+@media (max-width:640px){.ir90t{gap:6px}.ir90t li{flex-direction:column;gap:4px;padding:8px}.ir90t li b{font-size:13px}}
+.ir90t li em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute);display:block;margin-top:2px}
+.ir90t li.on em{color:var(--br)}.ir90t li.ok em{color:#12705E}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -4002,7 +4015,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261203154404';
+const APPV18='20261204223521';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -4018,7 +4031,7 @@ const _tbody18v4=tbody18;tbody18=function(){return fixPs18(_tbody18v4())};
 /* ===================== v19 · ستة تحسينات: رخصة العمل مع الإقامة · قيد التجديد من زمان · الجواز قبل الإقامة · استيراد منصة تم · ملخص الأسبوع · انتهت خدمتهم ===================== */
 
 /* 1) رخصة العمل مرتبطة بالإقامة: إذا لم تُسجّل رخصة تأخذ تاريخ الإقامة تلقائياً */
-const _buildV19=build;build=function(){_buildV19();try{S.employees.forEach(e=>{e._wpL=false;if(!e.saudi&&!e.wp&&e.iq){e.wp=e.iq;e._wpL=true}})}catch(x){console.warn(x)}};
+const _buildV19=build;build=function(){_buildV19();try{S.employees.forEach(e=>{e._wpL=false;})}catch(x){console.warn(x)}};
 const _expRowsV19=expRows;expRows=function(){return _expRowsV19().filter(r=>!(r.k==='wp'&&r.eid&&(S.employees.find(e=>e.id===r.eid)||{})._wpL))};
 
 /* 2) قيد التجديد من زمان (أكثر من 30 يوم بعد الانتهاء) */
@@ -4171,7 +4184,6 @@ const _procV20=PAGES.proc;PAGES.proc=prm=>{let h=_procV20(prm);const p=S.procs.f
  if(wait){const prev=t.steps[ci-1];const sent=prev&&prev.ok?prev.on:'';
   top=`<div class="wt20">${ic('clock',22,'#6650C2')}<div><b>بانتظار سداد أيهم</b><small>${sent?`أرسلت له ${ago20(sent)} (${d2f(sent)})`:'أرسلت له طلب السداد'} · ${t.curDue&&days(t.curDue)>=0?`المنصة تذكّرك ${days(t.curDue)===0?'اليوم':days(t.curDue)===1?'غداً':'يوم '+t.curDue}`:'تذكّرك المنصة يومياً حتى يتم السداد'}</small></div></div>`;
   h=h.replace(/(<section class="card" style="border:1.5px solid )var\(--br\)/,'$1#A99BE6').replace('padding:16px 20px;background:var(--brT)','padding:16px 20px;background:#F6F3FE')}
- if(/صورة التجديد/.test(cur.t)&&e&&e._wpL)top+=`<div class="mini">${ic('layers',13)} رخصة العمل مرتبطة بالإقامة · وتأخذ نفس التاريخ الجديد تلقائياً</div>`;
  h=h.slice(0,i+anchor.length)+top+h.slice(i+anchor.length);
  if(canAct){const btnRe=new RegExp(`(<button[^>]*data-act="step2:${p.id}"[^>]*>)([\\s\\S]*?)(</button>)`);
   h=h.replace(btnRe,(m,a,b,c)=>`<div style="width:100%">${dateChips20(p,wait)}</div>`+(wait?`${a}${ic('ok',16,'#fff')}سدّد ✓${c}<button class="btn" data-act="rem20:${p.id}">${ic('clock',16)}لم يتم بعد · ذكّرني غداً</button>`:m))}
@@ -6796,9 +6808,9 @@ function renModal63(k,kind,id){const o=own63(kind,id);if(!o)return;const lab=({c
  const stx=!cur?'غير مسجل':n<0?`منتهٍ منذ ${dd29(-n)}`:n===0?'ينتهي اليوم':`متبقٍ ${dd29(n)}`;
  modal(`<div class="mh"><div><b>تجديد ${esc(lab)}</b><div class="mini" style="margin-top:2px">${esc(nm)}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
  <div class="rn63"><div><small>التاريخ الحالي</small><b>${cur||'—'}</b></div><div><small>الحالة</small><b class="${!cur||n<0?'e':n<=30?'s':''}">${stx}</b></div>${p?`<div><small>الإجراء</small><b>جارٍ · ${p.done+1}/${p.steps.length}</b></div>`:''}</div>
- ${D.length>1?`<div class="mini" style="margin:12px 2px 6px;font-weight:600">مدة التجديد</div><div style="display:flex;gap:6px;flex-wrap:wrap">${D.map(x=>`<label class="pk"><input type="radio" name="rn63m" value="${x[0]}" ${x===d0?'checked':''}><span style="padding:7px 12px"><b style="font-size:12.5px">${x[1]}</b></span></label>`).join('')}</div>`:''}
- <div class="field" style="margin-top:12px"><label for="rn63d">${k==='ce'?'تاريخ نهاية العقد الجديد (كما في قوى)':'تاريخ الانتهاء الجديد'}</label><input id="rn63d" type="date" class="inp" value="${addM62(ymd62(cur),d0[0])}"></div>
- ${k==='iq'&&kind==='emp'&&!o.saudi&&o.wp!==undefined?`<div class="mini" style="margin-top:6px">رخصة العمل تتحدّث بنفس التاريخ تلقائياً</div>`:''}
+ ${D.length>1&&!(k==='iq'&&kind==='emp'&&!o.saudi)?`<div class="mini" style="margin:12px 2px 6px;font-weight:600">مدة التجديد</div><div style="display:flex;gap:6px;flex-wrap:wrap">${D.map(x=>`<label class="pk"><input type="radio" name="rn63m" value="${x[0]}" ${x===d0?'checked':''}><span style="padding:7px 12px"><b style="font-size:12.5px">${x[1]}</b></span></label>`).join('')}</div>`:''}
+ <div class="field" style="margin-top:12px"><label for="rn63d">${k==='ce'?'تاريخ نهاية العقد الجديد (كما في قوى)':k==='iq'&&kind==='emp'&&!o.saudi?'تاريخ انتهاء الإقامة الجديد · حسب مقيم':'تاريخ الانتهاء الجديد'}</label><input id="rn63d" type="date" class="inp" value="${k==='iq'&&kind==='emp'&&!o.saudi?'':addM62(ymd62(cur),d0[0])}"></div>
+ ${k==='iq'&&kind==='emp'&&!o.saudi?`<div class="field" style="margin-top:10px"><label for="rn63wd">تاريخ انتهاء رخصة العمل الجديد · حسب قوى (اختياري)</label><input id="rn63wd" type="date" class="inp"><div class="mini" style="margin-top:4px">رخصة العمل مستقلة عن الإقامة · اتركه فارغاً إن لم تتجدد</div></div>`:''}
  ${ut?`<div class="field"><label for="rn63f">${k==='ce'?'صورة العقد الجديد (اختياري)':'صورة '+esc(lab)+' الجديدة (اختياري)'}</label><input id="rn63f" type="file" class="inp" accept="image/*,application/pdf"></div>`:''}
  ${p?`<div class="mini" style="margin-top:4px">عند الحفظ يُنجز إجراء «${esc(p.title.split('·')[0].trim())}» الجاري تلقائياً.</div>`:''}</div>
  <div class="mf" style="flex-wrap:wrap"><button class="btn pri" data-act="rn63ok:${k}:${kind}:${id}">${ic('tick',16,'#fff')}حفظ التجديد</button>${p?`<button class="btn" data-go="proc-${p.id}">${ic('layers',15)}فتح الإجراء</button>`:bk&&S.me!=='k'?`<button class="btn" data-act="ex22s:${bk}:${kind==='emp'?'e':'v'}:${id}">${ic('layers',15)}لم يتجدد بعد · ابدأ الإجراء</button>`:''}<button class="btn" data-go="${kind}-${id}">${ic(kind==='emp'?'user':'car',15)}الملف</button></div>`);
@@ -6806,9 +6818,9 @@ function renModal63(k,kind,id){const o=own63(kind,id);if(!o)return;const lab=({c
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act],[data-go]');if(!b||!b.dataset.act||!b.dataset.act.startsWith('rn63'))return;ev.preventDefault();ev.stopImmediatePropagation();const p=b.dataset.act.split(':');
  if(p[0]==='rn63'){renModal63(p[1],p[2],+p[3]);return}
  if(p[0]==='rn63ok'){if(!['r','s'].includes(S.me)&&!(S.me==='k'&&typeof grants8==='function'&&grants8('k').foresta)){toast('ليست لديك صلاحية التعديل');return}
-  const [,k,kind,ids]=p;const id=+ids;const d=(document.getElementById('rn63d')||{}).value;if(!d){toast('اختر التاريخ الجديد');return}const wp=(document.getElementById('rn63w')||{}).checked;const fl=(document.getElementById('rn63f')||{}).files;const file=fl&&fl[0];
+  const [,k,kind,ids]=p;const id=+ids;const d=(document.getElementById('rn63d')||{}).value;if(!d){toast('اختر التاريخ الجديد');return}const wp=(document.getElementById('rn63wd')||{}).value;const fl=(document.getElementById('rn63f')||{}).files;const file=fl&&fl[0];
   if(file&&file.size>4*1024*1024){toast('حجم الملف أكبر من 4MB');return}const pr=run63(k,kind,id);const lab=LAB62[k]||k;
-  act(async()=>{await saveDate10(k,kind,id,d);if(k==='iq'&&wp){try{await saveDate10('wp','emp',id,d)}catch(e){console.warn(e)}}
+  act(async()=>{await saveDate10(k,kind,id,d);if(k==='iq'&&wp){try{await saveDate10('wp','emp',id,wp)}catch(e){console.warn(e)}}
    if(file){const t=upType63(kind,k);if(t)try{await uploadTyped(kind,id,t,file)}catch(e){console.warn('rn63 up',e)}}
    if(pr&&pr.task){const raw=(RAW.Tasks||[]).find(x=>x.id===pr.task.id);if(raw&&raw.Status!=='منجزة'){let st=[];try{st=JSON.parse(raw.Steps||'[]')}catch(e){}const by=PEOPLE[S.me].name,on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=s.by||by;s.on=s.on||on}});
      const f={Status:'منجزة',DoneOn:new Date().toISOString(),Steps:JSON.stringify(st)};await spPatch('Tasks',raw.id,f,{label:raw.Title});Object.assign(raw,f)}}
@@ -7248,12 +7260,7 @@ function vehCard74(v){return `<section class="card ec74"><div class="ec74h"><spa
  const e=p.emp!=null?S.employees.find(x=>x.id==p.emp):null;const v=!e&&p.veh!=null?S.vehicles.find(x=>x.id==p.veh):null;if(!e&&!v)return h;return tplIns19(h,'.ph',e?empCard74(e):vehCard74(v))}catch(x){console.warn('v74 card',x);return h}}}
 /*FUSHA-ON*/
 
-/*FUSHA-OFF*/
-/* ===================== v75 · رخصة العمل تتبع الإقامة: عند تحديث تاريخ الإقامة يتحدث تاريخ رخصة العمل تلقائياً ===================== */
-{const o=saveDate10;saveDate10=async function(k,kind,id,d){const r=await o.apply(this,arguments);
- try{if(k==='iq'&&kind==='emp'){const e=S.employees.find(x=>x.id==id);const w=e&&e._d&&e._d.wp;if(e&&!e.saudi&&!(w&&w.ExpiryDate&&String(w.ExpiryDate).slice(0,10)===d))await o.call(this,'wp','emp',id,d)}}catch(x){console.warn('v75 wp',x)}
- return r}}
-/*FUSHA-ON*/
+/* v75 (أُلغي): رخصة العمل لا تتبع الإقامة · تاريخ الرخصة حسب قوى وتاريخ الإقامة حسب مقيم ويُسجَّل كلٌّ منهما في خطوته */
 
 /*FUSHA-OFF*/
 /* ===================== v76 · إخفاء «تأكيد التواريخ» من الواجهة (تبقى السجلات محفوظة) · وثائق الشركة في «الانتهاءات» ===================== */
@@ -7849,7 +7856,7 @@ function panel88(t,c){const H=(n,tt,s)=>`<div class="tp88h"><span class="n">${n}
   ${D.length>1?`<div class="ch88" role="group" aria-label="مدة التجديد"><span class="mini">المدة:</span>${D.map(x=>`<button type="button" class="${x[0]===m0?'on':''}" data-act="tp88u:${t.id}:${x[0]}">${x[1]}</button>`).join('')}</div>`:''}
   <div class="tp88g2"><div class="field"><label for="tp88d">تاريخ انتهاء ${esc(lab)} الجديد</label><input id="tp88d" type="date" class="inp" required value="${ui.tp88v&&ui.tp88id===t.id?ui.tp88v:addM62(ymd62(cur),m0)}" min="${addD88(1)}"></div>
   ${ut?`<div class="field"><label>صورة ${esc(lab)} الجديدة (اختياري)</label>${up88('tp88f')}</div>`:''}</div>
-  ${k==='iq'&&!o.saudi?`<div class="tp88i">${ic('brief',15)}رخصة العمل تتحدث تلقائياً بنفس تاريخ الإقامة الجديد</div>`:''}${warn}
+  ${warn}
   <div class="field"><label for="tp88n">ملاحظة (اختياري)</label><input id="tp88n" class="inp" placeholder="مثال: تم التجديد لمدة سنة · رقم الإيصال 4471"></div>
   <div class="rw big"><button class="btn pri" data-act="tp88s:${t.id}">${ic('tick',16,'#fff')}حفظ · تم التجديد</button>${btns88(t)}</div>${sub88(t)}
   <div class="tp88e">${ic('ok',14)} بعد الحفظ: تُنجَز المعاملة كاملة وتختفي من مهامي والعاجل والانتهاءات والتنبيهات · ويتحدث التاريخ في ملف ${kind==='emp'?'الموظف':'السيارة'} والتقارير</div></div></section>`}
@@ -7911,7 +7918,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
   const note=V88('tp88n').trim();const nice=d.split('-').reverse().join('/');const nm=c.kind==='emp'?c.o.name:c.o.title;
   act(async()=>{window.__cl88=1;try{await saveDate10(c.k,c.kind,c.id,d)}finally{window.__cl88=0}if(file){const ut=upType63(c.kind,c.k);if(ut)try{await uploadTyped(c.kind,c.id,ut,file)}catch(e){console.warn('v88 up',e)}}
    const r=rawTask(t.id);if(r&&r.Status!=='منجزة'){let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const by=PEOPLE[S.me].name,on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=by;s.on=on}});const f={Status:'منجزة',DoneOn:new Date().toISOString(),Steps:JSON.stringify(st)};await spPatch('Tasks',r.id,f,{label:r.Title});Object.assign(r,f)}
-   try{await addMsg(t.id,`تم التجديد · ${c.lab} سارية حتى ${nice}م (${hstr88(d)})${c.k==='iq'&&!c.o.saudi?' · ورخصة العمل معها':''}${note?'\n'+note:''}`,'إنجاز')}catch(e){}
+   try{await addMsg(t.id,`تم التجديد · ${c.lab} سارية حتى ${nice}م (${hstr88(d)})${note?'\n'+note:''}`,'إنجاز')}catch(e){}
    try{if(SET10&&SET10.wait31&&SET10.wait31[t.id])await updSet10(S2=>{delete S2.wait31[t.id]})}catch(e){}
    await readN88(['task-'+t.id,'proc-'+t.id]);ui.tp88v='';ui.tp88d=null;try{PR28C=null}catch(e){}},`تم · ${c.lab} ${nm} سارية حتى ${nice} ✓`);return}},true);
 /* ---------- صفحة «وثيقة منتهية بلا إجراء» ---------- */
@@ -7923,20 +7930,21 @@ PAGES.renew=({id})=>{const x=docOf88(id);if(!x||(x.kind==='emp'?!visEmp().some(e
  const st=!cur?'غير مسجل':n<0?`انتهت ${cur} · منذ ${dd29(-n)}`:n===0?'تنتهي اليوم':`تنتهي ${cur} · بعد ${dd29(n)}`;
  return `<div class="ph"><div><div class="mini">${n!=null&&n<0?'وثيقة منتهية':'وثيقة تقترب من الانتهاء'} · لا يوجد لها إجراء جارٍ</div><h1>${esc(lab)} · ${esc(nm)}</h1><p><span class="tg82 ${n!=null&&n<0?'u':'l'}">${st}</span></p></div></div>
  <div class="rn88">${ed?`<section class="card tp88" id="tp88"><div class="tp88h"><span class="n">أ</span><b>تجدّدت فعلاً؟ سجّل التاريخ</b></div><div class="tp88b">
-  ${D.length>1?`<div class="ch88"><span class="mini">المدة:</span>${D.map(z=>`<button type="button" class="${z[0]===m0?'on':''}" data-act="rn88u:${x.d.id}:${z[0]}">${z[1]}</button>`).join('')}</div>`:''}
-  <div class="field"><label for="rn88d">تاريخ الانتهاء الجديد</label><input id="rn88d" type="date" class="inp" required value="${addM62(ymd62(cur),m0)}" min="${addD88(1)}"></div>
+  ${D.length>1&&!(k==='iq'&&!o.saudi)?`<div class="ch88"><span class="mini">المدة:</span>${D.map(z=>`<button type="button" class="${z[0]===m0?'on':''}" data-act="rn88u:${x.d.id}:${z[0]}">${z[1]}</button>`).join('')}</div>`:''}
+  <div class="field"><label for="rn88d">${k==='iq'&&!o.saudi?'تاريخ انتهاء الإقامة الجديد · حسب مقيم':'تاريخ الانتهاء الجديد'}</label><input id="rn88d" type="date" class="inp" required value="${k==='iq'&&!o.saudi?'':addM62(ymd62(cur),m0)}" min="${addD88(1)}"></div>
   ${ut?`<div class="field"><label>صورة ${esc(lab)} الجديدة (اختياري)</label>${up88('rn88f')}</div>`:''}
-  ${k==='iq'&&!o.saudi?`<div class="tp88i">${ic('brief',15)}رخصة العمل تتحدث معها تلقائياً</div>`:''}
+  ${k==='iq'&&!o.saudi?`<div class="field"><label for="rn88w">تاريخ انتهاء رخصة العمل الجديد · حسب قوى (اختياري)</label><input id="rn88w" type="date" class="inp" min="${addD88(1)}"><div class="mini" style="margin-top:4px">رخصة العمل مستقلة عن الإقامة · اتركه فارغاً إن لم تتجدد</div></div>`:''}
   <div class="rw"><button class="btn pri" data-act="rn88s:${x.d.id}">${ic('tick',16,'#fff')}حفظ · تجدّدت</button></div></div></section>`:''}
   ${S.me!=='k'&&bk?`<section class="card tp88 b" id="tp88b"><div class="tp88h"><span class="n">ب</span><b>لم تتجدد؟ ابدأ إجراء التجديد</b></div><div class="tp88b">
-  <div class="stp88">${((typeof BT21!=='undefined'&&(BT21.find(z=>z[0]===bk)||[])[5])||[]).map((s,i)=>`<div><span>${i+1}</span>${esc(s[0])} <small>· ${esc(s[1])}</small></div>`).join('')}</div>
-  <div class="rw"><button class="btn" style="border-color:#E9C892;color:#B4690E;font-weight:700" data-act="ex22s:${bk}:${kind==='emp'?'e':'v'}:${x.id}">${ic('layers',15)}بدء إجراء التجديد</button></div><div class="mini">بعد البدء تجد الإجراء في مهامي، ويُنجز تلقائياً عند تسجيل التاريخ الجديد</div></div></section>`:''}</div>
+  <div class="stp88">${((typeof BT21!=='undefined'&&(BT21.find(z=>z[0]===bk)||[])[5])||[]).filter(s=>!(bk==='iq'&&/تحديث تاريخ الإقامة/.test(s[0]))).map((s,i)=>`<div><span>${i+1}</span>${esc(s[0])} <small>· ${esc(s[1])}${bk==='iq'&&AYW20(s[0])?' · يُسجَّل تاريخ رخصة العمل حسب قوى':bk==='iq'&&/مقيم/.test(s[0])?' · يُسجَّل تاريخ الإقامة حسب مقيم':''}</small></div>`).join('')}</div>
+  <div class="rw"><button class="btn" style="border-color:#E9C892;color:#B4690E;font-weight:700" data-act="ex22s:${bk}:${kind==='emp'?'e':'v'}:${x.id}">${ic('layers',15)}بدء إجراء التجديد</button></div><div class="mini">${bk==='iq'?'بعد البدء تجد الإجراء في مهامي · يُسجَّل كل تاريخ في خطوته':'بعد البدء تجد الإجراء في مهامي، ويُنجز تلقائياً عند تسجيل التاريخ الجديد'}</div></div></section>`:''}</div>
  <div style="margin-top:14px">${kind==='emp'?empCard74(o):vehCard74(o)}</div>`};
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="rn88"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const [k,id,y]=b.dataset.act.split(':');const x=docOf88(+id);if(!x)return;
  if(k==='rn88u'){const i=document.getElementById('rn88d');if(i){i.value=addM62(ymd62(curD63(x.k,x.kind,x.o)),+y);i.dispatchEvent(new Event('input',{bubbles:true}))}document.querySelectorAll('[data-act^="rn88u:"]').forEach(z=>z.classList.toggle('on',z===b));return}
  if(k==='rn88s'){if(!canDoc88()){toast('ليست لديك صلاحية التعديل');return}const d=V88('rn88d');if(!d){toast('اكتب التاريخ الجديد');return}if(days(d.split('-').reverse().join('/'))<=0){toast('التاريخ الجديد يجب أن يكون بعد اليوم');return}
   const fl=(document.getElementById('rn88f')||{}).files;const file=fl&&fl[0];if(file&&file.size>4*1024*1024){toast('حجم الملف أكبر من 4MB');return}const nice=d.split('-').reverse().join('/');
-  act(async()=>{await saveDate10(x.k,x.kind,x.id,d);if(file){const ut=upType63(x.kind,x.k);if(ut)try{await uploadTyped(x.kind,x.id,ut,file)}catch(e){}}await readN88([x.kind+'-'+x.id]);try{PR28C=null}catch(e){}setTimeout(()=>{try{back74()}catch(e){go('home')}},50)},`تم · ${x.lab} سارية حتى ${nice} ✓`)}},true);
+  const wd=V88('rn88w');if(wd&&days(wd.split('-').reverse().join('/'))<=0){toast('تاريخ رخصة العمل يجب أن يكون بعد اليوم');return}
+  act(async()=>{await saveDate10(x.k,x.kind,x.id,d);if(wd&&x.k==='iq')await saveDate10('wp','emp',x.id,wd);if(file){const ut=upType63(x.kind,x.k);if(ut)try{await uploadTyped(x.kind,x.id,ut,file)}catch(e){}}await readN88([x.kind+'-'+x.id]);try{PR28C=null}catch(e){}setTimeout(()=>{try{back74()}catch(e){go('home')}},50)},`تم · ${x.lab} سارية حتى ${nice} ✓`)}},true);
 /* الوثائق المنتهية/القريبة بلا إجراء تفتح صفحة «تجدّدت؟» */
 {const o=docs82;docs82=function(){const L=o.apply(this,arguments);try{L.forEach(r=>{if(r.proc||!DK88[r.k])return;const m=/^(emp|veh)-(\d+)$/.exec(r.go||'');if(!m)return;const ow=own63(m[1],+m[2]);const d=ow&&ow._d&&ow._d[r.k];if(d&&d.id)r.go='renew-'+d.id})}catch(e){}return L}}
 /* ---------- «حدّث الآن» في التنبيهات والقوائم ---------- */
@@ -7959,13 +7967,6 @@ let POP88=false;
 const rest88=k=>{const y=SCR88[k];if(!y)return;const f=()=>{window.scrollTo(0,y);const m=document.querySelector('.main');if(m)m.scrollTop=y;const mm=document.getElementById('main');if(mm)mm.scrollTop=y};f();setTimeout(f,60);setTimeout(f,250)};
 {const o=back74;back74=function(){let k=[...HIST74].reverse().find(x=>x!==rk74());const r=o.apply(this,arguments);if(k)rest88(k);return r}}
 window.addEventListener('popstate',()=>{try{if(!S.loaded)return;const k=(location.hash||'#home').slice(1);if(k===rk74())return;while(HIST74.length&&HIST74[HIST74.length-1]===k)HIST74.pop();POP88=true;BACK74=true;try{go(k)}finally{BACK74=false;POP88=false}rest88(k)}catch(e){}});
-/* ---------- رخصة العمل تتبع الإقامة دائماً (من أي مكان يُحدَّث فيه تاريخ الإقامة) ---------- */
-{const o=spPatch;spPatch=async function(list,id,f){const r=await o.apply(this,arguments);try{if(list==='Documents'&&f&&f.ExpiryDate&&!window.__wp88){const d=(RAW.Documents||[]).find(x=>x.id==id);
- if(d&&d.DocType==='إقامة'&&d.Category==='موظف'){const e=S.employees.find(x=>x.name===d.BelongsTo);const w=(RAW.Documents||[]).find(x=>x.Category==='موظف'&&x.BelongsTo===d.BelongsTo&&x.DocType==='رخصة عمل');const nd=String(f.ExpiryDate).slice(0,10);
-  if(e&&!e.saudi&&w&&String(w.ExpiryDate||'').slice(0,10)!==nd){window.__wp88=1;try{const fl={ExpiryDate:f.ExpiryDate,RenewStatus:'ساري'};if(f.RenewedOn)fl.RenewedOn=f.RenewedOn;await o.call(this,'Documents',w.id,fl,{label:'رخصة العمل تتبع الإقامة: '+d.BelongsTo});Object.assign(w,fl)}finally{window.__wp88=0}}}}}catch(e){console.warn('v88 wp',e)}return r}}
-/* تحديث رخصة العمل منفرداً يفتح تجديد الإقامة (تاريخها يُكتب بعد الإقامة) */
-window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="doc:emp:"],[data-act^="rn63:wp:emp:"]');if(!b)return;const a=b.dataset.act;let m=/^doc:emp:(\d+):wp$/.exec(a)||/^rn63:wp:emp:(\d+)$/.exec(a);if(!m)return;const e=S.employees.find(x=>x.id==+m[1]);if(!e||e.saudi)return;
- ev.preventDefault();ev.stopImmediatePropagation();toast('رخصة العمل تتحدث مع الإقامة · سجّل تاريخ الإقامة الجديد');const p=run63('iq','emp',e.id);if(p){go('proc-'+p.id);return}try{renModal63('iq','emp',e.id)}catch(x){docModal('emp',e.id,'iq')}},true);
 /* ---------- تجديد الوثيقة من أي مكان يُنجز إجراءها الجاري (ترابط كامل) ---------- */
 async function close88(d,why){try{const k=TY2K88[d.DocType];if(!k)return false;const kind=d.Category==='سيارة'?'veh':'emp';const o=kind==='emp'?S.employees.find(e=>e.name===d.BelongsTo):S.vehicles.find(v=>v.title===d.BelongsTo);if(!o)return false;
  const p=run63(k,kind,o.id);if(!p||!p.task||p.task.done)return false;const r=rawTask(p.id);if(!r||r.Status==='منجزة')return false;let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const by=PEOPLE[S.me]?PEOPLE[S.me].name:'المنصة',on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=by;s.on=on}});
@@ -8098,6 +8099,64 @@ const bell89=n=>{const t=String(n.t||'').trim();if(DROP89.test(t.split('«')[0])
 {const o=build;build=function(){const r=o.apply(this,arguments);try{if(Array.isArray(S.notifs)){S.notifs=S.notifs.filter(bell89);S.notifs.forEach(n=>{n.info=false})}}catch(e){console.warn('v89 bell',e)}return r}}
 {const o=notifPop;notifPop=function(){let h=o.apply(this,arguments);try{h=h.replace(/<div class="nf85c">[\s\S]*?<\/div>/,`<div class="nf89i">${ic('inbox',14)} ما يرسله لك زملاؤك فقط: رسائل وردود وتحويلات ومهام جديدة · الانتهاءات والمهام في صفحاتها</div>`).replace(/لا توجد تنبيهات/g,'لا توجد رسائل أو تحويلات جديدة من زملائك')}catch(e){}return h}}
 /*FUSHA-ON*/
+
+/* ===================== v90 · تجديد الإقامة خطوة بخطوة: رخصة العمل حسب قوى ثم الإقامة حسب مقيم (تاريخان مستقلان) ===================== */
+EXK22.wp='iq';
+const ST90=t=>{t=t||'';if(AYW20(t))return 'wp';if(/مقيم/.test(t)&&/تجديد/.test(t)&&!/خروج/.test(t))return 'iq';if(/صورة التجديد/.test(t))return 'grp';if(/تحديث تاريخ الإقامة/.test(t))return 'upd';return 'pre'};
+const PV90=p=>{const v={};((p&&p.task&&p.task.steps)||[]).forEach(s=>Object.assign(v,s.v||{}));return v};
+const IS90=c=>!!(c&&c.type==='renew'&&c.k==='iq'&&c.kind==='emp'&&c.o&&!c.o.saudi&&c.p&&c.p.task&&!c.p.task.done&&c.p.task.curStep);
+const nice90=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
+/* قيم الخطوة تُحفظ داخل الخطوة نفسها (wpd / iqd) */
+{const o=stepSpec;stepSpec=function(t){const s=o.apply(this,arguments);try{const x=window.__sv90;if(x)Object.keys(x).forEach(k=>{if(!s.in.some(z=>z[0]===k))s.in.push([k,k,'date',''])})}catch(e){}return s}}
+async function done90(p,vals,note){ui.sv=ui.sv||{};ui.sv[p.id]=Object.assign({},ui.sv[p.id]||{},vals);window.__sv90=vals;try{await stepDone(p,note)}finally{window.__sv90=null}}
+{const o=newIqDate;newIqDate=function(p,v){if(v&&v.iqd)return nice90(v.iqd);return o.apply(this,arguments)}}
+function trk90(c,st){const v=PV90(c.p),o=c.o;const wd=v.wpd,qd=v.iqd;const L=[
+ ['رخصة العمل','حسب قوى',wd?'✓ '+nice90(wd):st==='wp'?'مطلوبة الآن':st==='pre'?'بعد سداد أيهم':'الحالية '+(o.wp||'—'),wd?'ok':st==='wp'?'on':''],
+ ['الإقامة','حسب مقيم',qd?'✓ '+nice90(qd):st==='iq'?'مطلوبة الآن':'بعد التجديد في مقيم',qd?'ok':st==='iq'?'on':''],
+ ['صورة التجديد','قروب الشركة',st==='grp'||st==='upd'?'مطلوبة الآن':'بعد التجديد',st==='grp'||st==='upd'?'on':'']];
+ return `<ol class="ir90t">${L.map((x,i)=>`<li class="${x[3]}"><span class="n">${x[3]==='ok'?ic('tick',12,'#fff',3):i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small><em>${esc(x[2])}</em></div></li>`).join('')}</ol>`}
+function panel90(t,c){const p=c.p,pt=p.task,ci=pt.cur,cur=pt.curStep,st=ST90(cur.t),o=c.o,v=PV90(p);const can2=(S.me==='r'||pt.curWho===S.me)&&canDoc88();const wb=waitBar88(t);const who=esc((PEOPLE[pt.curWho]||{}).name||'');
+ const H=`<div class="tp88h"><span class="n">1</span><b>تجديد الإقامة · خطوة بخطوة</b><span class="mini">الخطوة ${ci+1} من ${p.steps.length}</span></div>`;
+ const cs=`<div class="tp88c"><b>${esc(cur.t)}</b><span class="mini">عند ${who}${pt.curDue?' · موعدها '+esc(pt.curDue):''}</span></div>`;
+ if(!can2)return `<section class="card tp88 ir90" id="tp88">${H}<div class="tp88b">${wb}${trk90(c,st)}${cs}<div class="mini">هذه الخطوة عند ${who} · تظهر لك للمتابعة</div></div></section>`;
+ let body='';
+ if(st==='wp')body=`<div class="field"><label for="ir90w">تاريخ انتهاء رخصة العمل الجديد · حسب قوى</label><input id="ir90w" type="date" class="inp" required min="${addD88(1)}"><div class="mini" style="margin-top:4px">بعد سداد أيهم: افتح رخصة العمل في قوى وانقل تاريخ انتهائها · الحالي في المنصة ${esc(o.wp||'غير مسجل')}</div></div>
+  <div class="field"><label for="ir90n">ملاحظة (اختياري)</label><input id="ir90n" class="inp" placeholder="مثال: رقم الإيصال 4471"></div>
+  <div class="rw big"><button class="btn pri" data-act="ir90w:${t.id}">${ic('tick',16,'#fff')}سدّد أيهم · حفظ تاريخ الرخصة</button>${btns88(t)}</div>${sub88(t)}
+  <div class="tp88e">${ic('ok',14)} بعد الحفظ: تتحدث رخصة العمل في ملف الموظف وتنتقل الخطوة إلى «التجديد عن طريق مقيم»</div>`;
+ else if(st==='iq')body=`${v.wpd?`<div class="tp88i">${ic('ok',15)}رخصة العمل مسجّلة حتى ${nice90(v.wpd)} · حسب قوى</div>`:''}
+  <div class="tp88g2"><div class="field"><label for="ir90q">تاريخ انتهاء الإقامة الجديد · حسب مقيم</label><input id="ir90q" type="date" class="inp" required min="${addD88(1)}"><div class="mini" style="margin-top:4px">الحالي في المنصة ${esc(o.iq||'غير مسجل')}</div></div>
+  <div class="field"><label>صورة التجديد من مقيم (اختياري)</label>${up88('ir90f')}</div></div>
+  ${v.wpd?'':`<div class="field"><label for="ir90w">تاريخ انتهاء رخصة العمل الجديد · حسب قوى (إن لم يُسجَّل)</label><input id="ir90w" type="date" class="inp" min="${addD88(1)}"></div>`}
+  <div class="field"><label for="ir90n">ملاحظة (اختياري)</label><input id="ir90n" class="inp"></div>
+  <div class="rw big"><button class="btn pri" data-act="ir90q:${t.id}">${ic('tick',16,'#fff')}تم التجديد في مقيم · حفظ تاريخ الإقامة</button>${btns88(t)}</div>${sub88(t)}
+  <div class="tp88e">${ic('ok',14)} بعد الحفظ: تختفي الإقامة من الانتهاءات والعاجل · ويبقى «إرسال صورة التجديد للقروب» آخر خطوة</div>`;
+ else if(st==='grp'||st==='upd')body=`<div class="tp88i">${ic('ok',15)}${v.wpd?`رخصة العمل حتى ${nice90(v.wpd)}`:`رخصة العمل ${esc(o.wp||'—')}`} · الإقامة حتى ${v.iqd?nice90(v.iqd):esc(o.iq||'—')}</div>
+  ${st==='grp'?`<div class="mini">أرسل صورة التجديد في قروب الشركة · الرسالة الجاهزة في تفاصيل الخطوة بالأسفل</div>`:''}
+  <div class="rw big"><button class="btn pri" data-act="ir90g:${t.id}">${ic('tick',16,'#fff')}${st==='grp'?'تم الإرسال · إنهاء الإجراء':'إنهاء الإجراء'}</button>${btns88(t)}</div>${sub88(t)}
+  <div class="tp88e">${ic('ok',14)} بعد الإنهاء: يُغلق الإجراء ويختفي من مهامي</div>`;
+ else body=`${cs}<div class="rw big"><button class="btn pri" data-act="tp88g:${t.id}">${ic('tick',16,'#fff')}إنجاز الخطوة</button>${btns88(t)}</div>${sub88(t)}<div class="tp88e">${ic('ok',14)} تاريخ رخصة العمل يُسجَّل بعد سداد أيهم · وتاريخ الإقامة بعد التجديد في مقيم</div>`;
+ return `<section class="card tp88 ir90" id="tp88">${H}<div class="tp88b">${wb}${trk90(c,st)}${st!=='pre'?cs:''}${body}</div></section>`}
+{const o=panel88;panel88=function(t,c){try{if(t&&!t.done&&IS90(c))return panel90(t,c)}catch(e){console.warn('v90 panel',e)}return o.apply(this,arguments)}}
+/* إجراء فيه تاريخ إقامة مسجّل من خطوته لا يُغلق تلقائياً (تبقى خطوة القروب) */
+{const o=close88;close88=async function(d){try{if(d&&d.DocType==='إقامة'&&d.Category==='موظف'){const e=S.employees.find(x=>x.name===d.BelongsTo);const p=e&&run63('iq','emp',e.id);if(p&&p.task&&!p.task.done&&PV90(p).iqd)return false}}catch(e){}return o.apply(this,arguments)}}
+async function fin90(t,c,msg){const r=rawTask(t.id);if(!r||r.Status==='منجزة')return;let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const by=PEOPLE[S.me].name,on=ymd(TODAY);st.forEach(s=>{if(!s.ok){s.ok=true;s.by=by;s.on=on}});
+ const f={Status:'منجزة',DoneOn:new Date().toISOString(),Steps:JSON.stringify(st)};await spPatch('Tasks',r.id,f,{label:r.Title});Object.assign(r,f);try{await addMsg(t.id,msg,'إنجاز')}catch(e){}}
+async function unw90(id){try{if(SET10&&SET10.wait31&&SET10.wait31[id])await updSet10(S2=>{delete S2.wait31[id]})}catch(e){}}
+function ok90(d,lab){if(!d){toast('اكتب '+lab);return false}if(days(nice90(d))<=0){toast(lab+' يجب أن يكون بعد اليوم');return false}return true}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="ir90"],[data-act^="step2:"]');if(!b)return;const [k,ids]=b.dataset.act.split(':');const t=S.tasks.find(x=>x.id==ids)||(S.procs.find(x=>x.id==ids)||{}).task;if(!t)return;const c=ctx88(t);if(!IS90(c))return;const st=ST90(c.p.task.curStep.t);
+ if(k==='step2'){if(st==='pre')return;ev.preventDefault();ev.stopImmediatePropagation();if(st==='grp'||st==='upd'){b.dataset.act='ir90g:'+ids;b.click();b.dataset.act='step2:'+ids;return}
+  const el=document.getElementById(st==='wp'?'ir90w':'ir90q');if(el){el.closest('section').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>el.focus(),350)}toast(st==='wp'?'سجّل تاريخ انتهاء رخصة العمل حسب قوى في الأعلى':'سجّل تاريخ انتهاء الإقامة حسب مقيم في الأعلى');return}
+ ev.preventDefault();ev.stopImmediatePropagation();if(!canDoc88()){toast('ليست لديك صلاحية التعديل');return}const p=c.p,id=c.id,nm=c.o.name;const note=V88('ir90n').trim();
+ if(k==='ir90w'){if(st!=='wp')return;const d=V88('ir90w');if(!ok90(d,'تاريخ انتهاء رخصة العمل'))return;
+  act(async()=>{window.__cl88=1;try{await saveDate10('wp','emp',id,d)}finally{window.__cl88=0}await done90(p,{wpd:d},note);try{await addMsg(t.id,`سدّد أيهم · رخصة العمل سارية حتى ${nice90(d)}م حسب قوى${note?'\n'+note:''}`,'إنجاز')}catch(e){}await unw90(t.id);try{PR28C=null}catch(e){}},`تم · رخصة عمل ${nm} حتى ${nice90(d)} ✓`);return}
+ if(k==='ir90q'){if(st!=='iq')return;const d=V88('ir90q');if(!ok90(d,'تاريخ انتهاء الإقامة'))return;const w=V88('ir90w');if(w&&!ok90(w,'تاريخ انتهاء رخصة العمل'))return;
+  const fl=(document.getElementById('ir90f')||{}).files;const file=fl&&fl[0];if(file&&file.size>4*1024*1024){toast('حجم الملف أكبر من 4MB');return}
+  act(async()=>{window.__cl88=1;try{await saveDate10('iq','emp',id,d);if(w)await saveDate10('wp','emp',id,w)}finally{window.__cl88=0}
+   if(file){const ut=upType63('emp','iq');if(ut)try{await uploadTyped('emp',id,ut,file)}catch(e){console.warn('v90 up',e)}}
+   const vals={iqd:d};if(w)vals.wpd=w;await done90(p,vals,note);try{await addMsg(t.id,`تم التجديد في مقيم · الإقامة سارية حتى ${nice90(d)}م (${hstr88(d)})${w?` · ورخصة العمل حتى ${nice90(w)}م حسب قوى`:''}${note?'\n'+note:''}`,'إنجاز')}catch(e){}await unw90(t.id);try{PR28C=null}catch(e){}},`تم · إقامة ${nm} حتى ${nice90(d)} ✓`);return}
+ if(k==='ir90g'){if(st!=='grp'&&st!=='upd')return;const v=PV90(p);
+  act(async()=>{await fin90(t,c,`أُنجز إجراء تجديد الإقامة${v.iqd?` · الإقامة حتى ${nice90(v.iqd)}م`:''}${v.wpd?` · رخصة العمل حتى ${nice90(v.wpd)}م`:''}`);await unw90(t.id);await readN88(['task-'+t.id,'proc-'+t.id]);try{PR28C=null}catch(e){}},'أُنجز إجراء تجديد الإقامة ✓');return}},true);
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
