@@ -1849,6 +1849,18 @@ th.n73,td.n73{width:36px;text-align:center}
 .tk17bar>*{min-width:0;max-width:100%}
 .co16{max-width:100%}
 .co16 .seg{min-width:0;flex:0 1 auto}
+
+/* ===== v99 · الألوان: كل لون له معنى واحد ===== */
+/* الأعداد العادية رمادي · البرتقالي فقط لما يكون فيه شيء مستحق · الأحمر للعاجل */
+.tb35 span{background:#EEF2F0!important;color:#4E5C56!important}
+.tb35.u span{background:#FDECEA!important;color:#C23B32!important}
+.tbs35 .tl35>.on span{background:#fff!important;color:#0F6B4F!important}
+.chip .c,.seg .c{background:#EEF2F0;color:#4E5C56}
+/* «لا يوجد» في جدول السيارات: شارة برتقالية صغيرة بدل كلمة عريضة */
+#main .tbl td>b[style*="--amb"]{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;background:#FFF5E6;color:#A9690A!important;border:1px solid #F2D9A8;border-radius:99px;padding:2px 9px;min-width:0;max-width:none;white-space:nowrap}
+#main .tbl td>b[style*="--amb"]::before{content:"";width:6px;height:6px;border-radius:50%;background:#D98A12}
+/* الأرقام بعرض ثابت عشان تصطف */
+.k36 b,.mk b,.vt93 b,.kc36 b,.n36,.pill,.sub,.hj31{font-variant-numeric:tabular-nums}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -4135,7 +4147,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205164641';
+const APPV18='20261205170656';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8457,6 +8469,12 @@ function hd98(){try{const m=document.getElementById('main');if(!m)return;const p
  const acts=ph.querySelector('.acts');if(acts){let pr=acts.querySelector('.btn.pri');if(!pr){pr=[...acts.querySelectorAll('button.btn')].find(b=>/جديد/.test(b.textContent));if(pr)pr.classList.add('pri')}if(pr&&acts.lastElementChild!==pr)acts.appendChild(pr)}
 }catch(e){}}
 {const o=render;render=function(){const r=o.apply(this,arguments);hd98();return r}}
+
+/* ===================== v99 · التاريخ الهجري: تظهر السنة إذا كانت غير السنة الحالية ===================== */
+{const Y99=(()=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{year:'numeric',timeZone:'UTC'})}catch(e){return null}})();
+ const yOf=d=>{try{return (Y99.format(d).match(/\d{3,4}/)||[''])[0]}catch(e){return ''}};
+ const CUR99=Y99?yOf(new Date()):'';
+ if(Y99&&typeof hj31==='function'){const o=hj31;hj31=function(s){const r=o(s);if(!r)return r;try{const m=String(s||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m)return r;const y=yOf(new Date(Date.UTC(+m[3],+m[2]-1,+m[1],12)));return y&&y!==CUR99?r+' '+y+'هـ':r}catch(e){return r}}}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
