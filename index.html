@@ -1749,6 +1749,37 @@ th.n73,td.n73{width:36px;text-align:center}
 .vz93m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .ru93{padding:12px 16px}.ru93h{display:flex;gap:8px;align-items:center;color:#7A4B00}.ru93 ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.9;font-size:13px;color:var(--ink2)}
 @media (max-width:640px){.vt93w{grid-template-columns:repeat(2,minmax(0,1fr))}.vz93g{grid-template-columns:repeat(2,minmax(0,1fr))}.vz93m{grid-template-columns:minmax(0,1fr)}}
+/* v95 */
+.tg82.st95{background:#F3EEE6;color:#8A5A1F}
+.sb95{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FBF7F0;border:1px solid #EADBC4;border-radius:12px;padding:12px 16px;margin-bottom:12px;color:#8A5A1F}
+.sb95>div{flex:1;min-width:220px}.sb95 b{display:block}.sb95 small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.vw95{display:flex;gap:8px;align-items:flex-start;background:#FDECEA;border:1px solid #F3C4BF;color:#9E2B23;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.8}
+.nu95,.vs95{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-radius:10px;padding:10px 12px;margin-top:10px}
+.nu95{background:#FFF8E6;border:1px solid #F1DDB0;color:#7A4B00}.nu95.ok{background:#F3FBF8;border-color:#BFE3D6;color:#12705E}
+.nu95>div{flex:1;min-width:200px}.nu95 b{display:block;font-size:13.5px}.nu95 small{display:block;color:var(--mute);font-size:12px}
+.vs95{border:1px dashed var(--line2)}
+.sd95{margin-top:14px;padding:0}.sd95 summary{display:flex;gap:8px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}.sd95 summary::-webkit-details-marker{display:none}
+.sd95l{border-top:1px solid var(--line2)}.sd95r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line2)}.sd95r .mini{flex:1}
+/* v96 · بطاقات الأرقام: نص كامل بلا قص · صفوف متوازنة · الجوال مضغوط */
+.k36,.grid.g4,.grid.g6,.vt93w{display:grid!important;gap:12px!important}
+.k36{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.grid.g4,.vt93w{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.grid.g6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.kc36>svg:last-child{width:44px!important;height:44px!important;flex:none}
+@media (max-width:1100px){.k36{grid-template-columns:repeat(3,minmax(0,1fr))!important}.grid.g4,.vt93w{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.kc36,.grid.g4>.mk,.grid.g6>.mk,.vt93{min-height:92px;align-items:center!important;padding:14px 16px!important;border-radius:14px!important;flex-direction:row!important;gap:12px!important}
+.kc36 small,.kc36 .f,.mk .mini,.vt93 small{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45!important}
+.kc36 small,.mk .mini,.vt93 small{font-size:13px!important;font-weight:600!important;color:var(--mute)!important}
+.kc36 .f{font-size:12px!important}
+.kc36 b,.mk b,.vt93 b{font-size:26px!important;font-weight:700!important;line-height:1.15!important;margin:2px 0}
+.kc36 .ii,.grid.g4>.mk .ico,.grid.g6>.mk .ico,.vt93>span{width:40px!important;height:40px!important;border-radius:12px!important;flex:none}
+@media (max-width:640px){
+ .k36,.grid.g4,.grid.g6,.vt93w{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .kc36,.grid.g4>.mk,.grid.g6>.mk,.vt93{min-height:0;padding:12px!important;gap:10px!important}
+ .kc36 .ii,.grid.g4>.mk .ico,.grid.g6>.mk .ico,.vt93>span{width:34px!important;height:34px!important;border-radius:10px!important}
+ .kc36 b,.mk b,.vt93 b{font-size:22px!important}
+ .kc36 small,.mk .mini,.vt93 small{font-size:12px!important}
+ .k36>:last-child:nth-child(odd),.grid.g4>:last-child:nth-child(odd),.grid.g6>:last-child:nth-child(odd),.vt93w>:last-child:nth-child(odd){grid-column:1/-1}}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -1994,7 +2025,7 @@ PAGES.proc=({id})=>{const p=S.procs.find(x=>x.id==id);if(!p)return noAccess();co
 /* ---- employees ---- */
 PAGES.employees=()=>{if(S.me==='k')return noAccess();const E=visEmp();const F={all:['الكل',()=>true],act:['يحتاج إجراء',e=>DOCT.some(d=>e[d[0]]&&days(e[d[0]])<=win56(d[0]))],out:['خارج المملكة',e=>e.loc==='خارج'],drv:['سائقين',e=>/سائق/.test(e.job)]};const L=E.filter(F[ui.ef][1]);
  return `<div class="ph"><div><h1>الموظفين</h1><p>${E.length} موظف${S.me==='r'?' · كل الشركات':' · فوريستا'}</p></div></div>
- <div class="grid g4">${[['users','gray','كل الموظفين',E.length,'all'],['idc','soon','إقامات ≤ 35 يوماً',E.filter(e=>e.iq&&days(e.iq)<=win56('iq')).length,'act'],['pass','exp','جوازات منتهية أو قريبة',E.filter(e=>e.pp&&days(e.pp)<=win56('pp')).length,'act'],['plane','info','خارج المملكة',E.filter(e=>e.loc==='خارج').length,'out']].map(k=>`<button class="mk" data-ef="${k[4]}"><span class="ico t-${k[1]}">${ic(k[0],20)}</span><div><div class="mini" style="font-weight:600">${k[2]}</div><b style="${k[1]==='exp'&&k[3]?'color:var(--red)':''}">${k[3]}</b></div></button>`).join('')}</div>
+ <div class="grid g4">${[['users','gray','كل الموظفين',E.length,'all'],['idc','soon','إقامات تنتهي خلال 35 يوماً',E.filter(e=>e.iq&&days(e.iq)<=win56('iq')).length,'act'],['pass','exp','جوازات منتهية أو قريبة',E.filter(e=>e.pp&&days(e.pp)<=win56('pp')).length,'act'],['plane','info','خارج المملكة',E.filter(e=>e.loc==='خارج').length,'out']].map(k=>`<button class="mk" data-ef="${k[4]}"><span class="ico t-${k[1]}">${ic(k[0],20)}</span><div><div class="mini" style="font-weight:600">${k[2]}</div><b style="${k[1]==='exp'&&k[3]?'color:var(--red)':''}">${k[3]}</b></div></button>`).join('')}</div>
  <section class="card" style="overflow:hidden"><div style="display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap">${Object.entries(F).map(([k,v])=>`<button class="chip ${ui.ef===k?'on':''}" data-ef="${k}">${v[0]} <span class="c">${E.filter(v[1]).length}</span></button>`).join('')}</div>
  <div class="tbl"><table><thead><tr><th>الموظف</th><th>الجنسية</th><th>الإقامة</th><th>رخصة العمل</th><th>الجواز</th><th>التأمين الطبي</th><th>الموقع</th></tr></thead><tbody>${L.map(e=>`<tr class="click ${typeof rc31e==='function'?rc31e(e):''}" data-go="emp-${e.id}"><td><div style="display:flex;align-items:center;gap:11px"><span class="av" style="background:${e.c}">${esc(e.name[0])}</span><div><b style="font-weight:600">${esc(e.name)}</b><span class="sub">${esc(e.job)}${S.me==='r'&&e.co?' · '+esc(e.co):''}</span></div></div></td><td>${esc(e.nat)}</td><td>${st(e.iq,'iq')}</td><td>${st(e.wp,'wp')}</td><td>${st(e.pp,'pp')}</td><td>${st(e.med)}</td><td>${e.loc==='خارج'?pill('خارج المملكة','vio'):'<span class="mini">داخل المملكة</span>'}</td></tr>`).join('')}</tbody></table></div></section>`};
 PAGES.emp=({id})=>{if(S.me==='k')return noAccess();const e=S.employees.find(x=>x.id==id);if(!e)return noAccess();const pr=S.procs.filter(p=>p.emp===e.id);const tasks=S.tasks.filter(t=>t.title.includes(e.name)&&!t.steps);
@@ -2026,11 +2057,11 @@ function repData(){const f=ui.rf;const W=Math.max(+f.win,typeof W18k==='function
   else if(it==='user'){L=V.filter(noCover);title='السيارات بدون مستخدم فعلي ولا تفويض داخلي';cols=['اللوحة','السيارة','النوع','التفويض'];row=v=>[pl(v),v.m,v.t,v.authType?'انتهى '+(v.auth||'—'):'لا يوجد']}
   else if(it==='valid'){L=V.filter(v=>!vehIssues(v).some(x=>['reg','insp','ins','op'].includes(x)));title='السيارات السارية · مع المستخدم والتفويض';cols=['اللوحة','السيارة','المستخدم الفعلي','التفويض','الاستمارة'];row=v=>[pl(v),v.m,v.user||(authOk(v)?'غير مطلوب (يوجد تفويض)':'لا يوجد'),v.authType?v.authType+(v.auth?' · ينتهي '+v.auth:''):(v.user?'غير مطلوب (يوجد مستخدم فعلي)':'لا يوجد'),v.reg||'—']}
   else if(it==='ins'){L=V.filter(v=>f.st==='exp'?['منتهي','ما فيه'].includes(v.ins):f.st==='soon'?v.ins==='قيد التجديد':f.st==='ok'?v.ins==='ساري':f.st==='all'?true:v.ins!=='ساري');title=`تأمين السيارات · ${stTitle(f)}`;cols=['اللوحة','السيارة','المستخدم الفعلي','التأمين'];row=v=>[pl(v),v.m,v.user||'غير محدد',v.ins]}
-  else{const k=it;L=V.filter(v=>v[k]&&v[k]!=='none'&&pick(days(v[k])));if(k==='op'&&!['soon','ok'].includes(f.st))L=L.concat(V.filter(v=>v.op==='none'));const nm=REPS.veh.items[k][0];title=`${nm} · ${stTitle(f)}`;cols=['اللوحة','السيارة','المستخدم الفعلي',nm,'الحالة'];row=v=>[pl(v),v.m,v.user||'غير محدد',v[k]==='none'?'لا يوجد كرت':v[k],v[k]==='none'?'ما فيه':(days(v[k])<0?'منتهي منذ '+dy79((-days(v[k]))):'متبقٍ '+dy79(days(v[k])))];L.sort((a,b)=>(a[k]==='none'?-1e9:days(a[k]))-(b[k]==='none'?-1e9:days(b[k])))}
+  else{const k=it;L=V.filter(v=>v[k]&&v[k]!=='none'&&pick(days(v[k])));if(k==='op'&&!['soon','ok'].includes(f.st))L=L.concat(V.filter(v=>v.op==='none'));const nm=REPS.veh.items[k][0];title=`${nm} · ${stTitle(f)}`;cols=['اللوحة','السيارة','المستخدم الفعلي',nm,'الحالة'];row=v=>[pl(v),v.m,v.user||'غير محدد',v[k]==='none'?'لا يوجد كرت':v[k],v[k]==='none'?'ما فيه':(days(v[k])<0?'انتهى منذ '+dy79((-days(v[k]))):'متبقٍ '+dy79(days(v[k])))];L.sort((a,b)=>(a[k]==='none'?-1e9:days(a[k]))-(b[k]==='none'?-1e9:days(b[k])))}
   return{title,cols,rows:L.map(row),n:L.length,unit:'سيارات'}}
  const it=f.rep;if(it==='full'){const sx=d=>!d?'غير مسجل':days(d)<0?'منتهي '+d:'ساري '+d;return{title:'التقرير الشامل للموظفين',cols:['الموظف','المهنة','الإقامة','رخصة العمل','الجواز','التأمين الطبي'],rows:E.map(e=>[e.name,e.job,sx(e.iq),sx(e.wp),sx(e.pp),sx(e.med)]),n:E.length,unit:'موظفين'}}if(it==='out'){const L=E.filter(e=>e.loc==='خارج');return{title:'الموظفين خارج المملكة الآن',cols:['الموظف','المهنة','الجنسية'],rows:L.map(e=>[e.name,e.job,e.nat]),n:L.length,unit:'موظفين'}}
  const nm=REPS.emp.items[it][0];const L=E.filter(e=>e[it]&&pick(days(e[it]))).sort((a,b)=>days(a[it])-days(b[it]));
- return{title:`${nm} · ${stTitle(f)}`,cols:['الموظف','المهنة','تاريخ الانتهاء','الحالة'],rows:L.map(e=>[e.name,e.job,e[it],days(e[it])<0?'منتهي منذ '+dy79((-days(e[it]))):'متبقٍ '+dy79(days(e[it]))]),n:L.length,unit:'موظفين'}}
+ return{title:`${nm} · ${stTitle(f)}`,cols:['الموظف','المهنة','تاريخ الانتهاء','الحالة'],rows:L.map(e=>[e.name,e.job,e[it],days(e[it])<0?'انتهى منذ '+dy79((-days(e[it]))):'متبقٍ '+dy79(days(e[it]))]),n:L.length,unit:'موظفين'}}
 function repMsg(r){if(!r.n)return 'لا يوجد ما يستدعي التنبيه في هذا البند حالياً.';return `السلام عليكم ورحمة الله،\nنفيدكم بأن تقرير «${r.title}» يشمل ${r.n} ${r.unit}، وأبرزها: ${r.rows.slice(0,3).map(x=>x[0]).join('، ')}.\nمرفق الكشف كاملاً، ونأمل توجيهكم.\nقسم الموارد البشرية`}
 PAGES.reports=()=>{if(S.me==='k')return `<div class="ph"><div><h1>تقاريري</h1></div></div>${card('طلبات العملاء','','',S.services.map(svcRow).join(''))}`;
  const f=ui.rf;const C=REPS[f.cat];if(!C.items[f.rep])f.rep=Object.keys(C.items)[0];const r=repData();const needSt=!['auth','user','valid','out','full'].includes(f.rep);
@@ -2171,7 +2202,7 @@ PAGES.leaves=()=>{if(S.me==='k')return noAccess();const L=visLeaves(),T=visTrave
  ${tab==='lv'?`<div class="tbl"><table><thead><tr><th>الموظف</th><th>النوع</th><th>من</th><th>إلى</th><th>الأيام</th><th>الحالة</th><th></th></tr></thead><tbody>${L.map(l=>`<tr><td>${empLink(l.emp,l.eid)}</td><td>${esc(l.type)}</td><td>${l.from||'—'}</td><td>${l.to||'—'}</td><td>${l.days||'—'}</td><td>${pill(l.status,lvK(l.status))}${l.back?`<span class="sub" style="margin-top:3px">باشر ${l.back}</span>`:l.status==='معتمد'&&l.to&&days(l.to)<0?`<span class="sub" style="margin-top:3px;color:var(--red)">لم تُسجَّل المباشرة</span>`:''}</td><td style="white-space:nowrap">${l.status==='بانتظار الاعتماد'&&S.me==='r'?btn('اعتماد','tick','sm pri',`lvset:${l.id}:معتمد`)+' '+btn('رفض','x','sm',`lvset:${l.id}:مرفوض`):''}${l.status==='معتمد'&&!l.back&&l.from&&days(l.from)<=0?btn('باشر العمل','ok','sm',`lvback:${l.id}`):''}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد إجازات مسجلة · اضغط «إجازة جديدة»</td></tr>'}</tbody></table></div>`
  :`<div class="tbl"><table><thead><tr><th>الموظف</th><th>التأشيرة</th><th>تاريخ السفر</th><th>يعود قبل</th><th>الحالة</th><th></th></tr></thead><tbody>${T.map(t=>`<tr><td>${empLink(t.emp,t.eid)}</td><td>${esc(t.visa)||'—'}</td><td>${t.dep||t.date||'—'}</td><td>${t.ret?`${t.ret}${t.status==='سافر'?`<span class="sub" style="margin-top:3px;${days(t.ret)<0?'color:var(--red)':''}">${days(t.ret)<0?'متأخر '+dy79((-days(t.ret))):'متبقٍ '+dy79(days(t.ret))}</span>`:''}`:'—'}</td><td>${pill(t.status,trK(t.status))}${t.back?`<span class="sub" style="margin-top:3px">رجع ${t.back}</span>`:''}</td><td style="white-space:nowrap">${['مسودة','جاهزة للإصدار','صادرة'].includes(t.status)?btn('سافر','plane','sm',`trset:${t.id}:سافر`):''}${t.status==='سافر'?btn('رجع','ok','sm pri',`trset:${t.id}:عاد`):''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا يوجد سفر مسجل</td></tr>'}</tbody></table></div>`}</section>`};
 PAGES.veh=({id})=>{if(S.me==='k')return noAccess();const v=S.vehicles.find(x=>x.id==id);if(!v)return noAccess();const iss=vehIssues(v);
- return `<section class="card" style="padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap"><span style="transform:scale(1.5);margin:0 14px">${plate(v)}</span><div style="flex:1;min-width:240px"><h1 style="font-size:24px;margin:0">${esc(v.m)}</h1><div style="color:var(--mute);margin-top:2px">${esc(v.t)}${v.co?' · '+esc(v.co):''}</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${iss.length?iss.map(x=>pill({ins:v.ins==='ما فيه'?'لا يوجد تأمين':'التأمين منتهي',reg:'الاستمارة منتهية',insp:'الفحص منتهي',auth:'التفويض منتهٍ',user:'لا يوجد مستخدم فعلي ولا تفويض داخلي',op:'لا يوجد كرت تشغيل'}[x],['auth','user'].includes(x)?'soon':'exp')).join(''):pill('جميع البيانات سليمة','ok')}</div></div>${btn('تعديل المستخدم والتفويض','edit','',`vedit:${v.id}`)}</section>
+ return `<section class="card" style="padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap"><span style="transform:scale(1.5);margin:0 14px">${plate(v)}</span><div style="flex:1;min-width:240px"><h1 style="font-size:24px;margin:0">${esc(v.m)}</h1><div style="color:var(--mute);margin-top:2px">${esc(v.t)}${v.co?' · '+esc(v.co):''}</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${iss.length?iss.map(x=>pill({ins:v.ins==='ما فيه'?'لا يوجد تأمين':'التأمين منتهي',reg:'الاستمارة منتهية',insp:'الفحص منتهي',auth:'التفويض منتهي',user:'لا يوجد مستخدم فعلي ولا تفويض داخلي',op:'لا يوجد كرت تشغيل'}[x],['auth','user'].includes(x)?'soon':'exp')).join(''):pill('جميع البيانات سليمة','ok')}</div></div>${btn('تعديل المستخدم والتفويض','edit','',`vedit:${v.id}`)}</section>
  <div class="row"><div style="flex:1.3 1 420px">${card('الوثائق','حدّث التاريخ بعد كل تجديد','',VDOCT.filter(d=>d[0]!=='op'||v.op).map(d=>`<div class="li" style="padding:13px 20px"><span class="ico" style="background:var(--bg);color:var(--ink2);width:38px;height:38px">${ic(d[2],19)}</span><div style="flex:1"><b style="font-size:14px;font-weight:600">${d[1]}</b><div class="mini">${d[0]==='ins'?(v._d.ins?.ExpiryDate?'ينتهي '+iso2(v._d.ins.ExpiryDate):'حسب أبشر'):v[d[0]]&&v[d[0]]!=='none'?'ينتهي '+v[d[0]]:'غير مسجل'}</div></div>${vst(v,d[0])}${btn('تحديث','edit','sm',`doc:veh:${v.id}:${d[0]}`)}</div>`).join(''))}</div>
  <div style="flex:1 1 320px">${card('الاستخدام والتفويض','','',`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding:4px 20px 18px">${[['المستخدم الفعلي',v.user||'غير محدد'],['نوع التفويض',v.authType||'بدون'],['ينتهي التفويض',v.auth||'—'],['الشركة',v.co||'—']].map(f=>`<div><div class="mini">${f[0]}</div><b style="font-size:14px;font-weight:600;${/غير محدد|بدون/.test(f[1])?'color:var(--amb)':''}">${esc(f[1])}</b></div>`).join('')}</div>`)}</div></div>`};
 // employee page: add update buttons + leave/travel history
@@ -3247,7 +3278,7 @@ function ramData10(){const H=hijri10();if(!H)return null;const inW=s=>{const d=D
  const svcs=S.me==='s'&&!grants8('s').clients?[]:S.services.filter(s=>!['منجزة','ملغي'].includes(s.status));return{H,items,procs,svcs}}
 const ramShow10=()=>{const H=hijri10();return H&&(H.inRam||(H.toRam>=0&&H.toRam<=100)||(TODAY>=H.eid&&TODAY<=H.eidEnd))};
 function ramStrip10(){if(!ramShow10())return '';const R=ramData10();if(!R)return '';const H=R.H;
- const dW=n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً';const head=H.inRam?`رمضان مبارك · متبقٍ <b>${dW(H.toEid)}</b> على العيد`:H.toRam>=0?`متبقٍ <b>${dW(H.toRam)}</b> على رمضان · و<b>${dW(H.toEid)}</b> على العيد`:'عيدكم مبارك';
+ const dW=n=>n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً';const head=H.inRam?`رمضان مبارك · متبقي <b>${dW(H.toEid)}</b> على العيد`:H.toRam>=0?`متبقي <b>${dW(H.toRam)}</b> على رمضان · و<b>${dW(H.toEid)}</b> على العيد`:'عيدكم مبارك';
  return `<div class="ram10">${ic('cal',20,'#6650C2')}<div style="flex:1;min-width:200px"><b class="t">${head}</b><small>${R.items.length?R.items.length+' مستند ينتهي في رمضان أو العيد · ':''}${R.procs.length?R.procs.length+' إجراء جاري':'لا توجد إجراءات جارية'}${R.svcs.length&&S.me!=='s'?' · '+R.svcs.length+' طلب عميل':''}${R.procs.length||R.svcs.length||R.items.length?' · يُفضَّل إنجازها قبل '+fmt(H.ram).slice(0,5):''}</small></div>${btn('عرض الخطة','left','sm','go:ramadan')}</div>`}
 PAGES.ramadan=()=>{const R=ramData10();if(!R)return `<div class="card empty" style="padding:30px">تعذّر حساب التاريخ الهجري في هذا المتصفح</div>`;const H=R.H;
  const rAct=r=>r.k==='iq'&&r.eid&&S.me!=='k'?btn('ابدأ بدري','layers','sm',`startiq:${r.eid}`):r.k==='ce'&&S.me==='r'?btn('قرار العقد','file','sm','go:contracts'):btn('افتح','left','sm',`go:${r.go}`);
@@ -4035,7 +4066,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205132404';
+const APPV18='20261205153515';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -4440,7 +4471,7 @@ const _expiryV22=PAGES.expiry;PAGES.expiry=prm=>{if(S.me==='k')return _expiryV22
  const sel=f.types.filter(k=>ks.includes(k));const show=sel.length?sel:ks;const cnt=k=>R.filter(r=>r.k===k).length;
  const own=r=>{const m=/^(emp|veh)-(\d+)/.exec(r.go||'');return m?[m[1],+m[2]]:r.eid?['emp',r.eid]:null};
  const run=r=>{const o=own(r);if(!o)return null;const [key,id]=o;const kw={iq:/إقامة/,pp:/جواز/,ce:/عقد/,reg:/استمارة/,insp:/فحص/,ins:/تأمين مركبة/,op:/تشغيل/,auth:/تفويض/}[r.k];if(!kw)return null;return S.procs.find(p=>(key==='emp'?p.emp==id:p.veh==id)&&p.task&&p.task.curStep&&kw.test(p.title))};
- const act22=r=>{const p=run(r);if(p)return `<button class="tg22" data-go="proc-${p.id}">${ic('layers',13)}الإجراء جارٍ · ${p.task.cur+1}/${p.task.steps.length}</button>`;const bk=EXK22[r.k];const o=own(r);return bk&&o&&S.me!=='k'?`<button class="btn sm" data-act="ex22s:${bk}:${o[0]==='emp'?'e':'v'}:${o[1]}">${ic('layers',14)}ابدأ</button>`:''};
+ const act22=r=>{const p=run(r);if(p)return `<button class="tg22" data-go="proc-${p.id}">${ic('layers',13)}الإجراء قيد التنفيذ · ${p.task.cur+1}/${p.task.steps.length}</button>`;const bk=EXK22[r.k];const o=own(r);return bk&&o&&S.me!=='k'?`<button class="btn sm" data-act="ex22s:${bk}:${o[0]==='emp'?'e':'v'}:${o[1]}">${ic('layers',14)}ابدأ</button>`:''};
  const rn=r=>r.note==='قيد التجديد'?`<span class="s22 i" style="margin-inline-start:4px">قيد التجديد</span>`:'';const st=r=>r.n<0&&!r.date?`<span class="s22 e">${esc(r.note&&r.note!=='قيد التجديد'?r.note:'منتهي')}</span>${rn(r)}`:r.n>=0&&r.note==='قيد التجديد'?`<span class="s22 i">قيد التجديد</span>`:r.n<0?`${rn(r)}<span class="s22 e">منتهي من ${-r.n===1?'يوم':-r.n===2?'يومين':-r.n+' '+(-r.n<=10?'أيام':'يوم')}</span>`:`<span class="s22 s">${r.n===0?'ينتهي اليوم':'بعد '+(r.n===1?'يوم':r.n===2?'يومين':r.n+' '+(r.n<=10?'أيام':'يوم'))}</span>`;
  const card=k=>{const L=R.filter(r=>r.k===k).sort((a,b)=>a.n-b.n);const e0=L.filter(r=>r.n<0&&!r.date).length,e=L.filter(r=>r.n<0).length-e0,s=L.length-e-e0;
   return `<div class="cd18 gc22"><div class="hd">${ic(ico22(k),18,'var(--br)')}<b>${lbl22(k)}</b><span class="n">${e0?pill(e0+(k==='op'?' بدون كرت':' غير مسجلة'),'exp'):''}${e?pill(e+' منتهية','exp'):''}${s?pill(s+' قريبة','soon'):''}</span></div>${L.map((r,i)=>`<div class="r"><span class="sq">${i+1}</span><button class="lnk o" data-go="${r.go}"><b>${esc(r.owner)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</button><span class="dt">${r.date||''}</span>${st(r)}<span class="ac">${act22(r)}${r.upd?`<button class="ib" data-act="${r.upd}" title="حدّث التاريخ" aria-label="حدّث التاريخ">${ic('edit',14)}</button>`:''}</span></div>`).join('')}</div>`};
@@ -4831,7 +4862,7 @@ const _repDataV27=repData;repData=function(){const f=ui.rf;const VK=['reg','insp
  if(!(f.cat==='veh'&&VK.includes(f.rep))&&!(f.cat==='emp'&&EK.includes(f.rep)))return _repDataV27();
  try{const W=Math.max(+f.win,typeof W18k==='function'?W18k(f.rep):35);const pick=n=>f.st==='exp'?n<0:f.st==='soon'?n>=0&&n<=W:f.st==='ok'?n>W:f.st==='all'?true:n<=W;
   const L=expRows().filter(r=>r.k===f.rep&&pick(r.n)).sort((a,b)=>a.n-b.n);const nm=f.cat==='veh'?REPS.veh.items[f.rep][0]:REPS.emp.items[f.rep][0];
-  const stx=r=>{if(!r.date)return r.k==='op'&&r.n<0?'لا يوجد كرت':r.note==='قيد التجديد'?'قيد التجديد · التاريخ غير مسجل':r.n<0?(r.note||'منتهي'):(r.note||'ساري');const rn=r.note==='قيد التجديد'?' · قيد التجديد':'';if(r.n>=9999)return 'ساري'+(r.note?' · '+r.note:'');return (r.n<0?'منتهي منذ '+dy79((-r.n)):r.n===0?'ينتهي اليوم':'متبقٍ '+dy79(r.n))+rn};
+  const stx=r=>{if(!r.date)return r.k==='op'&&r.n<0?'لا يوجد كرت':r.note==='قيد التجديد'?'قيد التجديد · التاريخ غير مسجل':r.n<0?(r.note||'منتهي'):(r.note||'ساري');const rn=r.note==='قيد التجديد'?' · قيد التجديد':'';if(r.n>=9999)return 'ساري'+(r.note?' · '+r.note:'');return (r.n<0?'انتهى منذ '+dy79((-r.n)):r.n===0?'ينتهي اليوم':'متبقٍ '+dy79(r.n))+rn};
   if(f.cat==='veh'){const V=visVeh();const vo=r=>V.find(v=>'veh-'+v.id===r.go)||{};return{title:`${nm} · ${stTitle(f)}`,cols:['اللوحة','السيارة','المستخدم الفعلي',nm,'الحالة'],rows:L.map(r=>{const v=vo(r);return[r.owner,v.m||'',v.user||'غير محدد',r.date||(r.k==='op'?'لا يوجد كرت':'—'),stx(r)]}),n:L.length,unit:'سيارات'}}
   const E=visEmp();return{title:`${nm} · ${stTitle(f)}`,cols:['الموظف','المهنة','تاريخ الانتهاء','الحالة'],rows:L.map(r=>{const e=E.find(x=>x.id===r.eid)||{};return[r.owner,e.job||r.sub||'',r.date||'—',stx(r)]}),n:L.length,unit:'موظفين'}}catch(e){console.warn('rep27',e);return _repDataV27()}};
 /* ===== تصحيح لغوي تلقائي: العدد والمعدود · «لـال» ← «لل» ===== */
@@ -5424,7 +5455,7 @@ function tlHtml31(e){const I=empTL31(e).sort((a,b)=>a.n-b.n);if(!I.length)return
 function near31(e){const I=empTL31(e).filter(x=>x.n<=win56(x.k)&&x.k!=='pe').sort((a,b)=>a.n-b.n);if(!I.length)return '';const x=I[0];
  const kw={iq:/إقامة/,pp:/جواز/,ce:/عقد/,wp:/رخصة عمل|إقامة/,med:/تأمين/}[x.k];const pr=kw&&S.procs.find(p=>p.emp==e.id&&p.task&&p.task.curStep&&kw.test(p.title));
  const bk={iq:'iq',pp:'pp',ce:'ce',wp:'iq'}[x.k];const can=S.me!=='k'||(typeof grants8==='function'&&grants8('k').foresta);
- const b1=pr?`<button class="btn sm" data-go="proc-${pr.id}">${ic('layers',14)}الإجراء جارٍ · ${pr.task.cur+1}/${pr.task.steps.length}</button>`:bk&&can?`<button class="btn sm pri" data-act="ex22s:${bk}:e:${e.id}">${ic('layers',14,'#fff')}ابدأ التجديد</button>`:'';
+ const b1=pr?`<button class="btn sm" data-go="proc-${pr.id}">${ic('layers',14)}الإجراء قيد التنفيذ · ${pr.task.cur+1}/${pr.task.steps.length}</button>`:bk&&can?`<button class="btn sm pri" data-act="ex22s:${bk}:e:${e.id}">${ic('layers',14,'#fff')}ابدأ التجديد</button>`:'';
  const tx=`${x.t} ${x.n<0?(x.k==='ce'?'انتهى ':'انتهت ')+ago31(-x.n):x.n===0?(x.k==='ce'?'ينتهي':'تنتهي')+' اليوم':(x.k==='ce'?'ينتهي':'تنتهي')+' بعد '+(x.n===1?'يوم':x.n===2?'يومين':x.n<=10?x.n+' أيام':x.n+' يوم')}`;
  return `<div class="nr31 ${x.n<0?'x':''}"><small>الأقرب</small><b>${tx}</b><span class="mini">${x.date}${hj31(x.date)?' · '+hj31(x.date):''}</span>${b1?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${b1}</div>`:''}</div>`}
 {const _e31=PAGES.emp;PAGES.emp=prm=>{let h=_e31(prm);try{const e=S.employees.find(x=>x.id==prm.id);if(!e||/ما عندك صلاحية|ليس لديك صلاحية/.test(h))return h;
@@ -5775,7 +5806,7 @@ function dash35(){const me=S.me;const kOnly=me==='k'&&!(typeof grants8==='functi
   K=kc35('check','#2364AA','#F3F7FD','مهامي المفتوحة',myTasks().length,'المسندة إليك الآن','data-go="tasks"')+kc35('alert','#C23B32','#FFF5F4','متأخرة',B.late.length,B.late.length?'تحتاج تصرف':'لا توجد مهام متأخرة','data-go="tasks"')+kc35('inbox','#B4690E','#FFF9EF','طلبات الخدمات',sv,'المفتوحة للعملاء','data-go="services"')+done;
   mid=typeof hCard30==='function'?hCard30():''}
  else{const X=expRows();const E=visEmp();const ex=X.filter(r=>r.n<0).length,so=X.filter(r=>r.n>=0&&r.n<=W18k(r.k)).length;
-  K=kc35('users','#2364AA','#F3F7FD','الموظفين',E.length,`${E.filter(e=>e.loc!=='خارج').length} داخل المملكة · ${E.filter(e=>e.leave).length} في إجازة`,'data-go="employees"')+kc35('alert','#C23B32','#FFF5F4','منتهي ويحتاج تصرف',ex,ex?'إقامات · رخص · استمارات…':'لا توجد عناصر منتهية ✓','data-act="kx16:exp"')+kc35('clock','#B4690E','#FFF9EF','قريب الانتهاء',so,'وثائق وعقود وسيارات','data-act="kx16:soon"')+done;
+  K=kc35('users','#2364AA','#F3F7FD','الموظفين',E.length,`${E.filter(e=>e.loc!=='خارج').length} داخل المملكة · ${E.filter(e=>e.leave).length} في إجازة`,'data-go="employees"')+kc35('alert','#C23B32','#FFF5F4','وثائق منتهية',ex,ex?'إقامات · رخص · استمارات…':'لا توجد عناصر منتهية ✓','data-act="kx16:exp"')+kc35('clock','#B4690E','#FFF9EF','قريب الانتهاء',so,'وثائق وعقود وسيارات','data-act="kx16:soon"')+done;
   mid=bars18(X)}
  return `<i class="pb28" style="display:none!important"></i><div class="ph"><div><h1 class="hi35">${greet()} ${esc(nm35(me))}</h1><p>نظرة سريعة على أعمالك اليوم · اضغط أي رقم لعرض التفاصيل</p></div><div class="acts"><button class="btn sm" data-go="dashfull">${ic('chart',15)}اللوحة التفصيلية</button>${me!=='k'?`<button class="btn sm" data-go="mreport">${ic('file',15)}التقرير الشهري</button>`:''}</div></div>
  <div class="k35">${K}</div><div class="g35"><div class="col35">${brief35()}${team35()}</div><div class="col35">${mid||''}</div></div><div class="g35 w35">${next35()}</div>`}
@@ -5856,7 +5887,7 @@ function dash36(){const me=S.me;const kOnly=me==='k'&&!(typeof grants8==='functi
  const hij=(()=>{try{return hj31(fmt(now))}catch(e){return ''}})();
  const K=kc36('users','#2364AA','#EAF1FB','الموظفين',E.length,`${joined?`<span class="tr35">↑${joined} هذا الشهر</span> · `:''}${E.filter(e=>e.leave).length} في إجازة`,'data-go="employees"')
   +kc36('idc','#17694A','#EAF4EE','إقامات سارية',iqOk,`من ${IQ.length}`,'data-act="dx17:iq:ok"',IQ.length?ring36(Math.round(iqOk/IQ.length*100),'var(--br)'):'')
-  +kc36('alert','#C23B32','#FDECEA','منتهي ويحتاج تصرف',ex,ex?'تحتاج تجديداً الآن':'لا توجد عناصر منتهية ✓','data-act="kx16:exp"','',1)
+  +kc36('alert','#C23B32','#FDECEA','وثائق منتهية',ex,ex?'تحتاج تجديداً الآن':'لا توجد عناصر منتهية ✓','data-act="kx16:exp"','',1)
   +kc36('clock','#B4690E','#FFF3E0','قريب الانتهاء',so,'وثائق وعقود وسيارات','data-act="kx16:soon"')
   +kc36('check','#17694A','#EAF4EE',me==='r'?'المنجز هذا الشهر':'المنجز هذا الشهر',dn,df?`<span class="tr35 ${df>0?'up':'dn'}">${df>0?'↑':'↓'}${Math.abs(df)}</span> عن ${mon}`:`نفس ${mon}`,'data-go="achieve"');
  return `<i class="pb28" style="display:none!important"></i>
@@ -5958,7 +5989,7 @@ async function copy38(t){try{await navigator.clipboard.writeText(t);toast('تم 
 
 /* ---------- 3) ملف الموظف للطباعة ---------- */
 function printEmp38(id){const e=S.employees.find(x=>x.id==id);if(!e){toast('لم يتم العثور على الموظف');return}
- const stp=(d,l)=>{if(!d)return{p:'غير مسجل',c:'e'};const n=days(d);return n<0?{p:'منتهٍ',c:'e'}:n<=W18k(/إقامة/.test(l||'')?'iq':/جواز/.test(l||'')?'pp':'')?{p:'قريب',c:'s'}:{p:'ساري',c:'g'}};
+ const stp=(d,l)=>{if(!d)return{p:'غير مسجل',c:'e'};const n=days(d);return n<0?{p:'منتهي',c:'e'}:n<=W18k(/إقامة/.test(l||'')?'iq':/جواز/.test(l||'')?'pp':'')?{p:'قريب',c:'s'}:{p:'ساري',c:'g'}};
  const docs=[['الإقامة',e.iq],['رخصة العمل',e.wp],['جواز السفر',e.pp],['التأمين الطبي',e.med],['نهاية العقد',e.ce],['نهاية فترة التجربة',e.pe]].filter(x=>x[1]);
  const lv=S.leaves.filter(l=>l.emp===e.name);const tr=(S.travel||[]).filter(t=>t.emp===e.name);
  const rq=(RAW.Requests||[]).filter(r=>r.EmployeeName===e.name);const lt=(RAW.LettersLog||[]).filter(r=>r.EmployeeName===e.name);
@@ -6112,7 +6143,7 @@ function fixTxt41(fd){fd.querySelectorAll('.hd .m,.ft span').forEach(m=>{try{con
  const left=cs.textAlign==='left';lines.forEach((l,i)=>{x.textAlign=left?'left':'right';x.fillText(l,left?0:w,i*lh+lh/2)});
  const wrap=fd.createElement('div');wrap.style.cssText=`display:flex;justify-content:${left?'flex-end':'flex-start'}`;wrap.appendChild(c);m.replaceWith(wrap)}catch(e){}})}
 function loadJs41(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){const w=setInterval(()=>{if(window.html2canvas&&window.jspdf){clearInterval(w);ok()}},100);setTimeout(()=>{clearInterval(w);ok()},8000);return}const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
-async function pdf41(d){const b=d.querySelector('[data-act="pv41d"]');const lb=b.innerHTML;b.disabled=true;b.textContent='جارٍ التجهيز…';
+async function pdf41(d){const b=d.querySelector('[data-act="pv41d"]');const lb=b.innerHTML;b.disabled=true;b.textContent='جاري التجهيز…';
  try{await loadJs41('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs41('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden';document.body.appendChild(f);
   let cur=d._doc;try{cur='<!doctype html>'+d.querySelector('iframe').contentDocument.documentElement.outerHTML}catch(e){}await new Promise(r=>{f.onload=r;f.srcdoc=cur});const fd=f.contentDocument;try{await fd.fonts.ready}catch(e){}await new Promise(r=>setTimeout(r,400));fd.querySelectorAll('.nt.empty').forEach(x=>x.remove());fixTxt41(fd);
@@ -6427,7 +6458,7 @@ const lvPh47=l=>{const e=S.employees.find(x=>x.id===l.eid)||{};const raw=RAW.Emp
 /* ---------- قسم «طلبات الموظفين» أعلى صفحة الإجازات ---------- */
 function lvReqCard47(){const L=visLeaves().filter(l=>['جديد','بانتظار الاعتماد'].includes(l.status));const me=S.me;
  const row=l=>{const e=S.employees.find(x=>x.id===l.eid);const b=e&&l.type==='سنوية'?lvBal47(e,l.id):null;const dd=+l.days||lvDays47(l);const C=lvConf47(l);
-  const bal=b?(dd>b.left?`<span class="pill exp">الرصيد ${b.left} فقط</span>`:`<span class="pill ok">متبقٍ ${b.left} من ${b.ent}</span>`):l.type==='مرضية'?`<span class="pill info">${/تقرير|مرفق/.test(l.notes||'')?'مرفق تقرير':'بدون تقرير'}</span>`:'<span class="mini">—</span>';
+  const bal=b?(dd>b.left?`<span class="pill exp">الرصيد ${b.left} فقط</span>`:`<span class="pill ok">متبقي ${b.left} من ${b.ent}</span>`):l.type==='مرضية'?`<span class="pill info">${/تقرير|مرفق/.test(l.notes||'')?'مرفق تقرير':'بدون تقرير'}</span>`:'<span class="mini">—</span>';
   const warn=[l.nomatch?'<span class="pill exp">الاسم غير موجود في الموظفين</span>':'',C.length?`<span class="pill exp">${esc(C[0].e.job)} آخر في إجازة ${fmt(D(C[0].o.from)).slice(0,5)}</span>`:''].filter(Boolean).join(' ')||'<span class="mini">—</span>';
   const act=me==='r'?`${btn('اعتماد','tick','sm pri',`lv47a:${l.id}`)} ${btn('رفض','x','sm',`lv47r:${l.id}`)}`:me==='s'?(l.status==='جديد'?`${btn('أرسل لرشيد','left','sm pri',`lv47f:${l.id}`)} ${btn('رفض','x','sm',`lv47r:${l.id}`)}`:'<span class="pill soon">عند رشيد</span>'):'';
   return `<tr><td>${l.eid?empLink(l.emp,l.eid):`<b>${esc(l.emp)}</b>`}${l.typed?`<span class="sub">كتب: ${esc(l.typed)}</span>`:''}${l.form?'<span class="sub">من نموذج الموظف</span>':''}</td><td>${esc(l.type)}</td><td>${l.from||'—'} – ${l.to||'—'}<span class="sub">${dd29(dd)}</span></td><td>${bal}</td><td>${warn}</td><td>${pill(l.status==='جديد'?'جديد':me==='r'?'بانتظار اعتمادك':'بانتظار الاعتماد',l.status==='جديد'?'info':'soon')}</td><td><div class="lv47a">${act}</div></td></tr>`};
@@ -6598,7 +6629,7 @@ try{if(!UPT.emp.includes('بطاقة السائق'))UPT.emp.splice(2,0,'بطاق
  L.push({k:'dc',owner:e.name,sub:e.job,date:none?'':e.dc,n:none?-1:days(e.dc),note:none?'لا توجد بطاقة':'',go:'emp-'+e.id,upd:`doc:emp:${e.id}:dc`,eid:e.id})})}catch(x){}return L}}
 /* فحص الشروط: هل الاستمارة والفحص ساريين وقت تجديد الكرت؟ */
 function opPre60(v){const ref=isD60(v.op)?D(v.op):new Date(TODAY);const chk=(d,lab)=>{if(!isD60(d))return{lab,ok:false,txt:`${lab} غير مسجل`,d:''};const n=days(d);
-  if(n<0)return{lab,ok:false,txt:`${lab} منتهٍ منذ ${dd29(-n)}`,d,exp:1};const ok=D(d)>=ref;return{lab,ok,txt:ok?`${lab} ساري حتى ${d}`:`${lab} ينتهي ${d} · قبل كرت التشغيل`,d}};
+  if(n<0)return{lab,ok:false,txt:`${lab} انتهى منذ ${dd29(-n)}`,d,exp:1};const ok=D(d)>=ref;return{lab,ok,txt:ok?`${lab} ساري حتى ${d}`:`${lab} ينتهي ${d} · قبل كرت التشغيل`,d}};
  const reg=v.regR?{lab:'الاستمارة',ok:true,txt:'الاستمارة قيد التجديد',d:v.reg}:chk(v.reg,'الاستمارة');const insp=chk(v.insp,'الفحص الدوري');
  const e=v.user?S.employees.find(x=>NZ60(x.name)===NZ60(v.user)):null;let dc;
  if(!v.user)dc={lab:'السائق',ok:true,txt:'بدون سائق مسجل',none:1};else if(!e)dc={lab:'بطاقة السائق',ok:true,txt:`السائق: ${v.user}`,none:1};
@@ -6611,8 +6642,8 @@ function issues60(){const L=[];try{
  visVeh().forEach(v=>{if(!v.op)return;const P=opPre60(v);
   if(v.op==='none'){L.push({c:'e',i:'alert',t:`سيارة نقل بدون كرت تشغيل · ${v.title}`,s:`${v.m||''}${v.t?' · '+v.t:''} · يجب إصدار كرت لها`,go:'veh-'+v.id,d:'',w:-999});return}
   const n=days(v.op);if(n<=W60){const pre=[P.reg,P.insp].filter(x=>!x.ok).map(x=>x.lab);
-   L.push({c:n<0?'e':'s',i:'truck',nt:n<0?`كرت التشغيل منتهٍ · ${v.title}`:`كرت التشغيل ينتهي قريباً · ${v.title}`,t:n<0?`كرت التشغيل منتهٍ · ${v.title}`:`كرت التشغيل ينتهي بعد ${dd29(n)} · ${v.title}`,s:pre.length?`يجب تجديد ${pre.join(' و')} أولاً · لا يُجدَّد الكرت إلا وهي سارية`:`ينتهي ${v.op} · ابدأ التجديد`,go:'veh-'+v.id,d:v.op,w:n})}
-  else if(P.insp.exp||P.reg.exp)L.push({c:'e',i:'tool',t:`${P.insp.exp?'الفحص الدوري منتهٍ':'الاستمارة منتهية'} لسيارة نقل · ${v.title}`,s:'يجب تجديده قبل موعد كرت التشغيل',go:'veh-'+v.id,d:(P.insp.exp?P.insp.d:P.reg.d)||'',w:-50})});
+   L.push({c:n<0?'e':'s',i:'truck',nt:n<0?`كرت التشغيل منتهي · ${v.title}`:`كرت التشغيل ينتهي قريباً · ${v.title}`,t:n<0?`كرت التشغيل منتهي · ${v.title}`:`كرت التشغيل ينتهي بعد ${dd29(n)} · ${v.title}`,s:pre.length?`يجب تجديد ${pre.join(' و')} أولاً · لا يُجدَّد الكرت إلا وهي سارية`:`ينتهي ${v.op} · ابدأ التجديد`,go:'veh-'+v.id,d:v.op,w:n})}
+  else if(P.insp.exp||P.reg.exp)L.push({c:'e',i:'tool',t:`${P.insp.exp?'الفحص الدوري منتهي':'الاستمارة منتهية'} لسيارة نقل · ${v.title}`,s:'يجب تجديده قبل موعد كرت التشغيل',go:'veh-'+v.id,d:(P.insp.exp?P.insp.d:P.reg.d)||'',w:-50})});
  visEmp().forEach(e=>{if(!e.dc)return;if(e.dc==='none'){L.push({c:'e',i:'idc',t:`سائق بدون بطاقة سائق · ${e.name}`,s:`يقود ${e.drv60.map(v=>v.title).join('، ')} · تُصدر من منصة لوجستي`,go:'emp-'+e.id,d:'',w:-900});return}
   const n=days(e.dc);if(n<=W60)L.push({c:n<0?'e':'s',i:'idc',nt:n<0?`بطاقة السائق منتهية · ${e.name}`:`بطاقة السائق تنتهي قريباً · ${e.name}`,t:n<0?`بطاقة السائق منتهية · ${e.name}`:`بطاقة السائق تنتهي بعد ${dd29(n)} · ${e.name}`,s:`تنتهي ${e.dc} · تُجدَّد سنوياً من منصة لوجستي`,go:'emp-'+e.id,d:e.dc,w:n})})}catch(x){console.warn('issues60',x)}
  return L.sort((a,b)=>a.w-b.w)}
@@ -6643,7 +6674,7 @@ function dcCard60(e){const can=['r','s'].includes(S.me);const vs=e.drv60||[];
 function opBox60(v){const can=['r','s'].includes(S.me);
  if(v.opx){const why=(opx60()[v.id]||{}).why||'';return `<section class="card tr60b"><div class="ch"><h3>${ic('truck',18)} كرت التشغيل</h3><span class="s">مستثناة</span></div><div class="tr60row">${pill('لا تحتاج كرت تشغيل','gray',0)}<span class="mini">${why?'السبب: '+esc(why):''}</span>${can?`<button class="btn sm" data-act="opx60u:${v.id}" style="margin-inline-start:auto">${ic('repeat',15)}إلغاء الاستثناء</button>`:''}</div></section>`}
  if(!v.op)return '';const P=opPre60(v);const none=v.op==='none';const bad=[P.reg,P.insp,P.dc].filter(x=>!x.ok);const n=none?null:days(v.op);
- const head=none?'لا يوجد كرت تشغيل · يجب إصدار كرت للسيارة':n<0?`كرت التشغيل منتهٍ منذ ${dd29(-n)}`:`كرت التشغيل ينتهي ${v.op} · بعد ${dd29(n)}`;
+ const head=none?'لا يوجد كرت تشغيل · يجب إصدار كرت للسيارة':n<0?`كرت التشغيل انتهى منذ ${dd29(-n)}`:`كرت التشغيل ينتهي ${v.op} · بعد ${dd29(n)}`;
  const urg=none||n<=W60;const line=x=>{const red=!x.ok&&(urg||x.exp||x.lab==='بطاقة السائق');return `<div class="tr60k ${x.ok?'ok':red?'no':'wa'}">${ic(x.ok?'ok':red?'x':'clock',16,x.ok?'#12705E':red?'#C23B32':'#B4690E')}<span>${esc(x.txt)}</span></div>`};
  const cls=none||n<0?'red':bad.length&&n<=W60?'red':[P.reg,P.insp].some(x=>x.exp)||!P.dc.ok?'red':bad.length?'amb':'';
  return `<section class="card tr60b"><div class="ch"><h3>${ic('truck',18)} كرت التشغيل · شروط التجديد</h3><span class="s">${esc(v._d.op&&v._d.op.DocNo?'رقم '+v._d.op.DocNo:'')}</span></div>
@@ -6658,7 +6689,7 @@ PAGES.transport=function(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8
  const soon=R.filter(v=>isD60(v.op)&&days(v.op)<=W60).length+E.filter(e=>isD60(e.dc)&&days(e.dc)<=W60).length;
  const lic=(RAW.Documents||[]).filter(d=>d.DocType==='ترخيص نقل'&&isCur44(d.Company||'فوريستا')).sort((a,b)=>new Date(b.ExpiryDate||0)-new Date(a.ExpiryDate||0))[0];
  const cell=(d,k,none)=>none?pill(none,'exp'):isD60(d)?`<div class="tr60d"><b>${d}</b>${pill(...dstat(d,k))}</div>`:pill('غير مسجل','gray',0);
- const rd=v=>{const P=opPre60(v);if(v.op==='none')return['e','يحتاج إلى كرت'];const n=days(v.op);if(n<0)return['e','الكرت منتهٍ'];if(P.reg.exp||P.insp.exp)return['e',P.insp.exp?'الفحص منتهٍ':'الاستمارة منتهية'];
+ const rd=v=>{const P=opPre60(v);if(v.op==='none')return['e','يحتاج إلى كرت'];const n=days(v.op);if(n<0)return['e','الكرت منتهي'];if(P.reg.exp||P.insp.exp)return['e',P.insp.exp?'الفحص منتهي':'الاستمارة منتهية'];
   if(P.dc.e&&!P.dc.ok&&(!isD60(P.dc.e.dc)||days(P.dc.e.dc)<0))return['e','بطاقة السائق'];if(n<=W60&&(!P.reg.ok||!P.insp.ok))return['s','تجديد '+(!P.insp.ok?'الفحص':'الاستمارة')+' أولاً'];
   if(n<=W60)return['s','الكرت قريب الانتهاء'];if(!P.dc.ok)return['s','بطاقة السائق تقترب من الانتهاء'];return['o','جاهزة']};
  const kp=(i,c,l,val,red)=>`<div class="mk"><span class="ico t-${c}">${ic(i,20)}</span><div><div class="mini" style="font-weight:600">${l}</div><b style="${red?'color:var(--red)':''}">${val}</b></div></div>`;
@@ -6815,7 +6846,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 /*FUSHA-OFF*/
 /* ===================== v63 · «الانتهاءات» صفحة واحدة: اضغط أي سطر ← نافذة التجديد ← تتحدّث البيانات =====================
    - يُلغى «تحديث التواريخ» من القائمة (نفس الفكرة صارت داخل الانتهاءات)
-   - نافذة واحدة لكل الوثائق: المدة · التاريخ الجديد · صورة الوثيقة (اختياري) · وإن وُجد إجراء جارٍ يُنجز تلقائياً */
+   - نافذة واحدة لكل الوثائق: المدة · التاريخ الجديد · صورة الوثيقة (اختياري) · وإن وُجد إجراء قيد التنفيذ يُنجز تلقائياً */
 try{LAB62.pe='نهاية فترة التجربة'}catch(e){}
 const DUR63={iq:[[3,'3 أشهر'],[6,'6 أشهر'],[9,'9 أشهر'],[12,'سنة']],wp:[[3,'3 أشهر'],[6,'6 أشهر'],[9,'9 أشهر'],[12,'سنة']],pp:[[60,'5 سنوات'],[120,'10 سنوات']],ce:[[6,'6 أشهر'],[12,'سنة'],[24,'سنتان']],reg:[[12,'سنة'],[24,'سنتان'],[36,'3 سنوات']],pe:[[3,'3 أشهر']]};
 const dur63=k=>DUR63[k]||[[12,'سنة']];
@@ -6825,9 +6856,9 @@ const run63=(k,kind,id)=>{const kw={iq:/إقامة/,wp:/رخصة العمل|إق
 const upType63=(kind,k)=>{const lab=DOCFILE[k];if(!lab)return '';return (UPT[kind]||[]).find(t=>t.startsWith(lab))||''};
 function renModal63(k,kind,id){const o=own63(kind,id);if(!o)return;const lab=({ce:'العقد',pe:'فترة التجربة'})[k]||LAB62[k]||k;const nm=kind==='emp'?o.name:o.title;const cur=curD63(k,kind,o);const n=cur?days(cur):null;const D=dur63(k);const d0=D.find(x=>x[0]===12)||D[0];
  const p=run63(k,kind,id);const ut=upType63(kind,k);const bk=typeof EXK22!=='undefined'?EXK22[k]:'';
- const stx=!cur?'غير مسجل':n<0?`منتهٍ منذ ${dd29(-n)}`:n===0?'ينتهي اليوم':`متبقٍ ${dd29(n)}`;
+ const stx=!cur?'غير مسجل':n<0?`انتهى منذ ${dd29(-n)}`:n===0?'ينتهي اليوم':`متبقي ${dd29(n)}`;
  modal(`<div class="mh"><div><b>تجديد ${esc(lab)}</b><div class="mini" style="margin-top:2px">${esc(nm)}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">
- <div class="rn63"><div><small>التاريخ الحالي</small><b>${cur||'—'}</b></div><div><small>الحالة</small><b class="${!cur||n<0?'e':n<=30?'s':''}">${stx}</b></div>${p?`<div><small>الإجراء</small><b>جارٍ · ${p.done+1}/${p.steps.length}</b></div>`:''}</div>
+ <div class="rn63"><div><small>التاريخ الحالي</small><b>${cur||'—'}</b></div><div><small>الحالة</small><b class="${!cur||n<0?'e':n<=30?'s':''}">${stx}</b></div>${p?`<div><small>الإجراء</small><b>قيد التنفيذ · ${p.done+1}/${p.steps.length}</b></div>`:''}</div>
  ${D.length>1&&!(k==='iq'&&kind==='emp'&&!o.saudi)?`<div class="mini" style="margin:12px 2px 6px;font-weight:600">مدة التجديد</div><div style="display:flex;gap:6px;flex-wrap:wrap">${D.map(x=>`<label class="pk"><input type="radio" name="rn63m" value="${x[0]}" ${x===d0?'checked':''}><span style="padding:7px 12px"><b style="font-size:12.5px">${x[1]}</b></span></label>`).join('')}</div>`:''}
  ${k==='iq'&&kind==='emp'&&!o.saudi?'<div style="margin-top:12px">'+wpF91(o,'rn63wd')+'</div>':''}
  <div class="field" style="margin-top:12px"><label for="rn63d">${k==='ce'?'تاريخ نهاية العقد الجديد (كما في قوى)':k==='iq'&&kind==='emp'&&!o.saudi?'② تاريخ انتهاء الإقامة الجديد · حسب مقيم':'تاريخ الانتهاء الجديد'}</label><input id="rn63d" type="date" class="inp" value="${k==='iq'&&kind==='emp'&&!o.saudi?'':addM62(ymd62(cur),d0[0])}"></div>
@@ -6895,7 +6926,7 @@ function cosList64(){const H=HRS44();const out=[];const kF=S.me!=='k'||(typeof g
  const ark=(RAW.Tasks||[]).filter(t=>String(t.Company||'').trim()==='أركان'&&t.Status!=='منجزة').length;
  out.push({n:'أركان',g:'ark',sub:!ark?'لا توجد مهام مفتوحة':ark===1?'مهمة واحدة مفتوحة':ark===2?'مهمتان مفتوحتان':ark<=10?ark+' مهام مفتوحة':ark+' مهمة مفتوحة'});
  (RAW.Clients||[]).forEach(c=>{const n=String(c.Title||'').trim();if(!n||H.includes(n)||n==='أركان')return;const sv=(RAW.ServiceCases||[]).filter(s=>String(s.Client||'').trim()===n&&s.Status!=='منجزة').length;
-  out.push({n,g:'cl',sub:!sv?'لا توجد طلبات جارية':sv===1?'طلب واحد جارٍ':sv===2?'طلبان جاريان':sv<=10?sv+' طلبات جارية':sv+' طلباً جارياً'})});
+  out.push({n,g:'cl',sub:!sv?'لا توجد طلبات جارية':sv===1?'طلب واحد قيد التنفيذ':sv===2?'طلبان جاريان':sv<=10?sv+' طلبات جارية':sv+' طلباً جارياً'})});
  return out}
 function cosCard64(c,on){const F64=hideOn64()?foc64():null;const i=c.g==='hr'?coInfo44(c.n):null;const lg=i&&i.logo?`<img src="${i.logo}" alt="">`:`<b>${esc(c.n.replace(/^(شركة|مؤسسة)\s+/,'').slice(0,2))}</b>`;
  return `<div class="cs64 ${on?'on':''}"><span class="cs64l">${lg}</span><span class="cs64t"><b>${esc(c.n)}</b><small>${c.sub}</small></span>${on?`<span class="pill ok">تُعرض الآن</span>`:''}
@@ -6993,7 +7024,7 @@ const dd65=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+'
  t.content.querySelectorAll('.s22').forEach(s=>{const v=s.textContent.trim();let m;
   if((m=v.match(/^(?:منتهي|منتهٍ|انتهى)\s+(?:منذ|من)\s+(.+)$/)))s.textContent='انتهى منذ '+m[1].replace(/^(\d+)\s+(يوم|أيام|يوماً)$/,(x,n)=>dd65(+n)).replace(/^يوم$/,'يوم واحد');
   else if((m=v.match(/^بعد\s+(.+)$/)))s.textContent='ينتهي بعد '+m[1].replace(/^(\d+)\s+(يوم|أيام|يوماً)$/,(x,n)=>dd65(+n)).replace(/^يوم$/,'يوم واحد')});
- t.content.querySelectorAll('.tg22').forEach(b=>{const m=b.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const sv=b.querySelector('svg');b.textContent='';if(sv)b.appendChild(sv);b.appendChild(document.createTextNode(`الإجراء جارٍ: الخطوة ${m[1]} من ${m[2]}`))});
+ t.content.querySelectorAll('.tg22').forEach(b=>{const m=b.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const sv=b.querySelector('svg');b.textContent='';if(sv)b.appendChild(sv);b.appendChild(document.createTextNode(`الإجراء قيد التنفيذ: الخطوة ${m[1]} من ${m[2]}`))});
  t.content.querySelectorAll('.fl22 .mini').forEach(x=>{if(/القريب\s*=/.test(x.textContent))x.textContent='القريب: خلال'});
  return t.innerHTML}catch(x){console.warn('v65 exp',x);return h}}}
 try{if(!COT30.includes('شهادة تسجيل علامة تجارية'))COT30.push('شهادة تسجيل علامة تجارية')}catch(e){}
@@ -7269,7 +7300,7 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
  const old=m.querySelector('.bk71');const html=`<div class="bk74"><button class="lnk" data-act="back74" title="رجوع إلى الصفحة السابقة">${ic('right',15)}رجوع إلى «${esc(lab74(prev))}»</button></div>`;
  if(old)old.outerHTML=html;else m.insertAdjacentHTML('afterbegin',html)}catch(x){console.warn('v74 back',x)}return r}}
 /* بطاقة الموظف / السيارة في صفحة الإجراء */
-const d74=(d,k)=>{if(!d)return `<span class="mini">غير مسجل</span>`;if(d==='none')return pill('لا يوجد','exp',0);const n=days(d);return `<b>${esc(d)}</b> ${n<0?pill('منتهٍ','exp',0):n<=(typeof win56==='function'&&k?win56(k):30)?pill('قريب','soon',0):pill('ساري','ok',0)}`};
+const d74=(d,k)=>{if(!d)return `<span class="mini">غير مسجل</span>`;if(d==='none')return pill('لا يوجد','exp',0);const n=days(d);return `<b>${esc(d)}</b> ${n<0?pill('منتهي','exp',0):n<=(typeof win56==='function'&&k?win56(k):30)?pill('قريب','soon',0):pill('ساري','ok',0)}`};
 const kv74=(l,v,ltr)=>`<div class="kv74"><small>${l}</small><span ${ltr?'dir="ltr"':''}>${v}</span></div>`;
 function empCard74(e){const r=(RAW.Employees||[]).find(x=>x.id===e.id)||{};const id=String(r.IdNo||(e._d&&e._d.iq&&e._d.iq.DocNo)||'');const pp=e._d&&e._d.pp&&e._d.pp.DocNo;const ce=iso2(r.ContractEnd);
  return `<section class="card ec74"><div class="ec74h"><span class="av" style="background:${e.c}">${esc(e.name[0])}</span><div style="flex:1;min-width:0"><b>${esc(e.name)}</b><small>${esc(e.job||'')}${e.co?' · '+esc(e.co):''}</small></div><button class="btn sm" data-go="emp-${e.id}">${ic('user',14)}ملف الموظف</button></div>
@@ -7325,10 +7356,10 @@ function applyStale77(){if(!IMGCACHE)return;const C=IMGCACHE;if(!C.raw)C.raw=C.d
 
 /* ---------- صفحة السيارة: جدول الوثائق ---------- */
 const HJ77=d=>{try{const m=String(d||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return '';return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(+m[3],+m[2]-1,+m[1]))).replace(' هـ','')}catch(e){return ''}};
-const left77=n=>n==null?'':n<0?(n===-1?'منتهٍ منذ يوم':n===-2?'منتهٍ منذ يومين':-n<=10?`منتهٍ منذ ${-n} أيام`:`منتهٍ منذ ${-n} يوماً`):n===0?'ينتهي اليوم':n===1?'ينتهي غداً':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يوماً`;
+const left77=n=>n==null?'':n<0?(n===-1?'انتهى منذ يوم':n===-2?'انتهى منذ يومين':-n<=10?`انتهى منذ ${-n} أيام`:`انتهى منذ ${-n} يوماً`):n===0?'ينتهي اليوم':n===1?'ينتهي غداً':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يوماً`;
 function st77(v,k,date,n){const rn=(k==='reg'&&v.regRn)||(k==='ins'&&v.insRn)||(v._d[k]&&v._d[k].RenewStatus==='قيد التجديد');
  if(k==='op'&&v.op==='none')return pill('لا يوجد كرت','exp');if(k==='ins'&&!date)return pill(v.ins==='ما فيه'?'لا يوجد تأمين':v.ins,v.ins==='ساري'?'ok':v.ins==='قيد التجديد'?'info':'exp');
- if(!date)return pill('غير مسجل','gray');if(rn&&n>=0)return pill('قيد التجديد','info');if(n<0)return pill(rn?'منتهٍ · قيد التجديد':'منتهٍ','exp');if(n<=(typeof win56==='function'?win56(k):30))return pill('قريب الانتهاء','soon');return pill('ساري','ok')}
+ if(!date)return pill('غير مسجل','gray');if(rn&&n>=0)return pill('قيد التجديد','info');if(n<0)return pill(rn?'منتهي · قيد التجديد':'منتهي','exp');if(n<=(typeof win56==='function'?win56(k):30))return pill('قريب الانتهاء','soon');return pill('ساري','ok')}
 function vehDocs77(v){const rows=VDOCT.filter(d=>d[0]!=='op'||v.op).map(([k,l,i])=>{
   const date=k==='ins'?(v._d.ins&&v._d.ins.ExpiryDate?iso2(v._d.ins.ExpiryDate):''):(v[k]&&v[k]!=='none'?v[k]:'');const n=date?days(date):null;
   const sub=k==='ins'&&!date?'حسب أبشر':k==='op'&&v.op==='none'?'لا يوجد كرت':left77(n);
@@ -7397,7 +7428,7 @@ const FX79=[
  ['الشغل الخارجي للعملاء والشركات الثانية','الأعمال الخارجية للعملاء والشركات الأخرى'],
  ['شغل شركة أركان','أعمال شركة أركان'],
  ['العملاء الخارجيين','العملاء الخارجيون'],
- ['الفحص منتهي','الفحص منتهٍ'],
+ ['الفحص منتهي','الفحص منتهي'],
  ['تذكيرات انسجلت','تذكيرات مسجّلة'],
  ['الاستمارة ساري حتى','الاستمارة سارية حتى'],
  ['تأكد إن كل سيارة لها مستخدم فعلي وتفويض ساري','تأكد أن لكل سيارة مستخدماً فعلياً أو تفويضاً سارياً'],
@@ -7438,10 +7469,10 @@ const FX79=[
  ['انقفل الحساب وانخفى من القائمة','أُغلق الحساب وأُخفي من القائمة'],['يشوفه','يطّلع عليه'],['رجّعها','أعِدها'],['الشغلة','المهمة'],['صور مستندات','صور للمستندات'],['خلصت الجزء المطلوب، رجّعتها لك.','أنجزت الجزء المطلوب، وأعدتها إليك.'],['رجّع المهمة إلى','أعاد المهمة إلى'],['مراجعة الوثائق اللي','مراجعة الوثائق التي']];
 const RX79=[
  [/^شغّالة$/,'مفعّلة'],[/^ما فيه$/,'لا يوجد'],[/^(\d+) يوم$/,(m,n)=>dN79(n)],[/^ابدأ إجراء$/,'بدء إجراء'],[/^شغّال$/,'مفعّل'],[/^موقف$/,'متوقف'],
- [/منتهي من (\d+) (يوم|أيام|يوماً)/g,(m,n)=>'منتهٍ منذ '+dN79(n)],
+ [/منتهي من (\d+) (يوم|أيام|يوماً)/g,(m,n)=>'انتهى منذ '+dN79(n)],
  [/عقدان ينتهي (خلال [^·]*?) وينتظر قرارك/g,'عقدان ينتهيان $1 وينتظران قرارك'],
  [/يبدأ بـ«([^»]+)» وينتهي بـ«\1»\./g,'خطوة واحدة: «$1».'],
- [/(^|[^\d\/:.])1 طلب جارية/g,'$1طلب واحد جارٍ'],[/(^|[^\d\/:.])(\d+) طلب جارية/g,(m,a,n)=>a+NN79(+n,'طلب')+' جارية'],
+ [/(^|[^\d\/:.])1 طلب جارية/g,'$1طلب واحد قيد التنفيذ'],[/(^|[^\d\/:.])(\d+) طلب جارية/g,(m,a,n)=>a+NN79(+n,'طلب')+' جارية'],
  [/(^|[^\d\/:.])(\d+) (ملاحظة|ملاحظات|صورة|صور|شهر|أشهر|طلب|طلبات|خطوة|خطوات|سيارة|سيارات|إجراء|إجراءات|فحص|مستند|مستندات|وثيقة|وثائق)(?= عميل)/g,(m,a,n,w)=>a+(+n===1?NF79[NK79[w]][0]:NN79(+n,w))],
  [/(^|[^\d\/:.])(\d+) (ملاحظة|ملاحظات|صورة|صور|شهر|أشهر|طلب|طلبات|خطوة|خطوات|سيارة|سيارات|إجراء|إجراءات|فحص|مستند|مستندات|وثيقة|وثائق)(?=$|[\s·،.)\]:»])/g,(m,a,n,w)=>a+NN79(+n,w)]];
 const NK79={'ملاحظة':'n','ملاحظات':'n','صورة':'p','صور':'p','شهر':'m','أشهر':'m','طلب':'r','طلبات':'r','خطوة':'s','خطوات':'s','سيارة':'c','سيارات':'c','إجراء':'a','إجراءات':'a','فحص':'f','مستند':'d','مستندات':'d','وثيقة':'w','وثائق':'w'};
@@ -7500,14 +7531,14 @@ const row81=(i,c,t,s,btn,go)=>`<div class="wk81r${go?' cl':''}"${go?` data-go="$
 function cards81(){if(S.me==='k'&&!(typeof grants8==='function'&&grants8('k').foresta))return '';
  const A=['#FFF3E0','#B4690E'],R=['#FDECEA','#C23B32'];const EI={iq:'idc',wp:'brief',pp:'pass',reg:'idc',insp:'tool',ins:'umb',op:'truck',auth:'shield',dc:'idc',ce:'file',co:'file',med:'heart'};
  const X=expRows().filter(r=>r.date&&r.n!=null&&r.n<=W18k(r.k)&&r.n>-3650).sort((a,b)=>a.n-b.n);
- const rowsA=X.slice(0,8).map(r=>{const p=procFor81(r);const st=p?` · الإجراء جارٍ${p.task.curStep?': الخطوة '+p.task.curStep.n+' من '+p.task.steps.length:''}`:'';
+ const rowsA=X.slice(0,8).map(r=>{const p=procFor81(r);const st=p?` · الإجراء قيد التنفيذ${p.task.curStep?': الخطوة '+p.task.curStep.n+' من '+p.task.steps.length:''}`:'';
   const b=p?`<button class="btn sm" data-go="proc-${p.id}">فتح</button>`:(['iq','pp','reg','insp','op','auth','dc','wp'].includes(r.k)&&/^(emp|veh)-/.test(r.go)?`<button class="btn sm" data-act="wk81p:${r.go}">بدء إجراء</button>`:`<button class="btn sm" data-act="${esc(r.upd||'go:'+r.go)}">تحديث</button>`);
   return row81(EI[r.k]||'file',r.n<0?R:A,`${esc(expLbl(r.k))} · ${esc(r.owner)}`,`${r.n<0?'انتهت':'تنتهي'} ${esc(r.date)} · ${left81(r.n)}${st}`,b,null)}).join('');
  const more=X.length>8?`<div class="mini wk81m">و${X.length-8} غيرها في «الانتهاءات»</div>`:'';
  const M=[];try{if(IMGCACHE){let n=0;visEmp().forEach(e=>{const nm=IMGCACHE.d.emp[e.id]||[];n+=REQIMG.emp(e).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});visVeh().forEach(v=>{const nm=IMGCACHE.d.veh[v.id]||[];n+=REQIMG.veh(v).filter(x=>!nm.some(f=>f.startsWith(x[0]))).length});if(n)M.push(row81('upload',R,`${n} ${n===1?'صورة مستند ناقصة':n===2?'صورتا مستندين ناقصتان':n<=10?'صور مستندات ناقصة':'صورة مستند ناقصة'}`,'الإقامات والجوازات والعقود وصور الاستمارات',`<button class="btn sm" data-act="wk81i">صور المستندات</button>`))}}catch(e){}
  const nc=visVeh().filter(noCover);if(nc.length)M.push(row81('userx',R,`${nc.length===1?'سيارة واحدة':nc.length===2?'سيارتان':nc.length<=10?nc.length+' سيارات':nc.length+' سيارة'} بلا مستخدم فعلي ولا تفويض داخلي`,esc(nc.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(nc.length>3?'…':'')),`<button class="btn sm" data-act="wk81v">عرض</button>`));
  const rn=visVeh().filter(v=>v.regRn).sort((a,b)=>days(a.reg||'01/01/2100')-days(b.reg||'01/01/2100'));if(rn.length)M.push(row81('repeat',R,`${rn.length===1?'استمارة واحدة':rn.length===2?'استمارتان':rn.length+' استمارات'} «قيد التجديد»`,esc(rn.slice(0,3).map(v=>v.l+' '+v.n).join('، ')+(rn.length>3?'…':'')),`<button class="btn sm" data-go="expiry">تحقّق</button>`));
- const ix=visVeh().filter(v=>v.insp&&days(v.insp)<0);if(ix.length)M.push(row81('tool',R,`${ix.length===1?'فحص دوري منتهٍ':ix.length===2?'فحصان دوريان منتهيان':ix.length+' فحوص دورية منتهية'}`,esc(ix.slice(0,4).map(v=>v.l+' '+v.n).join('، ')+(ix.length>4?'…':'')),`<button class="btn sm" data-act="wk81x">عرض</button>`));
+ const ix=visVeh().filter(v=>v.insp&&days(v.insp)<0);if(ix.length)M.push(row81('tool',R,`${ix.length===1?'فحص دوري منتهي':ix.length===2?'فحصان دوريان منتهيان':ix.length+' فحوص دورية منتهية'}`,esc(ix.slice(0,4).map(v=>v.l+' '+v.n).join('، ')+(ix.length>4?'…':'')),`<button class="btn sm" data-act="wk81x">عرض</button>`));
  const cA=`<section class="card wk81c" style="border-top-color:#B4690E"><div class="wk81h"><b>${X.some(r=>r.n<0)?'منتهية أو تنتهي خلال 35 يوماً':'تنتهي خلال 35 يوماً'}</b>${X.length?pill(String(X.length),X.some(r=>r.n<0)?'exp':'soon',0):''}<span style="flex:1"></span><button class="lnk" data-go="expiry">الانتهاءات ‹</button></div>${rowsA||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا يوجد ما ينتهي خلال 35 يوماً</div>`}${more}</section>`;
  const cB=`<section class="card wk81c" style="border-top-color:#C23B32"><div class="wk81h"><b>نواقص تحتاج متابعة</b>${M.length?pill(String(M.length),'exp',0):''}<span style="flex:1"></span><button class="lnk" data-go="missing">بيانات ناقصة ‹</button></div>${M.join('')||`<div class="empty" style="padding:14px">${ic('ok',18,'var(--br)')} لا توجد نواقص</div>`}</section>`;
  if(!IMGCACHE&&!window.__scanning){setTimeout(()=>{if(!IMGCACHE&&!window.__scanning){window.__scanning=1;scanImages().finally(()=>{window.__scanning=0})}},50)}
@@ -7547,7 +7578,7 @@ const ord82=(a,b)=>(b.urg-a.urg)||((a.n==null?9e9:a.n)-(b.n==null?9e9:b.n));
 function urg82(){const W=work82(),R=[];
  W.filter(x=>x.urg).sort(ord82).forEach(x=>R.push({key:'urg:'+x.id,i:'alert',t:x.t,go:x.go,tag:'عاجل',s:[x.who,x.kind==='p'?x.step:'',x.n==null?'':x.n<0?'متأخرة '+dd82(-x.n):x.n===0?'موعدها اليوم':'موعدها '+when82(x.due)].filter(Boolean).join(' · '),x:x.n!=null&&x.n<0}));
  W.filter(x=>!x.urg&&x.n!=null&&x.n<0).sort((a,b)=>a.n-b.n).forEach(x=>R.push({key:'late:'+x.id+':'+x.due,i:'clock',t:x.t,go:x.go,tag:'متأخرة '+dd82(-x.n),s:(x.kind==='p'?'خطوة إجراء: '+x.step.replace(/^الخطوة \d+ من \d+: /,''):'مهمة')+' · كان موعدها '+(x.n===-1?'أمس':x.due),x:1}));
- docs82().filter(r=>r.n<0).forEach(r=>R.push({key:'exp:'+r.k+':'+r.go+':'+r.date,i:'file',t:expLbl(r.k)+' · '+r.owner,go:r.proc?'proc-'+r.proc.id:r.go,tag:'منتهية',s:`انتهت ${r.date} · منذ ${dd82(-r.n)}`+(r.proc?' · الإجراء جارٍ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):' · لا يوجد إجراء جارٍ'),x:1}));
+ docs82().filter(r=>r.n<0).forEach(r=>R.push({key:'exp:'+r.k+':'+r.go+':'+r.date,i:'file',t:expLbl(r.k)+' · '+r.owner,go:r.proc?'proc-'+r.proc.id:r.go,tag:'منتهية',s:`انتهت ${r.date} · منذ ${dd82(-r.n)}`+(r.proc?' · الإجراء قيد التنفيذ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):' · لا يوجد إجراء قيد التنفيذ'),x:1}));
  return R.filter(x=>!(typeof snz28==='function'&&snz28(x.key)))}
 /* تبويب «العاجل جداً»: نفس التعريف · الرسائل والمحوّل لك ومواعيد التذكير تنزل إلى «مهم» */
 {const o=prio28;prio28=function(){const had=PR28C&&PR28C.k===S.me;const L=o.apply(this,arguments);if(had)return L;try{
@@ -7559,8 +7590,8 @@ function data82(){const me=S.me;const W=work82();const tg=x=>x.urg?['عاجل','
  const row=x=>({t:x.t,s:[x.kind==='p'?'خطوة إجراء · '+x.step.replace(/^الخطوة (\d+ من \d+): .*/,'الخطوة $1'):'مهمة',x.who&&x.urg?x.who:'',x.co].filter(Boolean).join(' · ')+(x.due&&x.n>0?' · '+when82(x.due):''),go:x.go,tag:tg(x)});
  const U=urg82().map(x=>({t:x.t,s:x.s,go:x.go,tag:[x.tag,'u'],x:x.x}));
  const T=W.filter(x=>x.n===0).sort(ord82).map(row);
- const DC=docs82().filter(r=>r.n>=0).map(r=>({t:expLbl(r.k)+' · '+r.owner,s:`تنتهي ${r.date} · ${r.n===0?'اليوم':r.n===1?'غداً':'بعد '+dd82(r.n)}`+(r.proc?' · الإجراء جارٍ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):''),go:r.proc?'proc-'+r.proc.id:r.go,
-  btn:r.proc?null:(['iq','pp','reg','insp','op','auth','dc','wp','ins'].includes(r.k)&&/^(emp|veh)-/.test(r.go)?r.go:null),tag:r.proc?['جارٍ','']:['بدء إجراء','l']}));
+ const DC=docs82().filter(r=>r.n>=0).map(r=>({t:expLbl(r.k)+' · '+r.owner,s:`تنتهي ${r.date} · ${r.n===0?'اليوم':r.n===1?'غداً':'بعد '+dd82(r.n)}`+(r.proc?' · الإجراء قيد التنفيذ'+(r.proc.task.curStep?': الخطوة '+(r.proc.task.cur+1)+' من '+r.proc.task.steps.length:''):''),go:r.proc?'proc-'+r.proc.id:r.go,
+  btn:r.proc?null:(['iq','pp','reg','insp','op','auth','dc','wp','ins'].includes(r.k)&&/^(emp|veh)-/.test(r.go)?r.go:null),tag:r.proc?['قيد التنفيذ','']:['بدء إجراء','l']}));
  const WK=W.filter(x=>x.n!=null&&x.n>=1&&x.n<=7).sort(ord82).map(row);
  const NX=W.filter(x=>x.n!=null&&x.n>=8&&x.n<=14).sort(ord82).map(row);
  const LT=W.filter(x=>x.n==null||x.n>14).sort(ord82).map(x=>Object.assign(row(x),{s:row(x).s+(x.due?'':' · بدون موعد')}));
@@ -7648,7 +7679,7 @@ function week84(){const ws=new Date(TODAY);ws.setDate(ws.getDate()-ws.getDay());
 function home84(){const D=data82();const foresta=docsOn82();
  const tile=(i,c,n,t,s,go)=>`<button class="hm84t" style="--c:${c[1]};--b:${c[0]}" data-go="${go}"><span class="i">${ic(i,20)}</span><b>${n}</b><span class="t">${t}</span><small>${s}</small></button>`;
  const R=['#FDECEA','#C23B32'],G=['#E6F4F1','#0F7C86'],O=['#FFF3E0','#B4690E'],B=['#EAF1FB','#2364AA'],P=['#F1ECFA','#6B4FA8'],Y=['#FFF8E1','#9A6B00'];
- const tiles=[tile('alert',R,D.U.length,'العاجل جداً','عاجل أو متأخر أو منتهٍ','prio'),tile('cal',G,D.T.length,'اليوم','مهام وخطوات موعدها اليوم','all82')];
+ const tiles=[tile('alert',R,D.U.length,'العاجل جداً','عاجل أو متأخر أو منتهي','prio'),tile('cal',G,D.T.length,'اليوم','مهام وخطوات موعدها اليوم','all82')];
  if(foresta){tiles.push(tile('file',O,D.DC.length,'ابدأ تجديدها','وثائق تنتهي خلال 35 يوماً','all82'),tile('clock',Y,navN84('expiry'),'الانتهاءات','تنتهي خلال 35 يوماً','expiry'),tile('upload',P,navN84('missing'),'بيانات ناقصة','صور ومعلومات تحتاج إكمالاً','missing'))}
  tiles.push(tile('send',B,D.A.length,'ينتظر ردك','رسائل ومهام محوّلة لك','all82'));
  const seen=new Set();const top=[].concat(D.U.map(x=>Object.assign({},x)),D.T,D.DC).filter(x=>{if(seen.has(x.go))return false;seen.add(x.go);return true}).slice(0,5);
@@ -7870,7 +7901,7 @@ function panel88(t,c){const H=(n,tt,s)=>`<div class="tp88h"><span class="n">${n}
  const can=canT88(t);const wb=waitBar88(t);
  if(c.type==='renew'){const {k,kind,id,o,lab}=c;const cur=curD63(k,kind,o);const n=cur?days(cur):null;const D=dur63(k);const m0=ui.tp88d!=null&&ui.tp88id===t.id?ui.tp88d:(D.find(x=>x[0]===12)||D[0])[0];const ut=upType63(kind,k);
   const stx=!cur?'غير مسجل':n<0?`انتهت ${cur} · منذ ${dd29(-n)}`:n===0?'تنتهي اليوم':`تنتهي ${cur} · بعد ${dd29(n)}`;
-  let warn='';if(k==='reg'&&o.insp&&isD60(o.insp)&&days(o.insp)<0)warn=`<div class="tp88w">${ic('alert',15)}الفحص الدوري منتهٍ (${esc(o.insp)}) · لن تتجدد الاستمارة بدونه</div>`;
+  let warn='';if(k==='reg'&&o.insp&&isD60(o.insp)&&days(o.insp)<0)warn=`<div class="tp88w">${ic('alert',15)}الفحص الدوري منتهي (${esc(o.insp)}) · لن تتجدد الاستمارة بدونه</div>`;
   if(!can||!canDoc88())return `<section class="card tp88" id="tp88">${H(1,'المعاملة',stx)}<div class="tp88b">${wb}<div class="mini">هذه المعاملة عند ${esc((PEOPLE[t.curWho||t.who]||{}).name||'')} · تظهر لك للمتابعة فقط</div></div></section>`;
   return `<section class="card tp88" id="tp88">${H(1,'تمت المعاملة؟ سجّل التاريخ الجديد',`${lab} · ${stx}`)}<div class="tp88b">${wb}
   ${D.length>1?`<div class="ch88" role="group" aria-label="مدة التجديد"><span class="mini">المدة:</span>${D.map(x=>`<button type="button" class="${x[0]===m0?'on':''}" data-act="tp88u:${t.id}:${x[0]}">${x[1]}</button>`).join('')}</div>`:''}
@@ -7945,10 +7976,10 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
 CR.renew=['الانتهاءات','تجديد وثيقة'];
 function docOf88(id){const d=(RAW.Documents||[]).find(x=>x.id==id);if(!d)return null;const k=TY2K88[d.DocType];if(!k)return null;const kind=DK88[k][0];const o=kind==='emp'?S.employees.find(e=>e.name===d.BelongsTo):S.vehicles.find(v=>v.title===d.BelongsTo);if(!o)return null;return {d,k,kind,id:o.id,o,lab:DK88[k][1]}}
 PAGES.renew=({id})=>{const x=docOf88(id);if(!x||(x.kind==='emp'?!visEmp().some(e=>e.id===x.id):!visVeh().some(v=>v.id===x.id)))return noAccess();const p=run63(x.k,x.kind,x.id);
- if(p){setTimeout(()=>{if(view.route==='renew')go('proc-'+p.id)},0);return `<div class="card empty" style="padding:30px">${ic('layers',22)} يوجد إجراء جارٍ · جارٍ فتحه…</div>`}
+ if(p){setTimeout(()=>{if(view.route==='renew')go('proc-'+p.id)},0);return `<div class="card empty" style="padding:30px">${ic('layers',22)} يوجد إجراء قيد التنفيذ · جاري فتحه…</div>`}
  const {k,kind,o,lab}=x;const cur=curD63(k,kind,o);const n=cur?days(cur):null;const D=dur63(k);const m0=(D.find(z=>z[0]===12)||D[0])[0];const ut=upType63(kind,k);const nm=kind==='emp'?o.name:(o.l+' '+o.n);const bk=EXK22[k];const ed=canDoc88();
  const st=!cur?'غير مسجل':n<0?`انتهت ${cur} · منذ ${dd29(-n)}`:n===0?'تنتهي اليوم':`تنتهي ${cur} · بعد ${dd29(n)}`;
- return `<div class="ph"><div><div class="mini">${n!=null&&n<0?'وثيقة منتهية':'وثيقة تقترب من الانتهاء'} · لا يوجد لها إجراء جارٍ</div><h1>${esc(lab)} · ${esc(nm)}</h1><p><span class="tg82 ${n!=null&&n<0?'u':'l'}">${st}</span></p></div></div>
+ return `<div class="ph"><div><div class="mini">${n!=null&&n<0?'وثيقة منتهية':'وثيقة تقترب من الانتهاء'} · لا يوجد لها إجراء قيد التنفيذ</div><h1>${esc(lab)} · ${esc(nm)}</h1><p><span class="tg82 ${n!=null&&n<0?'u':'l'}">${st}</span></p></div></div>
  <div class="rn88">${ed?`<section class="card tp88" id="tp88"><div class="tp88h"><span class="n">أ</span><b>تجدّدت فعلاً؟ سجّل التاريخ</b></div><div class="tp88b">
   ${D.length>1&&!(k==='iq'&&!o.saudi)?`<div class="ch88"><span class="mini">المدة:</span>${D.map(z=>`<button type="button" class="${z[0]===m0?'on':''}" data-act="rn88u:${x.d.id}:${z[0]}">${z[1]}</button>`).join('')}</div>`:''}
   ${k==='iq'&&!o.saudi?wpF91(o,'rn88w'):''}
@@ -8059,7 +8090,7 @@ document.addEventListener('submit',ev=>{const f=ev.target;if(!f||!f.matches||!f.
 /*FUSHA-ON*/
 
 /*FUSHA-OFF*/
-/* ===================== v89 · «الانتهاءات» و«مهامي» لا يظهر فيهما إلا ما هو منتهٍ فعلاً أو إجراء مطلوب
+/* ===================== v89 · «الانتهاءات» و«مهامي» لا يظهر فيهما إلا ما هو منتهي فعلاً أو إجراء مطلوب
    - الوثيقة التي تجدّدت (تاريخها بعيد) لا تبقى «قيد التجديد» · تُصحَّح حالتها تلقائياً
    - ما ليس له تاريخ مسجّل ينتقل إلى «بيانات ناقصة» بدل «الانتهاءات» و«العاجل»
    - إجراء التجديد يُنجز تلقائياً إذا تحدّث تاريخ وثيقته بعد بدئه ===================== */
@@ -8193,7 +8224,7 @@ function wpChk91(kind,id,val,fid){const e=kind==='emp'&&S.employees.find(x=>x.id
 {const o=spPatch;spPatch=async function(list,id,f){try{if(list==='Documents'&&f&&f.ExpiryDate){const d=RAW.Documents.find(x=>x.id==id);if(d&&d.DocType==='إقامة'&&d.Category==='موظف'){const e=S.employees.find(x=>x.name===d.BelongsTo);
  if(e&&!e.saudi&&String(f.ExpiryDate).slice(0,10)>String(d.ExpiryDate||'').slice(0,10)){const w=RAW.Documents.find(x=>x.DocType==='رخصة عمل'&&x.Category==='موظف'&&x.BelongsTo===d.BelongsTo&&x.ExpiryDate);const wn=w?days(iso2(w.ExpiryDate)):null;
   if(wn==null||wn<=35)throw new Error('جدّد رخصة العمل أولاً وسجّل تاريخها حسب قوى، ثم تاريخ الإقامة')}}}}catch(err){if(/جدّد رخصة العمل/.test(err.message))throw err}return o.apply(this,arguments)}}
-/* نافذة التجديد: إن كان للإقامة/الرخصة إجراء جارٍ فالتسجيل يكون خطوة بخطوة داخل الإجراء */
+/* نافذة التجديد: إن كان للإقامة/الرخصة إجراء قيد التنفيذ فالتسجيل يكون خطوة بخطوة داخل الإجراء */
 {const o=renModal63;renModal63=function(k,kind,id){try{if((k==='iq'||k==='wp')&&kind==='emp'){const e=S.employees.find(x=>x.id===id);const p=e&&!e.saudi&&run63('iq','emp',id);if(p&&p.task&&!p.task.done){go('proc-'+p.id);toast('التجديد يُسجَّل خطوة بخطوة داخل الإجراء');return}}}catch(e){}return o.apply(this,arguments)}}
 /* اعتماد رخصة عمل مجدّدة مسبقاً والانتقال إلى خطوة مقيم */
 window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="ir91k:"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();if(!canDoc88()){toast('ليست لديك صلاحية التعديل');return}
@@ -8261,8 +8292,8 @@ function nw93(v){const E=visEmp().filter(e=>!e.saudi).sort((a,b)=>a.name.localeC
  <div class="field"><label for="vz-n">رقم التأشيرة</label><input id="vz-n" class="inp" inputmode="numeric" placeholder="مثال: 215316829"></div>
  <div class="field"><label for="vz-i">تاريخ الإصدار</label><input id="vz-i" type="date" class="inp" value="${ymd(TODAY)}"></div>
  <div class="field"><label for="vz-r">تاريخ انتهاء التأشيرة</label><input id="vz-r" type="date" class="inp"></div>
- <div class="field" id="vz-apw" style="grid-column:1/-1" ${pre&&pre.type==='متعددة'?'':'hidden'}><label for="vz-a">موافقة الإدارة (إلزامية للمتعددة)</label><select id="vz-a" class="inp"><option value="">اختر</option>${AP93.map(a=>`<option>${a}</option>`).join('')}</select></div></div>
- <div class="mini">المتعددة تحتاج موافقة أنس أو أدهم أو حسن، إلا إذا كانت لأحدهم.</div></div>
+ <div class="field" id="vz-apw" style="grid-column:1/-1;${pre&&pre.type==='متعددة'?'':'display:none'}"><label for="vz-a">موافقة الإدارة (إلزامية للمتعددة)</label><select id="vz-a" class="inp"><option value="">اختر</option>${AP93.map(a=>`<option>${a}</option>`).join('')}</select></div></div>
+ <div id="vz-wn"></div><div class="mini">المتعددة تحتاج موافقة أنس أو أدهم أو حسن، إلا إذا كانت لأحدهم.</div></div>
  <div class="mf"><button class="btn pri" data-act="vz93sv:${pre?pre.id:0}">${ic('tick',16,'#fff')}حفظ التأشيرة</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
 function dt93(title,sub,act,lab,val){modal(`<div class="mh"><div><b>${title}</b><div class="mini" style="margin-top:2px">${sub}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb"><div class="field"><label for="vz-d">${lab}</label><input id="vz-d" type="date" class="inp" value="${val||''}"></div></div><div class="mf"><button class="btn pri" data-act="${act}">${ic('tick',16,'#fff')}حفظ</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
 async function setZ93(id,z){await updSet10(S2=>{S2.vz93=S2.vz93||{};S2.vz93[id]=Object.assign({},S2.vz93[id]||{},z)})}
@@ -8280,20 +8311,71 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
  if(k==='vz93cs'&&v){act(async()=>{await pT93(v.id,{TrvStatus:'ملغاة'});closeModal()},'أُلغيت التأشيرة');return}
  if(k==='vz93sv'){const old=+ids?list93().find(x=>x.id==ids):null;const eid=old?old.eid:+V('vz-e');const e=S.employees.find(x=>x.id===eid);if(!e){toast('اختر الموظف');return}
   const ty=V('vz-t'),no=V('vz-n').replace(/\D/g,''),iss=V('vz-i'),ret=V('vz-r'),ap=V('vz-a');
-  if(!no){toast('اكتب رقم التأشيرة');return}if(!ret){toast('اختر تاريخ انتهاء التأشيرة');return}if(days(nice90(ret))<0){toast('تاريخ الانتهاء منتهٍ · سجّل التأشيرات السارية فقط');return}
+  if(!no){toast('اكتب رقم التأشيرة');return}if(!ret){toast('اختر تاريخ انتهاء التأشيرة');return}if(days(nice90(ret))<0){toast('تاريخ الانتهاء منتهي · سجّل التأشيرات السارية فقط');return}
+  {const w=vzChk95(e,ret);if(w){toast(w.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));return}}
   if(ty==='متعددة'&&!EX93(e.name)&&!ap){toast('المتعددة تحتاج موافقة الإدارة: اختر أنس أو أدهم أو حسن');return}
   act(async()=>{if(old)await pT93(old.id,{TrvStatus:'ملغاة'});
    const it=await spCreate('Travel',{Title:`خروج وعودة · ${e.name} · ${no}`,Company:e.co,EmployeeName:e.name,VisaType:ty,TravelDate:(iss||ymd(TODAY))+'T12:00:00Z',ReturnBy:ret+'T12:00:00Z',TrvStatus:'صادرة',CreatedByName:PEOPLE[S.me].name});RAW.Travel.push(it);
    await setZ93(it.id,{no,iss,ap:ty==='متعددة'&&!EX93(e.name)?ap:''});closeModal()},'انحفظت التأشيرة ✓');return}},true);
 
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='vz-t'){const w=document.getElementById('vz-apw');if(w)w.hidden=e.target.value!=='متعددة'}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='vz-t'){const w=document.getElementById('vz-apw');if(w)w.style.display=e.target.value==='متعددة'?'':'none'}});
 
 /* ===================== v94 · سائق بلا بطاقة سائق: تنبيه في العاجل لرشيد وشيخة وخالد حتى تُصدر ===================== */
 function dcMiss94(){try{if(!docsOn82())return [];return visEmp().filter(e=>e.dcReq&&(!e.dc||e.dc==='none'))}catch(e){return []}}
 {const o=urg82;urg82=function(){const R=o.apply(this,arguments);try{dcMiss94().forEach(e=>{let p=null;try{p=S.procs.find(x=>!x.task.done&&x.emp===e.id&&/بطاقة سائق/.test(x.title))}catch(x){}
- const s='لا توجد بطاقة سائق · المطلوب إصدارها من منصة لوجستي'+(p?` · الإجراء جارٍ: الخطوة ${p.task.cur+1} من ${p.task.steps.length}`:'');const go=p?'proc-'+p.id:'emp-'+e.id;
+ const s='لا توجد بطاقة سائق · المطلوب إصدارها من منصة لوجستي'+(p?` · الإجراء قيد التنفيذ: الخطوة ${p.task.cur+1} من ${p.task.steps.length}`:'');const go=p?'proc-'+p.id:'emp-'+e.id;
  const ex=R.find(x=>x.go===go);if(ex){ex.s=s+(ex.s?' · '+ex.s:'');ex.tag=ex.tag||'غير موجودة';return}
  R.push({key:'dcmiss:'+e.id,i:'idc',t:'بطاقة سائق · '+e.name,go,tag:'غير موجودة',s,x:1})})}catch(e){}return R}}
+
+/* ===================== v95 · الإجراءات المتوقفة + فحص الجواز/الإقامة مع الخروج والعودة + السيارات المبيعة وسبب عدم وجود مستخدم ===================== */
+/* ---------- 1) الإجراءات المتوقفة: لم تتحرك منذ 7 أيام أو أكثر ---------- */
+const STW95=7;
+function stOne95(p){try{if(!p||!p.task||p.task.done||!p.task.curStep)return null;const td=ymd(TODAY);const r=rawTask(p.id)||{};let last=String(r.Created||'').slice(0,10);
+ try{JSON.parse(r.Steps||'[]').forEach(s=>{if(s.on&&s.on>last)last=s.on})}catch(e){}
+ const m=(RAW.Messages||[]).filter(x=>x.TaskId==p.id).map(x=>String(x.Created||'').slice(0,10)).sort().pop();if(m&&m>last)last=m;
+ const w=wait88(p.task);if(w){if(w.f&&w.f>td)return null;if(w.od&&String(w.od).slice(0,10)>last)last=String(w.od).slice(0,10)}
+ const cd=p.task.curStep.d;if(cd&&cd>td)return null;if(!last)return null;
+ const d=Math.round((new Date(td+'T12:00:00')-new Date(last+'T12:00:00'))/864e5);return d>=STW95?{p,d,last}:null}catch(e){return null}}
+function st95(){try{return S.procs.filter(p=>S.me==='r'||(p.task&&p.task.curWho===S.me)).map(stOne95).filter(Boolean).sort((a,b)=>b.d-a.d)}catch(e){return []}}
+const lbl95=x=>'متوقف منذ '+dd82(x.d);
+{const o=PAGES.all82;PAGES.all82=function(){let h=o.apply(this,arguments);try{const L=st95();if(!L.length)return h;
+ const rows=L.slice(0,8).map((x,i)=>{const p=x.p,t=p.task;return `<div class="al82r" role="button" tabindex="0" data-go="proc-${p.id}"><span class="k">${i+1}</span><span class="tx"><b>${esc(p.title)}<span class="tg82 st95">${lbl95(x)}</span></b><small>الخطوة ${t.cur+1} من ${p.steps.length}: ${esc(t.curStep.t)} · آخر حركة ${nice90(x.last)} · عند ${esc((PEOPLE[t.curWho]||{}).name||'')}</small></span>${ic('left',14)}</div>`}).join('');
+ const sec=`<section class="card al82 full"><div class="al82h"><span class="no" style="background:#F3EEE6;color:#8A5A1F">0</span><span style="color:#8A5A1F;display:inline-flex">${ic('clock',18)}</span><b>إجراءات متوقفة</b><span class="pill" style="background:#F3EEE6;color:#8A5A1F">${L.length}</span><span class="nt">لم تتحرك منذ ${STW95} أيام أو أكثر · سجّل ما تم أو سبب الانتظار</span></div>${rows}${L.length>8?`<div class="mini" style="padding:8px 14px">و${L.length-8} إجراءات أخرى</div>`:''}</section>`;
+ const i=h.indexOf('</section>',h.indexOf('al82g'));if(i<0)return h;h=h.slice(0,i+10)+sec+h.slice(i+10);
+ let n=0;h=h.replace(/(<div class="al82h"><span class="no"[^>]*>)\d+(<\/span>)/g,(m,a,b)=>a+(++n)+b)}catch(e){console.warn('v95 st',e)}return h}}
+{const o=PAGES.proc;PAGES.proc=function(prm){let h=o.apply(this,arguments);try{const p=S.procs.find(x=>x.id==(prm&&prm.id));const x=stOne95(p);if(!x)return h;const t=p.task;const can=S.me==='r'||t.curWho===S.me;
+ const b=`<div class="sb95">${ic('clock',20)}<div><b>هذا الإجراء متوقف منذ ${dd82(x.d)}</b><small>آخر حركة ${nice90(x.last)} · الخطوة الحالية: ${esc(t.curStep.t)} · عند ${esc((PEOPLE[t.curWho]||{}).name||'')}</small></div>${can?`<button class="btn sm" data-act="tp88m:${t.id}:w">${ic('repeat',14)}في انتظار…</button><button class="btn sm" data-act="tp88m:${t.id}:p">${ic('clock',14)}تأجيل</button>`:''}</div>`;
+ const k=h.indexOf('<section class="card tp88');h=k>=0?h.slice(0,k)+b+h.slice(k):b+h}catch(e){console.warn('v95 sb',e)}return h}}
+/* ---------- 2) الخروج والعودة: الجواز والإقامة يجب أن يبقيا ساريين حتى انتهاء التأشيرة ---------- */
+function vzChk95(e,ret){try{if(!e||!ret)return '';const P=[];const rd=nice90(ret);const lt=(d)=>d&&ymd93(d)<ret;
+ if(lt(e.pp))P.push(`جواز السفر ينتهي ${e.pp}`);if(!e.saudi&&lt(e.iq))P.push(`الإقامة تنتهي ${e.iq}`);if(!P.length)return '';
+ return `<b>${P.join(' · ')} قبل انتهاء التأشيرة ${rd}</b><br>${P.length>1?'جدّد الجواز والإقامة أولاً':P[0].startsWith('جواز')?'جدّد الجواز أولاً':'جدّد الإقامة أولاً'}، أو اختر تاريخ انتهاء قبل ذلك.`}catch(x){return ''}}
+document.addEventListener('change',ev=>{const id=ev.target&&ev.target.id;if(id!=='vz-e'&&id!=='vz-r')return;try{const w=document.getElementById('vz-wn');if(!w)return;const sel=document.getElementById('vz-e');const eid=+(sel&&sel.value);const e=S.employees.find(x=>x.id===eid);const r=(document.getElementById('vz-r')||{}).value;const m=vzChk95(e,r);w.innerHTML=m?`<div class="vw95">${ic('alert',16)}<div>${m}</div></div>`:''}catch(x){}});
+/* ---------- 3) السيارات: البيع + سبب عدم وجود مستخدم فعلي ---------- */
+const VS95=()=>{try{return (SET10&&SET10.vs95)||{}}catch(e){return {}}};
+const NU95=()=>{try{return (SET10&&SET10.nu95)||{}}catch(e){return {}}};
+const ed95=()=>S.me==='r'||S.me==='s';
+{const o=build;build=function(){const all=RAW.Vehicles||[];const sold=VS95();let ok=false;try{if(Object.keys(sold).length){RAW.Vehicles=all.filter(v=>!sold[v.id]);ok=true}o()}finally{if(ok)RAW.Vehicles=all}try{S.soldV95=all.filter(v=>sold[v.id]).map(v=>Object.assign({id:v.id,title:(v.Title||'').trim()},sold[v.id]))}catch(e){S.soldV95=[]}}}
+const plate95=v=>(v.l+' '+v.n).trim();
+{const o=missingRows;missingRows=function(){const R=o.apply(this,arguments);try{const N=NU95();return R.map(r=>{if(r.kind==='veh'&&N[r.id]){const m=r.m.filter(x=>x[0]!=='user');return m.length?Object.assign({},r,{m}):null}return r}).filter(Boolean)}catch(e){return R}}}
+{const o=data82;data82=function(){const D=o.apply(this,arguments);try{if(docsOn82()){const N=NU95();visVeh().filter(v=>noCover(v)&&!N[v.id]).forEach(v=>{(D.DC=D.DC||[]).push({t:'مستخدم فعلي · '+plate95(v),s:'لا يوجد مستخدم فعلي ولا تفويض داخلي · سجّل المستخدم أو سبب عدم وجوده',go:'veh-'+v.id,btn:null,tag:['غير مسجّل','l']})})}}catch(e){}return D}}
+function vsBlock95(v){const N=NU95()[v.id];const nc=noCover(v);let h='';
+ if(nc)h+=`<div class="nu95 ${N?'ok':''}">${ic(N?'ok':'alert',16)}<div><b>${N?'بدون مستخدم فعلي · السبب مسجّل':'لا يوجد مستخدم فعلي ولا تفويض داخلي'}</b><small>${N?esc(N.why)+' · '+esc(N.by||'')+(N.on?' · '+nice90(N.on):''):'سجّل المستخدم الفعلي، أو سبب عدم وجوده ليختفي من التنبيهات'}</small></div>${ed95()?`<button class="btn sm" data-act="nu95e:${v.id}">${ic('edit',14)}${N?'تعديل السبب':'سجّل السبب'}</button>`:''}</div>`;
+ if(ed95())h+=`<div class="vs95"><span class="mini">إجراءات الاستمارة والفحص الدوري والتأمين تُتابع دائماً، سواء للسيارة مستخدم أم لا.</span><span style="flex:1"></span><button class="btn sm" data-act="vs95s:${v.id}">${ic('x',14)}بيعت السيارة</button></div>`;return h}
+{const o=PAGES.veh;PAGES.veh=function(prm){let h=o.apply(this,arguments);try{const v=S.vehicles.find(x=>x.id==prm.id);if(!v)return h;const t=document.createElement('template');t.innerHTML=h;const c=t.content.querySelector('section.vi77');if(!c)return h;c.insertAdjacentHTML('beforeend',vsBlock95(v));h=t.innerHTML}catch(e){console.warn('v95 veh',e)}return h}}
+{const o=PAGES.vehicles;PAGES.vehicles=function(){let h=o.apply(this,arguments);try{const L=S.soldV95||[];if(!L.length||S.me==='k')return h;
+ h+=`<details class="card sd95"><summary>${ic('car',16)}<b>السيارات المبيعة</b><span class="pill">${L.length}</span><span class="mini">لا تظهر في القائمة ولا في التنبيهات</span></summary><div class="sd95l">${L.map(x=>`<div class="sd95r"><b>${esc(x.title)}</b><span class="mini">بيعت ${x.d?nice90(x.d):''}${x.why?' · '+esc(x.why):''} · سجّلها ${esc(x.by||'')}</span>${S.me==='r'?`<button class="btn sm" data-act="vs95u:${x.id}">تراجع · لم تُبع</button>`:''}</div>`).join('')}</div></details>`}catch(e){}return h}}
+window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="nu95"],[data-act^="vs95"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();if(!ed95()){toast('ليست لديك صلاحية التعديل');return}
+ const [k,ids]=b.dataset.act.split(':');const id=+ids;const v=S.vehicles.find(x=>x.id===id);const V=i=>((document.getElementById(i)||{}).value||'').trim();const by=PEOPLE[S.me].name;
+ const box=(t,sub,body,a,lab,danger)=>modal(`<div class="mh"><div><b>${t}</b><div class="mini" style="margin-top:2px">${sub}</div></div><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><div class="mb">${body}</div><div class="mf"><button class="btn pri" ${danger?'style="background:#C23B32;border-color:#C23B32"':''} data-act="${a}">${ic('tick',16,'#fff')}${lab}</button><button class="btn" data-act="closeov">إلغاء</button></div>`);
+ if(k==='nu95e'&&v){const N=NU95()[id]||{};box('سبب عدم وجود مستخدم فعلي',esc(plate95(v)),`<div class="field"><label for="nu-w">السبب</label><input id="nu-w" class="inp" value="${esc(N.why||'')}" placeholder="مثال: سيارة احتياطية في المستودع"></div>${N.why?`<button class="lnk" data-act="nu95d:${id}" style="color:#C23B32">إزالة السبب</button>`:''}`,'nu95s:'+id,'حفظ السبب');return}
+ if(k==='nu95s'){const w=V('nu-w');if(!w){toast('اكتب السبب');return}act(async()=>{await updSet10(S2=>{S2.nu95=S2.nu95||{};S2.nu95[id]={why:w,by,on:ymd(TODAY)}});closeModal()},'تسجّل السبب ✓');return}
+ if(k==='nu95d'){act(async()=>{await updSet10(S2=>{if(S2.nu95)delete S2.nu95[id]});closeModal()},'أُزيل السبب');return}
+ if(k==='vs95s'&&v){const P=S.procs.filter(p=>!p.task.done&&String(p.title).includes(plate95(v)));box('بيعت السيارة · '+esc(plate95(v)),'تُحذف من قائمة السيارات والتنبيهات وتُحفظ في «السيارات المبيعة»',`<div class="field"><label for="vs-d">تاريخ البيع</label><input id="vs-d" type="date" class="inp" value="${ymd(TODAY)}"></div><div class="field"><label for="vs-w">ملاحظة (اختياري)</label><input id="vs-w" class="inp" placeholder="مثال: بيعت لمعرض السيارات"></div>${P.length?`<div class="mini">سيُلغى ${P.length===1?'الإجراء الجاري':P.length+' إجراءات جارية'} لهذه السيارة: ${P.map(p=>esc(p.title)).join('، ')}</div>`:''}`,'vs95ok:'+id,'تأكيد البيع',1);return}
+ if(k==='vs95ok'&&v){const d=V('vs-d')||ymd(TODAY),w=V('vs-w');const P=S.procs.filter(p=>!p.task.done&&String(p.title).includes(plate95(v)));
+  act(async()=>{for(const p of P){const r=rawTask(p.id);if(!r)continue;const f={Status:'ملغاة'};await spPatch('Tasks',r.id,f,{label:'إلغاء الإجراء: '+r.Title});Object.assign(r,f);try{await addMsg(r.id,`${S.me==='s'?'ألغت':'ألغى'} ${by} الإجراء · السبب: بيعت السيارة`,'إلغاء')}catch(e){}}
+   await updSet10(S2=>{S2.vs95=S2.vs95||{};S2.vs95[id]={d,why:w,by,on:ymd(TODAY),t:plate95(v)}});closeModal();go('vehicles')},'سُجّل بيع السيارة ✓');return}
+ if(k==='vs95u'){act(async()=>{await updSet10(S2=>{if(S2.vs95)delete S2.vs95[id]})},'أُعيدت السيارة إلى القائمة ✓');return}},true);
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
@@ -8364,7 +8446,7 @@ Object.keys(PAGES).forEach(k=>{const f=PAGES[k];if(typeof f!=='function')return;
 function presDeco50(){const m=document.getElementById('main');if(!m)return;document.body.classList.toggle('pres50',presOn50());if(!presOn50())return;
  if(!m.querySelector('.pres50bar')){const c=coInfo44();const d=document.createElement('div');d.className='pres50bar';d.innerHTML=`${ic('eye',16,'#6E5F45')}<span>وضع العرض · ${esc(presLab50())}</span><button class="btn sm" data-go="cos64">${ic('bldg',14)}الشركات</button><button class="btn sm" data-act="pres50off">إنهاء العرض</button>`;m.prepend(d)}
  document.querySelectorAll('#bnav [data-go]').forEach(b=>{const g=b.dataset.go;if(presHide50().includes(g))b.style.display='none'});presScrub50(document.body)}
-/* شبكة أمان: أي نص متبقٍ يذكر خالد أو عميلاً آخر يُخفى عنصره (القوائم، النوافذ، البحث) */
+/* شبكة أمان: أي نص متبقي يذكر خالد أو عميلاً آخر يُخفى عنصره (القوائم، النوافذ، البحث) */
 function presScrub50(root){if(!presOn50()||PRESR50||!root)return;const P=PRESW50||presWords50();PRESW50=P;
  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const hits=[];let n;while((n=tw.nextNode())){const v=n.nodeValue;if(!v||!v.trim())continue;if(presBad50(P,v))hits.push(n)}
  hits.forEach(t=>{const el=t.parentElement;if(!el||!el.isConnected||el.closest('.pres50bar,.pres50t,script,style'))return;let box=el.closest('option,li,tr,.chip,label,button,a,.mi,.it,.li,.pill,.co44r,.ag35,.nt');if(!box||(box.textContent||'').length>400)box=el;box.style.display='none';box.setAttribute('data-pres50','1')})}
