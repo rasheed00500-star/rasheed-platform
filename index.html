@@ -1780,6 +1780,35 @@ th.n73,td.n73{width:36px;text-align:center}
  .kc36 b,.mk b,.vt93 b{font-size:22px!important}
  .kc36 small,.mk .mini,.vt93 small{font-size:12px!important}
  .k36>:last-child:nth-child(odd),.grid.g4>:last-child:nth-child(odd),.grid.g6>:last-child:nth-child(odd),.vt93w>:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== v97 · الجداول: أخف، أضيق، وكل الأعمدة ظاهرة ===== */
+#main .tbl{background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/36px 100% no-repeat local,linear-gradient(to right,rgba(16,40,30,.12),rgba(16,40,30,0)) left center/12px 100% no-repeat scroll}
+#main .tbl table{border-collapse:separate;border-spacing:0}
+#main .tbl th{padding:10px 9px!important;font-size:12px!important;font-weight:600;color:#5B6B64!important;background:#F4F7F5!important}
+#main .tbl td{padding:11px 9px!important;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.45}
+#main .tbl tbody tr:last-child td{border-bottom:0}
+#main .tbl tr.click:hover td{background:#F2F8F5!important}
+/* «ساري» يصير نقطة خضراء صغيرة بجانب التاريخ بدل شارة كاملة */
+#main .tbl td .pill.t-ok:has(+ .sub){display:inline-block;width:8px;height:8px;min-width:0;padding:0;margin:0 0 1px;margin-inline-end:7px;border:0;border-radius:50%;background:#2E9E6A;font-size:0;vertical-align:middle;box-shadow:0 0 0 3px #E3F3EA}
+#main .tbl td .pill.t-ok:has(+ .sub) svg{display:none}
+#main .tbl td .pill.t-ok + .sub{display:inline!important;margin:0!important;font-size:13.5px;font-weight:600;color:#14201A}
+#main .tbl td .pill.t-ok + .sub + .hj31{display:block;margin-top:2px}
+/* الشارات اللي تحتاج انتباه: أصغر وأوضح */
+#main .tbl td .pill{font-size:11.5px;padding:2px 7px;gap:4px;line-height:1.6}
+#main .tbl td .pill:not(.t-gray):not(.t-info) + .sub{font-weight:600;color:#14201A}
+#main .tbl td .pill.t-gray + .sub{font-size:12px}
+#main .tbl td .hj31{font-size:11px;color:#8A968F}
+/* نص الخطوة الطويل ينزل سطرين بدل ما يمد الجدول */
+#main .tbl td>span[style*="font-weight:600"]:not(:has(.av)){display:block;max-width:300px;white-space:normal}
+#main .tbl td>b{display:block;max-width:280px;min-width:108px;white-space:normal;text-wrap:pretty}
+#main .tbl td .mini{font-size:12px}
+#main .tbl td .av:not(.s){width:32px!important;height:32px!important}
+#main .tbl td:not(:has(*)){white-space:normal;text-wrap:balance}
+#main .tbl td .pill.t-gray{background:#F1F4F2;border-color:transparent;color:#5B6B64;padding:2px 6px}
+#main .tbl td .pill.t-gray svg{display:none}
+#main .tbl td .pill.t-ok:only-child{background:none;border:0;padding:0;gap:7px;font-size:13px;font-weight:600;color:#1F7A4F}
+#main .tbl td .pill.t-ok:only-child svg{display:none}
+#main .tbl td .pill.t-ok:only-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#2E9E6A;box-shadow:0 0 0 3px #E3F3EA;flex:none}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -4066,7 +4095,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205153515';
+const APPV18='20261205162025';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8376,6 +8405,9 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
   act(async()=>{for(const p of P){const r=rawTask(p.id);if(!r)continue;const f={Status:'ملغاة'};await spPatch('Tasks',r.id,f,{label:'إلغاء الإجراء: '+r.Title});Object.assign(r,f);try{await addMsg(r.id,`${S.me==='s'?'ألغت':'ألغى'} ${by} الإجراء · السبب: بيعت السيارة`,'إلغاء')}catch(e){}}
    await updSet10(S2=>{S2.vs95=S2.vs95||{};S2.vs95[id]={d,why:w,by,on:ymd(TODAY),t:plate95(v)}});closeModal();go('vehicles')},'سُجّل بيع السيارة ✓');return}
  if(k==='vs95u'){act(async()=>{await updSet10(S2=>{if(S2.vs95)delete S2.vs95[id]})},'أُعيدت السيارة إلى القائمة ✓');return}},true);
+
+/* ===================== v97 · صفحة «قيد التجديد منذ مدة طويلة» انتهى دورها (الحالة انشالت) · تحوّل إلى الانتهاءات ===================== */
+try{if(PAGES.expiry){PAGES.stale=PAGES.expiry;if(typeof CR==='object'&&CR)CR.stale=CR.expiry||['الانتهاءات']}}catch(e){}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
