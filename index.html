@@ -4035,7 +4035,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205024306';
+const APPV18='20261205132404';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8287,6 +8287,13 @@ window.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closes
    await setZ93(it.id,{no,iss,ap:ty==='متعددة'&&!EX93(e.name)?ap:''});closeModal()},'انحفظت التأشيرة ✓');return}},true);
 
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='vz-t'){const w=document.getElementById('vz-apw');if(w)w.hidden=e.target.value!=='متعددة'}});
+
+/* ===================== v94 · سائق بلا بطاقة سائق: تنبيه في العاجل لرشيد وشيخة وخالد حتى تُصدر ===================== */
+function dcMiss94(){try{if(!docsOn82())return [];return visEmp().filter(e=>e.dcReq&&(!e.dc||e.dc==='none'))}catch(e){return []}}
+{const o=urg82;urg82=function(){const R=o.apply(this,arguments);try{dcMiss94().forEach(e=>{let p=null;try{p=S.procs.find(x=>!x.task.done&&x.emp===e.id&&/بطاقة سائق/.test(x.title))}catch(x){}
+ const s='لا توجد بطاقة سائق · المطلوب إصدارها من منصة لوجستي'+(p?` · الإجراء جارٍ: الخطوة ${p.task.cur+1} من ${p.task.steps.length}`:'');const go=p?'proc-'+p.id:'emp-'+e.id;
+ const ex=R.find(x=>x.go===go);if(ex){ex.s=s+(ex.s?' · '+ex.s:'');ex.tag=ex.tag||'غير موجودة';return}
+ R.push({key:'dcmiss:'+e.id,i:'idc',t:'بطاقة سائق · '+e.name,go,tag:'غير موجودة',s,x:1})})}catch(e){}return R}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
