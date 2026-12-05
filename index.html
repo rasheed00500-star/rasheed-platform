@@ -4147,7 +4147,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205180057';
+const APPV18='20261205180423';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8480,7 +8480,7 @@ function hd98(){try{const m=document.getElementById('main');if(!m)return;const p
 const dN100=n=>{n=+n;return n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً'};
 function pst100(p){if(!p||!p.steps||!p.steps.length)return '';const on=p.done>0;return `<button class="pill ${on?'t-info':'t-gray'} ps100" data-go="proc-${p.id}" title="افتح الإجراء" style="cursor:pointer">${on?'قيد التنفيذ':'لم يتم أي إجراء'}</button>`}
 try{pst18=function(id){const p=S.procs.find(x=>x.id==id);return p?pst100(p):null}}catch(e){}
-function ps100dom(root){try{root.querySelectorAll('.pill').forEach(el=>{if(!/^\s*جاري · \d+ من \d+\s*$/.test(el.textContent))return;const tr=el.closest('[data-go^="emp-"]');if(!tr)return;const id=tr.dataset.go.slice(4);const p=S.procs.find(q=>q.emp==id&&q.done<q.steps.length);if(!p)return;const w=document.createElement('div');w.innerHTML=pst100(p);el.replaceWith(w.firstChild)})}catch(e){}}
+function ps100dom(root){try{root.querySelectorAll('.pill').forEach(el=>{if(!/^\s*جاري · \d+ من \d+\s*$/.test(el.textContent))return;const tr=el.closest('[data-go^="emp-"]');if(!tr)return;const id=tr.dataset.go.slice(4);const Lp=S.procs.filter(q=>q.emp==id&&q.done<q.steps.length);const p=Lp.find(q=>/إقامة/.test(q.title));if(!p){const m=document.createElement('span');m.className='mini';m.textContent='—';el.replaceWith(m);return}const w=document.createElement('div');w.innerHTML=pst100(p);el.replaceWith(w.firstChild)})}catch(e){}}
 const WD100=[
  [/الإجراء قيد التنفيذ: الخطوة 1 من \d+/g,'لم يتم أي إجراء'],[/الإجراء قيد التنفيذ: الخطوة \d+ من \d+/g,'الإجراء قيد التنفيذ'],
  [/الإجراء قيد التنفيذ · 1\/\d+/g,'لم يتم أي إجراء'],[/الإجراء قيد التنفيذ · \d+\/\d+/g,'الإجراء قيد التنفيذ'],
