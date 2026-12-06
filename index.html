@@ -4150,7 +4150,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261205183530';
+const APPV18='20261206124745';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8538,6 +8538,23 @@ try{const st=document.createElement('style');st.id='st102';st.textContent=CSS102
 try{const o=splash;splash=function(msg){if(typeof msg==='string'&&/تحميل البيانات/.test(msg)){const a=document.getElementById('app');if(a){a.innerHTML=skel102();return}}return o.apply(this,arguments)}}catch(e){}
 try{const a=document.getElementById('app');if(a&&/تحميل البيانات/.test(a.textContent)&&!(window.S&&S.loaded))a.innerHTML=skel102()}catch(e){}
 
+
+/* ===================== v103 · كل وثيقة تدخل 35 يوماً لها إجراء مفتوح في «مهامي» حتى يكتمل التجديد فعلاً ===================== */
+try{AUTO23.forEach(a=>{if(['reg','insp','auth','op','dc','ins'].includes(a[0])&&a[3]<35)a[3]=35});if(!AUTO23.some(a=>a[0]==='ins'))AUTO23.push(['ins','ins','التأمين',35,'veh'])}catch(e){}
+engine23=async function(){if(!['r','s'].includes(S.realMe))return 0;await new Promise(r=>setTimeout(r,2500));let made=0;const T=tpls21();
+ const DONE=/منجز|مكتمل|مغلق/;
+ for(const [k,bk,lab,lim,kind] of AUTO23){if(!auOn23(k))continue;const t=T.find(x=>x.bk===bk);if(!t)continue;
+  const L=kind==='veh'?S.vehicles.map(v=>[v,v[k]]):S.employees.filter(e=>k==='dc'||!e.saudi).map(e=>[e,e[k]]);
+  for(const [o,dt] of L){if(!dt||!/\//.test(dt))continue;const n=days(dt);if(n>lim)continue;if(kind==='veh'&&k==='reg'&&(o.regR||o.regRn))continue;if(kind==='veh'&&k==='auth'&&!authTrack(o))continue;
+   const key0=`AUTO:${k}:${kind==='veh'?'V':'E'}${o.id}-${dt.split('/').reverse().join('')}`;
+   const same=RAW.Tasks.filter(x=>{const lr=String(x.LinkRef||'');return lr===key0||lr.startsWith(key0+'-R')});
+   /* إجراء مفتوح أو ملغى لنفس التاريخ = لا جديد · إجراء منجز والتاريخ ما تغيّر = التجديد ما تم، يبدأ من جديد */
+   if(same.some(x=>!DONE.test(x.Status||'')))continue;
+   if(S.procs.some(p=>(kind==='veh'?p.veh===o.id:p.emp===o.id)&&p.task&&p.task.curStep&&kwA23[k]&&kwA23[k].test(p.title)))continue;
+   const key=same.length?`${key0}-R${same.length+1}`:key0;
+   try{await mk23(t,{emp:kind==='emp'?o:null,veh:kind==='veh'?o:null,link:key,title:`${t.title} · ${kind==='veh'?o.title:o.name}`});made++}catch(e){console.warn('auto23',e)}}}
+ return made};
+try{kwA23.ins=/تأمين/;kwA23.dc=kwA23.dc||/بطاقة سائق/}catch(e){}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
