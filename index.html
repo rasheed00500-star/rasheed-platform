@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="منصة رشيد">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 
 /* Layout: right sidebar + top bar + full-width content; one light visual world (deliberately single-theme) */
@@ -25,7 +25,7 @@
   --br:#17694A;--br2:#2C8A63;--brT:#E7F3EC;--red:#C23B32;--redT:#FCEBE9;--amb:#B4690E;--ambT:#FDF2E2;
   --blu:#2364AA;--bluT:#E8F0FA;--vio:#6B4BC2;--vioT:#F0ECFB;
   --c2:#9CCBB3;--ca:#E0A341;--cr:#D9574E;--cb:#5B8FD1;--cv:#9B7FDB;
-  --font:'Readex Pro',Tahoma,'Segoe UI',sans-serif;color-scheme:only light;
+  --font:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;color-scheme:only light;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -713,7 +713,7 @@ input.cell10.m:focus{outline:0;background:#fff;border:1.5px solid var(--br);box-
 .dl16 .tx{flex:1;min-width:0}.dl16 .tx b{display:block;font-size:15px}.dl16 .tx small{color:var(--mute);font-size:12.5px}
 .dl16 .nums{display:flex;gap:18px;flex-wrap:wrap}.dl16 .nums span{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mute)}.dl16 .nums b{font-size:18px;color:var(--ink)}
 @media (max-width:600px){.dl16{flex-wrap:wrap}.dl16 .nums{width:100%;justify-content:space-around}}
-.ch16{padding:4px 2px 0}.ch16 svg{display:block;max-width:100%;height:auto;font-family:'Readex Pro',Tahoma,sans-serif}
+.ch16{padding:4px 2px 0}.ch16 svg{display:block;max-width:100%;height:auto;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}
 .lg16{display:flex;gap:16px;justify-content:center;font-size:12.5px;color:var(--mute);margin-top:6px}.lg16 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 /* v17 — مهامي */
 .tk17bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1046,7 +1046,7 @@ tr.same19 td{opacity:.6}tr.end19 td{color:var(--ink2)}
 .co30 .tx{flex:1;min-width:0}.co30 .tx b{display:block;font-size:15px}.co30 .tx small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}.co30 .tx .nt{color:var(--ink2)}
 .co30 .ac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.co30 .ac>span{display:contents}
 @media (max-width:640px){.co30{flex-wrap:wrap}.co30 .ac{width:100%;justify-content:flex-start}}
-:root{--font2:'Readex Pro',Tahoma,'Segoe UI',sans-serif}
+:root{--font2:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif}
 h1,.ph h1,.kpi b,.kc18 .tx b,.mk b,.v7k b,.h28 b{font-family:var(--font2);letter-spacing:0}
 .ph h1{font-weight:600}
 .side .nav>svg:first-child{box-sizing:content-box;padding:6px;border-radius:9px;background:var(--tb,#F1F3F2);color:var(--tc,#55625B)!important;width:17px;height:17px;flex:none}
@@ -1864,6 +1864,19 @@ th.n73,td.n73{width:36px;text-align:center}
 
 /* v102 · نقاط الياء: لا تُقص أسفل السطر في النصوص المقصوصة */
 .kc36 small,.kc36 .f,.mk .mini,.vt93 small,.tx>b,.tx>small,.tx35>b,.tx35>small,.al82h .nt{padding-bottom:.28em!important;margin-bottom:-.28em!important}
+/* v104 · أسلوب IBM Plex: أرقام أوضح · أيقونات أنحف · بطاقات بظل خفيف */
+body{color:#1B2420}
+#main svg[stroke-width="1.8"],.side svg[stroke-width="1.8"],.top svg[stroke-width="1.8"]{stroke-width:1.5}
+#main svg[stroke-width="2.2"]{stroke-width:1.7}
+.kc36{border:1px solid #ECEFEC!important;box-shadow:0 1px 2px rgba(20,32,26,.04),0 6px 18px rgba(20,32,26,.04)!important;border-radius:16px!important}
+.kc36 .ii{background:#F3F5F3!important;color:#6B7A73!important;border-radius:12px!important}
+.kc36 .tx small{font-size:13px!important;font-weight:500!important;color:#7A8781!important}
+.kc36 .tx b{font-size:34px!important;font-weight:700!important;letter-spacing:-.5px;line-height:1.1!important}
+.kc36 .tx .f{font-size:12.5px!important;color:#7A8781!important;font-weight:400!important}
+#main h1,#main h2,#main h3,#main .card h3,#main .ch b{font-weight:700!important;color:#1B2420!important}
+#main small,#main .mini,#main .muted{color:#7A8781!important}
+#main .card,#main section.card{border-color:#ECEFEC!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(20,32,26,.04),0 6px 18px rgba(20,32,26,.04)!important}
+.side .nav{font-weight:500!important}.side .nav.on{font-weight:600!important}
 /* v50 · وضع العرض للإدارة */
 .pres50bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FBF6EC;border:1px solid #E8D9B8;border-radius:12px;padding:8px 12px 8px 8px;margin:0 0 14px;font-size:13.5px;color:#6E5F45;font-weight:600}
 .pres50bar span{flex:1;min-width:0}
@@ -2938,7 +2951,7 @@ function upcoming7(){const X=expRows().filter(r=>r.n<=35).sort((a,b)=>a.n-b.n);c
 function donut7(){const X=expRows();const ok=X.filter(r=>r.n>W18k(r.k)).length,so=X.filter(r=>r.n>=0&&r.n<=W18k(r.k)).length,bd=X.filter(r=>r.n<0).length,tot=X.length||1;
  const S2=176,sw=24,r=(S2-sw)/2,C=2*Math.PI*r;let off=0;const seg=(v,c)=>{if(!v)return '';const l=C*v/tot;const s=`<circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${Math.max(l-2,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${S2/2} ${S2/2})"/>`;off+=l;return s};
  const pc=v=>(v/tot*100).toFixed(1);
- return `<div class="v7c">${head7('chart','حالة الالتزامات','وثائق الموظفين والسيارات')}<div class="v7don"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${seg(ok,'#12705E')}${seg(so,'#E3A63B')}${seg(bd,'#E0574C')}<text x="50%" y="47%" text-anchor="middle" font-size="34" font-weight="700" fill="#14201A" font-family="Readex Pro,Tahoma">${X.length}</text><text x="50%" y="62%" text-anchor="middle" font-size="12.5" fill="#66746E" font-family="Readex Pro,Tahoma">إجمالي الالتزامات</text></svg>
+ return `<div class="v7c">${head7('chart','حالة الالتزامات','وثائق الموظفين والسيارات')}<div class="v7don"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${seg(ok,'#12705E')}${seg(so,'#E3A63B')}${seg(bd,'#E0574C')}<text x="50%" y="47%" text-anchor="middle" font-size="34" font-weight="700" fill="#14201A" font-family="IBM Plex Sans Arabic,Tahoma">${X.length}</text><text x="50%" y="62%" text-anchor="middle" font-size="12.5" fill="#66746E" font-family="IBM Plex Sans Arabic,Tahoma">إجمالي الالتزامات</text></svg>
  <div class="v7leg"><div><i style="background:#12705E"></i><span><b>سارية</b><small>${ok} (${pc(ok)}%)</small></span></div><div><i style="background:#E3A63B"></i><span><b>قريبة الانتهاء</b><small>${so} (${pc(so)}%)</small></span></div><div><i style="background:#E0574C"></i><span><b>منتهية</b><small>${bd} (${pc(bd)}%)</small></span></div></div></div></div>`}
 function procs7(){const L=visProcs7().map(p=>({p,a:procAge7(p)})).sort((x,y)=>y.a-x.a).slice(0,5);
  return `<div class="v7c">${head7('layers','الإجراءات الجارية','موقع كل إجراء، ولدى من، ومنذ متى',lnk7('كل الإجراءات','procs'))}
@@ -3984,7 +3997,7 @@ function weekChart16(T){const W=8;const s0=new Date(TODAY);s0.setDate(s0.getDate
 function taskDonut16(T){const O=T.filter(t=>!t.done);const late=O.filter(t=>t.due&&days(t.due)<0).length,td=O.filter(t=>t.due&&days(t.due)===0).length,wk=O.filter(t=>t.due&&days(t.due)>0&&days(t.due)<=7).length,lt=O.length-late-td-wk;const tot=O.length||1;
  const S2=176,sw=24,r=(S2-sw)/2,C=2*Math.PI*r;let off=0;const seg=(v,c)=>{if(!v)return '';const l=C*v/tot;const s=`<circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${Math.max(l-2,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${S2/2} ${S2/2})"/>`;off+=l;return s};
  const L=[['متأخرة',late,'#E0574C'],['موعدها اليوم',td,'#E3A63B'],['خلال أسبوع',wk,'#6650C2'],['لاحقاً أو دون موعد',lt,'#9FB3AA']];
- return `<div class="v7c">${head7('check','حالة المهام المفتوحة','جميع المهام والإجراءات غير المنجزة',lnk7('المهام','tasks'))}<div class="v7don"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${L.map(x=>seg(x[1],x[2])).join('')}<text x="50%" y="47%" text-anchor="middle" font-size="34" font-weight="700" fill="#14201A" font-family="Readex Pro,Tahoma">${O.length}</text><text x="50%" y="62%" text-anchor="middle" font-size="12.5" fill="#66746E" font-family="Readex Pro,Tahoma">مفتوحة</text></svg>
+ return `<div class="v7c">${head7('check','حالة المهام المفتوحة','جميع المهام والإجراءات غير المنجزة',lnk7('المهام','tasks'))}<div class="v7don"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${L.map(x=>seg(x[1],x[2])).join('')}<text x="50%" y="47%" text-anchor="middle" font-size="34" font-weight="700" fill="#14201A" font-family="IBM Plex Sans Arabic,Tahoma">${O.length}</text><text x="50%" y="62%" text-anchor="middle" font-size="12.5" fill="#66746E" font-family="IBM Plex Sans Arabic,Tahoma">مفتوحة</text></svg>
  <div class="v7leg">${L.map(x=>`<div><i style="background:${x[2]}"></i><span><b>${x[0]}</b><small>${x[1]} (${(x[1]/tot*100).toFixed(0)}%)</small></span></div>`).join('')}</div></div></div>`}
 function kpis16(c){const T=S.tasks.filter(t=>canSeeTask(t));const O=T.filter(t=>!t.done);const late=O.filter(t=>t.due&&days(t.due)<0).length;const dm=doneIn16(T,30);
  if(c==='for'||S.me==='s'||(S.me==='k'&&!c))return kpis7();
@@ -4090,7 +4103,7 @@ function bars18(X){const T=EXT.filter(x=>X.some(r=>r.k===x[0]));
 function iqDonut18(X){const R=X.filter(r=>r.k==='iq');const ex=R.filter(r=>r.n<0).length,so=R.filter(r=>r.n>=0&&r.n<=W18k('iq')).length,ok=R.length-ex-so,tot=R.length||1;
  const S2=150,sw=20,r=(S2-sw)/2,C=2*Math.PI*r;let off=0;const A=[['سارية',ok,'#12705E','ok'],['قريبة الانتهاء',so,'#E3A63B','soon'],['منتهية',ex,'#E0574C','exp']];
  const segs=A.map(x=>{if(!x[1])return '';const l=C*x[1]/tot;const s=`<circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="${x[2]}" stroke-width="${sw}" stroke-dasharray="${Math.max(l-2,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${S2/2} ${S2/2})"/>`;off+=l;return s}).join('');
- return `<div class="cd18"><div class="h18">${ic('idc',18,'var(--br)')}<b>حالة الإقامات</b><small>${R.length} إقامة</small></div><div class="dn18"><button class="dsv" data-act="dx17:iq:both" aria-label="كل الإقامات"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${segs}<text x="50%" y="48%" text-anchor="middle" font-size="28" font-weight="700" fill="#14201A" font-family="Readex Pro,Tahoma">${Math.round(ok/tot*100)}%</text><text x="50%" y="63%" text-anchor="middle" font-size="12" fill="#66746E" font-family="Readex Pro,Tahoma">سارية</text></svg></button>
+ return `<div class="cd18"><div class="h18">${ic('idc',18,'var(--br)')}<b>حالة الإقامات</b><small>${R.length} إقامة</small></div><div class="dn18"><button class="dsv" data-act="dx17:iq:both" aria-label="كل الإقامات"><svg width="${S2}" height="${S2}" viewBox="0 0 ${S2} ${S2}"><circle cx="${S2/2}" cy="${S2/2}" r="${r}" fill="none" stroke="#EEF2F0" stroke-width="${sw}"/>${segs}<text x="50%" y="48%" text-anchor="middle" font-size="28" font-weight="700" fill="#14201A" font-family="IBM Plex Sans Arabic,Tahoma">${Math.round(ok/tot*100)}%</text><text x="50%" y="63%" text-anchor="middle" font-size="12" fill="#66746E" font-family="IBM Plex Sans Arabic,Tahoma">سارية</text></svg></button>
  <div class="dl18">${A.map(x=>`<button data-act="dx17:iq:${x[3]==='ok'?'ok':x[3]}"><i style="background:${x[2]}"></i>${x[0]}<b>${x[1]}</b></button>`).join('')}</div></div></div>`}
 /* ---- الجدول بالتبويبات ---- */
 const pillSt18=(n,k)=>n===null||n===undefined?pill('غير مسجل','gray'):n<0?pill('منتهية','exp'):n<=W18k(k)?pill(`تنتهي خلال ${n} يوم`,'soon'):pill('سارية','ok');
@@ -4150,7 +4163,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261206124745';
+const APPV18='20261208003546';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -5308,7 +5321,7 @@ function fst29(r,W){if(!r.date){if(r.k==='op'&&r.n<0)return['لا يوجد كر�
 function title29(k,st,W){const P=P29[k]||'';return st==='exp'?`تقرير ${P} المنتهية`:st==='soon'?`تقرير ${P} التي تنتهي خلال ${W} يوماً`:st==='both'?`تقرير ${P} المنتهية والقريبة من الانتهاء`:st==='ok'?`تقرير ${P} السارية`:`تقرير جميع ${P}`}
 const hij29=d=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(' هـ','هـ')}catch(e){return ''}};
 const greg29=d=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return fmt(d)}};
-const CSS29=`@page{size:A4;margin:14mm 12mm 18mm}*{box-sizing:border-box}body{margin:0;font-family:'Readex Pro',Tahoma,sans-serif;color:#2B2620;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#E8E4DD}
+const CSS29=`@page{size:A4;margin:14mm 12mm 18mm}*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#2B2620;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#E8E4DD}
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #E7DFD1;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#6E5F45}.bar button{font:inherit;font-weight:700;border-radius:10px;padding:8px 16px;border:1px solid #A39274;background:#A39274;color:#fff;cursor:pointer}.bar .g{background:#fff;color:#6E5F45}
 .pg{width:210mm;min-height:270mm;margin:16px auto;background:#fff;padding:12mm 12mm 22mm;box-shadow:0 6px 24px rgba(0,0,0,.12);position:relative}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px}.hd img{height:58px}.hd .m{text-align:left;font-size:11.5px;color:#8A7D68;line-height:1.8}
@@ -5330,7 +5343,7 @@ h3{display:flex;align-items:center;gap:8px;margin:20px 0 8px;page-break-after:av
 function printDoc29(o){const w=window.open('','_blank');if(!w){toast('اسمح بالنوافذ المنبثقة للطباعة');return}const now=new Date();const me=PEOPLE[S.me]?PEOPLE[S.me].name:'';
  const kp=o.boxes?`<div class="kp">${o.boxes.map(b=>`<div class="${b.on?'on':'off'}"><small>${b.l}</small><b style="color:${/ساري/.test(b.l)?'#17694A':/منته/.test(b.l)?'#C23B32':/قرب|تنتهي|خلال/.test(b.l)?'#B4690E':b.c}">${b.n}</b>${b.on?'':'<em class="nt" style="font-style:normal">للعلم · غير مشمولة في الكشف</em>'}</div>`).join('')}</div>`:'';
  const tbl=s=>`${s.head?`<h3>${esc(s.head)}</h3>`:''}<table class="c${s.cols.length}${s.cols[0]==='#'?' n1':''}"><thead><tr>${s.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.length?s.rows.map(r=>`<tr>${r.map((c,i)=>`<td${c&&c.p?' class="st"':/^(\d{1,2}\/\d{1,2}\/\d{4}|—)$/.test(String(c??''))?' class="dt"':''}>${c&&c.p?`<span class="p ${c.c}">${esc(c.p)}</span>`:i===1?`<b>${esc(String(c??''))}</b>`:esc(String(c??''))}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${s.cols.length}" style="text-align:center;color:#8A7D68;padding:18px">لا توجد بيانات</td></tr>`}</tbody></table>`;
- w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(o.title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap"><style>${css44(CSS29)}</style></head><body>
+ w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(o.title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"><style>${css44(CSS29)}</style></head><body>
  <div class="bar"><button onclick="window.print()">طباعة / حفظ PDF</button><button class="g" onclick="window.close()">إغلاق</button><span>يمكنك كتابة ملاحظة في خانة «ملاحظات» قبل الطباعة · وإذا تُركت فارغة لا تظهر</span></div>
  <div class="pg"><div class="hd">${logoTag44(58)}<div class="m">${esc(coInfo44().full)} · ${esc(coInfo44().dept)}<br>${greg29(now)}${hij29(now)?' · '+hij29(now):''}</div></div><div class="rule"></div>
  <h1>${esc(o.title)}</h1>${o.sub?`<div class="sub">${esc(o.sub)}</div>`:''}${kp}${o.sections.map(tbl).join('')}
@@ -8555,6 +8568,12 @@ engine23=async function(){if(!['r','s'].includes(S.realMe))return 0;await new Pr
    try{await mk23(t,{emp:kind==='emp'?o:null,veh:kind==='veh'?o:null,link:key,title:`${t.title} · ${kind==='veh'?o.title:o.name}`});made++}catch(e){console.warn('auto23',e)}}}
  return made};
 try{kwA23.ins=/تأمين/;kwA23.dc=kwA23.dc||/بطاقة سائق/}catch(e){}
+
+/* ===================== v104 · إخفاء «الخطوة N من M» خارج صفحة الإجراء: «لم يتم أي إجراء» أو «قيد التنفيذ» ===================== */
+const ST104=/(إجراء · )?الخطوة (\d+) من (\d+)(?::[^·\n]*)?/g;
+function st104s(v){return v.replace(ST104,(m,pre,n)=>(+n===1?'لم يتم أي إجراء':(pre?'الإجراء قيد التنفيذ':'قيد التنفيذ')).trim())}
+function st104(root){try{if(!root||view.route==='proc')return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});const L=[];while(tw.nextNode())L.push(tw.currentNode);for(const n of L){const v=n.nodeValue;if(!/الخطوة \d+ من \d+/.test(v))continue;const r=st104s(v);if(r!==v)n.nodeValue=r}}catch(e){}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{st104(document.getElementById('main'))}catch(e){}return r}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
