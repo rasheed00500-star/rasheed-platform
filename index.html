@@ -4163,7 +4163,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261208151747';
+const APPV18='20261208165001';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8586,6 +8586,159 @@ function pr105(){try{const m=document.getElementById('main');if(!m)return;
   m.querySelectorAll('b').forEach(b=>{const k=b.textContent.trim().match(/^(\d+) من (\d+)$/);const bar=b.previousElementSibling;if(!k||!bar||!bar.classList.contains('bar'))return;const d=+k[1],n=+k[2];const w=b.parentElement;w.innerHTML=d>=n?'<span class="pill t-ok">مكتمل</span>':(d>0?'<span class="pill t-info">قيد التنفيذ</span>':'<span class="pill t-gray">لم يتم أي إجراء</span>')})}
 }catch(e){}}
 {const o=render;render=function(){const r=o.apply(this,arguments);try{pr105()}catch(e){}return r}}
+
+/* ===================== v106 · (1) إقفال المهام المتكررة القديمة · (2) تنبيه العقود المنتهية بدون قرار · (3) مطابقة التأمينات · (4) الجوال ===================== */
+const MN106=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const ym106=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const ymLbl106=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})$/);return m?`${MN106[+m[2]-1]} ${m[1]}`:s};
+const open106=t=>!/منجز|مكتمل|مغلق|ملغ/.test(t.Status||'');
+const dm106=s=>{const m=String(s||'').match(/^\d{4}-(\d{2})-(\d{2})$/);return m?`${m[2]}/${m[1]}`:s};
+function top106(html,id){try{const m=document.getElementById('main');if(!m||!html)return;const old=document.getElementById(id);if(old)old.remove();const w=document.createElement('div');w.id=id;w.innerHTML=html;
+ const a=m.querySelector(':scope>.tb18')||m.querySelector(':scope>.pb28')||m.querySelector(':scope>.tbs35')||m.querySelector(':scope>.ph');if(a)a.after(w);else m.prepend(w)}catch(e){}}
+
+/* ---------- (1) المراجعة الأسبوعية القديمة تنقفل وحدها ---------- */
+let E106=false;
+async function engine106(){if(E106||!['r','s'].includes(S.realMe))return 0;E106=true;let n=0;
+ for(const r of (RAW.Recurring||[]).filter(r=>r.Frequency==='أسبوعي'&&!r.Trigger&&r.Active!==false)){
+  const T=(RAW.Tasks||[]).map(t=>{const m=String(t.LinkRef||'').match(new RegExp(`^REC:${r.id}:(\\d{4}-\\d{2}-\\d{2})$`));return m?{t,p:m[1]}:null}).filter(Boolean);
+  if(T.length<2)continue;const latest=T.map(x=>x.p).sort().pop();
+  for(const x of T.filter(x=>x.p<latest&&open106(x.t))){try{const f={Status:'ملغاة'};await spPatch('Tasks',x.t.id,f,{label:'إقفال تلقائي: '+x.t.Title});Object.assign(x.t,f);
+   try{await addMsg(x.t.id,`أقفلت المنصة هذه المراجعة تلقائياً لأن مراجعة أسبوع ${dm106(latest)} تغطيها`)}catch(e){}n++}catch(e){console.warn('e106',e)}}}
+ if(n){try{build();render()}catch(e){}}return n}
+
+/* ---------- (1ب) مهام الشهر الماضي اللي ما انقفلت: «تمّت» أو «تُنقل للشهر الجديد» ---------- */
+function mon106(){if(!['r','s'].includes(S.me))return [];const cur=ym106(TODAY);
+ return (RAW.Tasks||[]).map(t=>{const m=String(t.LinkRef||'').match(/^REC:(\d+):(\d{4}-\d{2})$/);if(!m||!open106(t))return null;const rec=(RAW.Recurring||[]).find(r=>r.id==m[1]);if(!rec||rec.Frequency!=='شهري')return null;
+  if(m[2]>=cur)return null;if(t.DueDate&&new Date(t.DueDate)>=TODAY)return null;if(S.me==='s'&&t.AssignedTo!=='شيخة')return null;return {t,rid:m[1],per:m[2]}}).filter(Boolean)}
+function monCard106(){const L=mon106();if(!L.length)return '';const per=[...new Set(L.map(x=>x.per))].map(ymLbl106).join(' و');
+ return `<section class="card m106"><div class="m106h">${ic('alert',18)}<b>مهام ${esc(per)} لم تُقفل</b><span>${L.length===1?'مهمة واحدة':L.length===2?'مهمتان':L.length+' مهام'} · تحتاج قرار</span></div>
+ ${L.map(x=>`<div class="m106r"><button class="lnk" data-go="proc-${x.t.id}" style="background:none;border:0;padding:0;text-align:right;flex:1;min-width:0"><b>${esc(x.t.Title)}</b><small>عند ${esc(x.t.AssignedTo||'')}</small></button><div class="m106b">${btn('تمّت','tick','sm pri',`m106d:${x.t.id}`)}${btn('تُنقل ل'+MN106[TODAY.getMonth()],'repeat','sm',`m106m:${x.t.id}`)}</div></div>`).join('')}
+ <div class="m106n">المراجعة الأسبوعية القديمة تنقفل وحدها · المهام الشهرية ما تنقفل إلا بقرار: «تمّت» أو «تُنقل للشهر الجديد»</div></section>`}
+async function monDone106(id){const r=rawTask(id);if(!r)return;let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}st.forEach(s=>{if(!s.ok){s.ok=true;s.by=PEOPLE[S.me].name;s.on=ymd(new Date());s.nt='أُقفلت من بطاقة مهام الشهر الماضي'}});
+ const f={Status:'منجزة',DoneOn:new Date().toISOString()};if(st.length)f.Steps=JSON.stringify(st);await spPatch('Tasks',r.id,f,{label:'تمّت: '+r.Title});Object.assign(r,f);try{await addMsg(r.id,`${S.me==='s'?'أقفلتها':'أقفلها'} ${PEOPLE[S.me].name} · تمّت`)}catch(e){}}
+async function monMove106(id){const r=rawTask(id);if(!r)return;const m=String(r.LinkRef||'').match(/^REC:(\d+):(\d{4}-\d{2})$/);if(!m)return;const cur=ym106(TODAY);const nk=`REC:${m[1]}:${cur}`;
+ if((RAW.Tasks||[]).some(t=>t.LinkRef===nk)){const f={Status:'ملغاة'};await spPatch('Tasks',r.id,f,{label:'نقل: '+r.Title});Object.assign(r,f);try{await addMsg(r.id,`نُقلت · يوجد إجراء ${ymLbl106(cur)} لنفس المهمة`)}catch(e){}return}
+ let st=[];try{st=JSON.parse(r.Steps||'[]')}catch(e){}const base=new Date(TODAY);base.setDate(base.getDate()+3);const op=st.filter(s=>!s.ok);const d0=op.length&&op[0].d?new Date(op[0].d+'T12:00:00'):null;
+ op.forEach(s=>{const sd=s.d&&d0?Math.round((new Date(s.d+'T12:00:00')-d0)/864e5):0;const d=new Date(base);d.setDate(d.getDate()+Math.max(0,sd));s.d=ymd(d)});
+ const last=op.length?new Date(op[op.length-1].d+'T12:00:00'):base;const f={Title:String(r.Title).replace(ymLbl106(m[2]),ymLbl106(cur)),LinkRef:nk,DueDate:toIso(last)};if(st.length)f.Steps=JSON.stringify(st);
+ await spPatch('Tasks',r.id,f,{label:'نقل للشهر الجديد: '+r.Title});Object.assign(r,f);try{await addMsg(r.id,`نُقلت من ${ymLbl106(m[2])} إلى ${ymLbl106(cur)}`)}catch(e){}}
+
+/* ---------- (2) عقود انتهت أو قربت بدون قرار ---------- */
+function ctr106(){if(S.me!=='r'||typeof contractRows10!=='function')return [];try{return contractRows10().filter(x=>x.n<=30&&(x.r.EmpStatus||'على رأس العمل')==='على رأس العمل')}catch(e){return []}}
+function ctrCard106(){const L=ctr106();if(!L.length)return '';const ex=L.filter(x=>x.n<0).length,so=L.length-ex;
+ return `<section class="card c106"><div class="c106h">${ic('file',18)}<b>${ex?'عقود انتهت بدون قرار':'عقود تنتهي قريباً بدون قرار'}</b><span>${[ex?ex+' منتهية':'',so?so+' قريبة':''].filter(Boolean).join(' · ')}</span></div>
+ ${L.map(x=>`<div class="c106r"><button class="lnk" data-go="emp-${x.r.id}" style="background:none;border:0;padding:0;text-align:right;flex:1;min-width:0"><b>${esc(x.r.Title)}</b><small>عقد قوى · ${x.n<0?'انتهى '+x.ce+'م · منذ '+dy79(-x.n):x.n===0?'ينتهي اليوم':'ينتهي '+x.ce+'م'}</small></button>${x.n>=0?pill('متبقي '+(typeof dN100==='function'?dN100(x.n):x.n+' يوم'),'soon',0):''}<div class="m106b">${btn('تجديد','tick','sm pri',`c106y:${x.rid}`)}${btn('عدم تجديد','x','sm c106no',`c106n:${x.rid}`)}</div></div>`).join('')}
+ <div class="m106n">«تجديد» يبدأ إجراء تجديد العقد في قوى مباشرة · «عدم تجديد» يبدأ إجراء إنهاء الخدمة والمخالصة · تبقى البطاقة حتى يُتخذ القرار</div></section>`}
+async function ctrDecide106(rid,d,u){const keep=ui.cd||{};ui.cd={[rid]:{d,u:u||'1'}};try{await decideContracts10()}finally{delete keep[rid];ui.cd=keep}}
+
+/* ---------- (3) مطابقة التأمينات ---------- */
+let G106=null;
+const n106=v=>{const x=parseFloat(String(v==null?'':v).replace(/[,\s]/g,''));return isNaN(x)?0:Math.round(x*100)/100};
+const nj106=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\s\-ـ]/g,'');
+const mny106=v=>Number(v||0).toLocaleString('en-US');
+function gosiParse106(rows){const hi=rows.findIndex(r=>(r||[]).some(c=>String(c||'').trim()==='اسم المشترك'));if(hi<0)throw new Error('ما لقيت عمود «اسم المشترك» · تأكد إنه ملف «قائمة المشتركين النشطين» من التأمينات');
+ const H=rows[hi].map(c=>String(c||'').trim());const ix=n=>H.findIndex(h=>h===n||h.startsWith(n));const c={nm:ix('اسم المشترك'),id:ix('رقم الهوية'),b:ix('الأجر الأساسي'),h:ix('السكن'),cm:ix('العمولات'),o:ix('البدلات الأخرى'),t:ix('إجمالي الأجر'),s:ix('الاجر الخاضع'),j:ix('المهنة')};
+ if(c.id<0||c.b<0)throw new Error('أعمدة الملف غير مكتملة (رقم الهوية / الأجر الأساسي)');
+ let est='';for(const r of rows.slice(0,hi))for(const v of (r||[]))if(/شركة|مؤسسة/.test(String(v||''))){est=String(v).trim();break}
+ const G=[];rows.slice(hi+1).forEach(r=>{if(!r)return;const id=String(r[c.id]||'').trim().replace(/\.0$/,'');const nm=String(r[c.nm]||'').replace(/\s+/g,' ').trim();if(!/^\d{8,12}$/.test(id)||!nm)return;
+  G.push({id,nm,b:n106(r[c.b]),h:n106(r[c.h]),cm:c.cm>=0?n106(r[c.cm]):0,o:c.o>=0?n106(r[c.o]):0,t:c.t>=0?n106(r[c.t]):0,s:c.s>=0?n106(r[c.s]):0,j:c.j>=0?String(r[c.j]||'').trim():''})});
+ return {est,G}}
+function gosiCmp106(P){const co=typeof CUR44==='function'?CUR44():'فوريستا';const E=(RAW.Employees||[]).filter(e=>(e.Company||'فوريستا')===co&&e.EmpStatus==='على رأس العمل');const byId={};P.G.forEach(g=>byId[g.id]=g);const used=new Set();const rows=[];
+ for(const e of E){const g=byId[String(e.IdNo||'').trim()];const B=n106(e.BasicSalary),H=n106(e.Housing),T=n106(e.Transport),O=n106(e.OtherAllow);const c={b:B,h:H,o:T+O,t:B+H+T+O,s:B+H,j:e.JobTitle||''};
+  if(!g){rows.push({eid:e.id,nm:e.Title,st:'miss',c});continue}used.add(g.id);
+  const sal=g.b!==c.b||g.h!==c.h||(g.t&&g.t!==c.t)||(g.s&&g.s!==c.s);const job=g.j&&c.j&&nj106(g.j)!==nj106(c.j);
+  rows.push({eid:e.id,nm:e.Title,st:sal?'sal':job?'job':'ok',job:!!job,c,g:{b:g.b,h:g.h,o:g.cm+g.o,cm:g.cm,t:g.t,s:g.s,j:g.j}})}
+ P.G.filter(g=>!used.has(g.id)).forEach(g=>{const any=(RAW.Employees||[]).find(e=>String(e.IdNo||'').trim()===g.id);rows.push({eid:any?any.id:null,nm:any?any.Title:g.nm,st:'extra',ended:any?any.EmpStatus:'',g:{b:g.b,h:g.h,o:g.cm+g.o,t:g.t,s:g.s,j:g.j}})});
+ return {co,on:ymd(new Date()),est:P.est,nE:E.length,nG:P.G.length,rows}}
+const ST106={ok:['مطابق','ok'],sal:['راتب مختلف','exp'],job:['المهنة مختلفة','soon'],miss:['غير مسجّل في التأمينات','exp'],extra:['في التأمينات فقط','soon']};
+const gk106=r=>`GOSI:E${r.eid||0}:${(r.st)}:${ym106(TODAY)}`;
+function gosiWhy106(r){const c=r.c,g=r.g;if(r.st==='miss')return `مسجّل في المنصة على رأس العمل (${c.j||'—'} · إجمالي ${mny106(c.t)}) وغير موجود في قائمة المشتركين النشطين في التأمينات`;
+ if(r.st==='extra')return `موجود في التأمينات${r.ended?' وحالته في المنصة «'+r.ended+'»':' وغير موجود في المنصة'} · يحتاج استبعاد من التأمينات أو إضافة في المنصة`;
+ const L=[];if(g.b!==c.b)L.push(`الأساسي ${mny106(g.b)} والصحيح ${mny106(c.b)}`);if(g.h!==c.h)L.push(`السكن ${mny106(g.h)} والصحيح ${mny106(c.h)}`);if(g.t&&g.t!==c.t)L.push(`الإجمالي ${mny106(g.t)} والصحيح ${mny106(c.t)}`);if(g.s&&g.s!==c.s)L.push(`الأجر الخاضع ${mny106(g.s)} والصحيح ${mny106(c.s)}`);if(r.job)L.push(`المهنة «${g.j}» وفي المنصة «${c.j}»`);
+ return 'في التأمينات: '+L.join(' · ')}
+PAGES.gosi=()=>{if(!['r','s'].includes(S.me))return noAccess();const R=G106||(SET10&&SET10.gosi106&&SET10.gosi106[CUR44()])||null;
+ const cnt=k=>R?R.rows.filter(r=>r.st===k).length:0;const bad=R?R.rows.filter(r=>r.st!=='ok').sort((a,b)=>['sal','miss','extra','job'].indexOf(a.st)-['sal','miss','extra','job'].indexOf(b.st)):[];
+ const cell=(o,job)=>o?`<b style="font-weight:600">${mny106(o.t)}</b><small>أساسي ${mny106(o.b)} · سكن ${mny106(o.h)}${o.o?' · أخرى '+mny106(o.o):''} · الخاضع ${mny106(o.s)}</small>${job?`<small>${esc(o.j||'—')}</small>`:''}`:'<span class="mini">—</span>';
+ return `<div class="ph"><div><h1>مطابقة التأمينات</h1><p>ارفع ملف «قائمة المشتركين النشطين» من التأمينات الاجتماعية وتقارنه المنصة برواتب ومهن الموظفين المسجلة (حسب عقود قوى) · ${esc(CUR44())}</p></div></div>
+ <section class="card g106"><label class="g106d"><input type="file" accept=".xlsx" data-gosi106 hidden>${ic('upload',22)}<b>ارفع ملف «قائمة المشتركين النشطين» (xlsx)</b><small>من منصة التأمينات: المشتركين ← قائمة المشتركين النشطين ← تصدير</small></label>
+ ${R?`<div class="g106m">آخر مطابقة: ${iso2(R.on)||R.on}م${R.est?' · '+esc(R.est):''}</div>
+ <div class="g106k"><div><small>على رأس العمل في المنصة</small><b>${R.nE}</b></div><div><small>في التأمينات</small><b>${R.nG}</b></div><div><small>مطابق</small><b style="color:var(--br)">${cnt('ok')}</b></div><div><small>راتب مختلف</small><b class="${cnt('sal')?'r':''}">${cnt('sal')}</b></div><div><small>غير مسجّل</small><b class="${cnt('miss')?'r':''}">${cnt('miss')}</b></div><div><small>في التأمينات فقط</small><b class="${cnt('extra')?'r':''}">${cnt('extra')}</b></div><div><small>المهنة مختلفة</small><b class="${cnt('job')?'a':''}">${cnt('job')}</b></div></div>
+ ${bad.length?`<div class="tbl"><table><thead><tr><th>الموظف</th><th>في المنصة (العقد)</th><th>في التأمينات</th><th>الحالة</th><th></th></tr></thead><tbody>${bad.map(r=>{const has=(RAW.Tasks||[]).some(t=>t.LinkRef===gk106(r)&&t.Status!=='ملغاة');return `<tr><td>${r.eid?`<button class="lnk" data-go="emp-${r.eid}" style="background:none;border:0;padding:0;text-align:right"><b style="font-weight:600">${esc(r.nm)}</b></button>`:`<b style="font-weight:600">${esc(r.nm)}</b>`}<span class="sub">${esc(gosiWhy106(r))}</span></td><td>${cell(r.c,r.job)}</td><td>${cell(r.g,r.job)}</td><td>${pill(ST106[r.st][0],ST106[r.st][1],0)}${r.job&&r.st==='sal'?' '+pill('المهنة مختلفة','soon',0):''}</td><td>${has?pill('أُضيفت مهمة','info',0):btn('حوّلها لمهمة','plus','sm',`g106t:${r.eid||0}:${r.st}`)}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty" style="padding:22px">${ic('ok',22,'var(--br)')}<div style="margin-top:6px">كل الموظفين مطابقين للتأمينات</div></div>`}`:`<div class="empty" style="padding:22px">ما فيه مطابقة سابقة · ارفع الملف للبدء</div>`}
+ <div class="m106n">المقارنة حسب رقم الهوية · الأجر الخاضع للاشتراك = الأساسي + السكن · الرواتب والمهن في المنصة هي المعتمدة من عقود قوى</div></section>`};
+try{Object.assign(CR,{gosi:['فوريستا','مطابقة التأمينات']});Object.assign(PAGEI,{gosi:'shield'});Object.assign(SECT,{gosi:'t'})}catch(e){}
+try{['r','s'].forEach(u=>{const N=NAV[u];if(!N||N.some(n=>Array.isArray(n)&&n[2]==='gosi'))return;const i=N.findIndex(n=>Array.isArray(n)&&n[2]==='codocs');if(i>=0)N.splice(i+1,0,['shield','مطابقة التأمينات','gosi',()=>0])})}catch(e){}
+function ins106(A){if(A&&!A.includes('gosi')){const i=A.indexOf('codocs');A.splice(i>=0?i+1:A.length,0,'gosi')}}
+try{ins106(RT64.hr)}catch(e){}try{const g=GRP35.find(x=>x[0]==='فوريستا');if(g)ins106(g[1])}catch(e){}
+setTimeout(()=>{try{ins106(FOR64)}catch(e){}},0);
+document.addEventListener('change',async ev=>{const inp=ev.target.closest&&ev.target.closest('input[data-gosi106]');if(!inp||!inp.files||!inp.files[0])return;ev.stopImmediatePropagation();const f=inp.files[0];inp.value='';
+ try{if(typeof DecompressionStream==='undefined')throw new Error('المتصفح قديم · جرّب من كروم');const P=gosiParse106(rows19(await unzip19(await f.arrayBuffer())));if(!P.G.length)throw new Error('ما لقيت مشتركين في الملف');
+  G106=gosiCmp106(P);G106.file=f.name;render();act(async()=>{await updSet10(s=>{s.gosi106=s.gosi106||{};s.gosi106[G106.co]=G106})},'انحفظت المطابقة ✓')}catch(x){console.error(x);toast('تعذّرت قراءة الملف: '+String(x.message||x).slice(0,100))}},true);
+
+/* ---------- الأزرار ---------- */
+window.addEventListener('click',e=>{const el=e.target.closest('[data-act^="m106"],[data-act^="c106"],[data-act^="g106t:"],[data-act="mm106"],[data-act^="mm106:"]');if(!el)return;e.stopImmediatePropagation();e.preventDefault();const a=el.dataset.act;const [k,id,x]=a.split(':');
+ if(k==='m106d'){act(async()=>{await monDone106(id);build()},'تمّت ✓');return}
+ if(k==='m106m'){act(async()=>{await monMove106(id);build()},'انتقلت للشهر الجديد ✓');return}
+ if(k==='c106y'||k==='c106n'){const r=ctr106().find(q=>q.rid===id);if(!r)return;ui.c106={rid:id,d:k==='c106y'?'y':'n',u:'1',nm:r.r.Title,ce:r.ce};c106modal();return}
+ if(k==='c106u'){ui.c106.u=id;c106modal();return}
+ if(k==='c106ok'){const c=ui.c106;closeModal();act(async()=>{await ctrDecide106(c.rid,c.d,c.u);build()},c.d==='y'?'بدأ إجراء تجديد العقد ✓':'بدأ إجراء إنهاء الخدمة ✓');return}
+ if(k==='g106t'){const R=G106||(SET10.gosi106||{})[CUR44()];const r=R&&R.rows.find(q=>String(q.eid||0)===id&&q.st===x);if(!r)return;
+  act(async()=>{const d=new Date(TODAY);d.setDate(d.getDate()+7);const it=await spCreate('Tasks',{Title:`تصحيح التأمينات · ${r.nm}`,AssignedTo:'شيخة',AssignedBy:PEOPLE[S.me].name,DueDate:toIso(d),Company:R.co||'فوريستا',LinkRef:gk106(r),Status:'مفتوحة',EmpName:r.nm,Notes:`${ST106[r.st][0]} · ${gosiWhy106(r)}`,ReqType:'مهمة'},{label:'تصحيح التأمينات · '+r.nm});RAW.Tasks.push(it);if(S.me!=='s'&&KEY['شيخة'])try{await notify('شيخة',`تصحيح التأمينات · ${r.nm}`,gosiWhy106(r).slice(0,90),'task-'+it.id,'shield')}catch(e){}build()},'انضافت المهمة لشيخة ✓');return}
+ if(k==='mm106'&&id==='go'){ui.mm106=false;mm106();const t=document.querySelector(`header.top [data-act="${x}"]`);if(t)t.click();return}
+ if(k==='mm106'){ui.mm106=!ui.mm106;mm106();return}
+},true);
+function c106modal(){const c=ui.c106;modal(`<div class="mh"><b>${c.d==='y'?'تجديد عقد':'عدم تجديد العقد'}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div>
+ <div class="mb"><p style="margin:0 0 12px"><b>${esc(c.nm)}</b> · ينتهي العقد ${c.ce}م</p>${c.d==='y'?`<div class="field"><label>مدة التجديد</label><div class="seg" style="display:flex">${['1','2'].map(o=>`<button type="button" class="${c.u===o?'on':''}" data-act="c106u:${o}" style="flex:1">${o==='1'?'سنة':'سنتين'}</button>`).join('')}</div></div><p class="mini" style="margin:10px 0 0">يبدأ إجراء تجديد العقد وتنتقل الخطوة لشيخة تحدّثه في قوى</p>`:`<p class="mini" style="margin:0">يبدأ إجراء إنهاء الخدمة والمخالصة ويصل لشيخة</p>`}</div>
+ <div class="mf"><button class="btn pri" data-act="c106ok">${c.d==='y'?'اعتمد التجديد':'اعتمد عدم التجديد'}</button><button class="btn" data-act="closeov">إلغاء</button></div>`)}
+
+/* ---------- (4) الجوال: زر «⋯» يجمع أزرار الشريط العلوي · جدول الإجراءات بطاقات ---------- */
+function mm106(){try{const t=document.querySelector('header.top');if(!t)return;let b=t.querySelector('.more106');if(!b){b=document.createElement('button');b.className='ib more106';b.dataset.act='mm106';b.setAttribute('aria-label','المزيد');t.appendChild(b)}
+ const nb=t.querySelector('[data-act="notif"] .bd');b.innerHTML=ic('dots',19)+(nb?'<i class="dot106"></i>':'');
+ let p=t.querySelector('.pop106');if(p)p.remove();if(!ui.mm106)return;p=document.createElement('div');p.className='pop106';
+ const it=(a,i,l,c)=>`<button data-act="mm106:go:${a}">${ic(i,18)}<span>${l}</span>${c?`<b>${c}</b>`:''}</button>`;
+ p.innerHTML=it('notif','bell','التنبيهات',nb?nb.textContent:'')+it('newtask','plus','مهمة جديدة')+(t.querySelector('[data-act="vc46o"]')?it('vc46o','mic46','إضافة بالصوت'):'')+(t.querySelector('[data-act="th64m"]')?it('th64m','pal','لون المنصة'):'');t.appendChild(p)}catch(e){}}
+document.addEventListener('click',e=>{if(ui.mm106&&!e.target.closest('.pop106,.more106')){ui.mm106=false;mm106()}});
+
+const CSS106=`
+.m106,.c106{margin-bottom:16px;overflow:hidden}
+.m106{border-color:#F3DDB0!important}.c106{border-color:#F1C4C0!important}
+.m106h,.c106h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #F0F3F1}
+.m106h{background:#FFFAF0;color:#A86B0C}.c106h{background:#FFF6F5;color:#C23B32}
+.m106h b,.c106h b{font-size:15.5px;color:var(--ink,#1B2420)}.m106h span,.c106h span{margin-inline-start:auto;font-size:12.5px;color:#7A8781}
+.m106r,.c106r{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #F0F3F1;flex-wrap:wrap}
+.m106r b,.c106r b{display:block;font-size:14px;font-weight:600;color:var(--ink,#1B2420)}.m106r small,.c106r small{display:block;font-size:12.5px;color:#7A8781;margin-top:2px}
+.m106b{display:flex;gap:8px;flex-wrap:wrap}.c106no{color:#C23B32!important;border-color:#F1C4C0!important}
+.m106n{font-size:12.5px;color:#5B6B64;background:#F5F8F6;border-radius:10px;padding:10px 14px;margin:12px 18px;line-height:1.8}
+.g106d{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 18px;border:2px dashed #CFDDD6;border-radius:14px;padding:18px;text-align:center;color:#4A5852;background:#FAFCFB;cursor:pointer}
+.g106d:hover{border-color:var(--br)}.g106d b{font-size:14.5px}.g106d small{font-size:12px;color:#7A8781}
+.g106m{padding:0 18px;font-size:12.5px;color:#7A8781}
+.g106k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:12px 18px 16px}
+.g106k>div{border:1px solid #ECEFEC;border-radius:12px;padding:10px 12px}.g106k small{display:block;font-size:12px;color:#7A8781}.g106k b{font-size:24px;font-weight:700}.g106k b.r{color:#C23B32}.g106k b.a{color:#A86B0C}
+.g106 td small{display:block;font-size:12px;color:#7A8781}.g106 .sub{max-width:360px;white-space:normal}
+.more106{display:none!important;position:relative}.dot106{position:absolute;top:7px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:#D64545}
+.pop106{position:absolute;top:58px;inset-inline-end:12px;background:#fff;border:1px solid #E3EAE6;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:6px;z-index:80;width:210px}
+.pop106 button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:none;border-radius:10px;font:inherit;font-size:14px;color:var(--ink,#1B2420);text-align:right;cursor:pointer}
+.pop106 button:hover{background:#F3F5F3}.pop106 button span{flex:1}.pop106 button b{background:#FDECEA;color:#C23B32;border-radius:99px;padding:0 8px;font-size:12px}
+@media (max-width:820px){
+ header.top{position:relative}
+ header.top .th64b,header.top [data-act="notif"],header.top [data-act="vc46o"],header.top [data-act="newtask"]{display:none!important}
+ .more106{display:grid!important}
+ #main table.pr106 thead{display:none}#main table.pr106,#main table.pr106 tbody{display:block;width:100%}
+ #main table.pr106 tbody tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t t" "s d" "w w";gap:8px 10px;padding:14px 16px;border-bottom:1px solid #ECEFEC;align-items:center}
+ #main table.pr106 tbody td{padding:0!important;border:0!important;display:block}
+ #main table.pr106 tbody td:nth-child(1){grid-area:t}#main table.pr106 tbody td:nth-child(1) b{font-size:15px}
+ #main table.pr106 tbody td:nth-child(2){grid-area:s}#main table.pr106 tbody td:nth-child(3){grid-area:w;color:#6B7A73;font-size:13px}#main table.pr106 tbody td:nth-child(4){grid-area:d;justify-self:end}
+ #main table.pr106 tbody td[colspan]{grid-column:1/-1}
+ .m106r .m106b,.c106r .m106b{width:100%}
+}`;
+try{const st=document.createElement('style');st.id='st106';st.textContent=CSS106;document.head.appendChild(st)}catch(e){}
+
+{const o=render;render=function(){const r=o.apply(this,arguments);try{const rt=view.route;
+ if(rt==='procs')document.querySelectorAll('#main .tbl table').forEach(t=>t.classList.add('pr106'));
+ if(['home','dash','prio'].includes(rt))top106(ctrCard106(),'c106w');
+ if(['tasks','home'].includes(rt))top106(monCard106(),'m106w');
+ mm106()}catch(e){}
+ if(!E106&&typeof RAW!=='undefined'&&RAW.Tasks&&RAW.Tasks.length)setTimeout(()=>{engine106().catch(e=>console.warn(e))},2500);
+ return r}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
