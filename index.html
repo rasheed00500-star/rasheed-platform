@@ -4163,7 +4163,7 @@ const _expiryV181=PAGES.expiry;PAGES.expiry=prm=>{let h=_expiryV181(prm);const L
  h=h.slice(0,i+7)+out+h.slice(j);h=h.replace('<th>الاسم / اللوحة</th>','<th>الاسم / اللوحة</th><th>الرقم</th>');const th=h.lastIndexOf('<tr>',h.indexOf('<th>النوع</th>'));return th>=0?h.slice(0,th+4)+'<th class="sq18">#</th>'+h.slice(th+4):h};
 
 /* v18.3 — إذا انرفعت نسخة جديدة، المنصة تنبهك وتحدّث نفسها بضغطة */
-const APPV18='20261208003546';
+const APPV18='20261208151747';
 async function chkV18(){try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const APPV18='(\d+)'/);if(m&&m[1]!==APPV18&&!document.getElementById('nv18')){
  const d=document.createElement('div');d.id='nv18';d.innerHTML=`${ic('hist',17)}<span>توجد نسخة جديدة من المنصة</span><button data-act="nv18">حدّث الآن</button>`;document.body.appendChild(d)}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act="nv18"]')){e.stopPropagation();location.replace(location.pathname+'?v='+Date.now()+location.hash)}},true);
@@ -8574,6 +8574,18 @@ const ST104=/(إجراء · )?الخطوة (\d+) من (\d+)(?::[^·\n]*)?/g;
 function st104s(v){return v.replace(ST104,(m,pre,n)=>(+n===1?'لم يتم أي إجراء':(pre?'الإجراء قيد التنفيذ':'قيد التنفيذ')).trim())}
 function st104(root){try{if(!root||view.route==='proc')return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});const L=[];while(tw.nextNode())L.push(tw.currentNode);for(const n of L){const v=n.nodeValue;if(!/الخطوة \d+ من \d+/.test(v))continue;const r=st104s(v);if(r!==v)n.nodeValue=r}}catch(e){}}
 {const o=render;render=function(){const r=o.apply(this,arguments);try{st104(document.getElementById('main'))}catch(e){}return r}}
+
+/* ===================== v105 · صفحة «الإجراءات»: الحالة فقط («قيد التنفيذ» / «لم يتم أي إجراء») بدون «N من M» ولا اسم الخطوة ===================== */
+function pr105(){try{const m=document.getElementById('main');if(!m)return;
+ if(view.route==='procs'){m.querySelectorAll('table').forEach(tb=>{const ths=[...tb.querySelectorAll('thead th')];const iS=ths.findIndex(th=>th.textContent.trim()==='الخطوة الحالية');const iP=ths.findIndex(th=>th.textContent.trim()==='التقدم');if(iS<0)return;
+  const iD=ths.findIndex(th=>th.textContent.trim()==='موعد الخطوة');const rn=(th,t)=>{const n=[...th.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(n)n.nodeValue=t;else th.textContent=t};rn(ths[iS],'الحالة');if(iD>=0)rn(ths[iD],'الموعد');
+  tb.querySelectorAll('tbody tr[data-go^="proc-"]').forEach(tr=>{const p=S.procs.find(x=>'proc-'+x.id===tr.dataset.go);const td=tr.children[iS];if(!p||!td)return;const fin=p.done>=p.steps.length;
+   td.innerHTML=fin?'<span class="pill t-ok">مكتمل</span>':(p.done>0?'<span class="pill t-info">قيد التنفيذ</span>':'<span class="pill t-gray">لم يتم أي إجراء</span>');if(iP>=0&&tr.children[iP])tr.children[iP].remove()});
+  if(iP>=0)ths[iP].remove()})}
+ if(view.route==='proc'){const tw=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);const L=[];while(tw.nextNode())L.push(tw.currentNode);for(const n of L){const t=n.nodeValue.trim();const k=t.match(/^الخطوة (\d+) من (\d+)$/);if(k)n.nodeValue=+k[1]===1?'لم يتم أي إجراء':'قيد التنفيذ'}
+  m.querySelectorAll('b').forEach(b=>{const k=b.textContent.trim().match(/^(\d+) من (\d+)$/);const bar=b.previousElementSibling;if(!k||!bar||!bar.classList.contains('bar'))return;const d=+k[1],n=+k[2];const w=b.parentElement;w.innerHTML=d>=n?'<span class="pill t-ok">مكتمل</span>':(d>0?'<span class="pill t-info">قيد التنفيذ</span>':'<span class="pill t-gray">لم يتم أي إجراء</span>')})}
+}catch(e){}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{pr105()}catch(e){}return r}}
 
 /* ===================== v50 · وضع العرض للإدارة + حسابات المنصات حسب الشركة ===================== */
 /*FUSHA-OFF*/
