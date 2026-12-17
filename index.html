@@ -1913,6 +1913,17 @@ button,[role="button"],.btn,.ib,label.btn,.pill[data-go]{-webkit-user-select:non
 .wf137r{padding:0 18px 6px}.wf137r .tbl{border:1px solid var(--line);border-radius:12px}
 tr.wf137t td{background:var(--bg)}
 </style>
+<style id="sl140css">/* v140 · سجل الراتب */
+.sl140f,.sl140f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.sl140f{grid-template-columns:1fr 1fr}.sl140f2{grid-template-columns:1fr}}
+.sl140h{margin:0 20px 12px;border-top:1px solid var(--line);padding-top:12px}
+.sl140t{font-size:13.5px;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
+.sl140h ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;overscroll-behavior:contain}
+.sl140h li{display:flex;gap:12px;align-items:flex-start;font-size:13px}
+.sl140h li .d{flex:none;min-width:84px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.sl140h li b{font-weight:600;font-variant-numeric:tabular-nums}.sl140h li small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+#sl137 .ch{display:flex;align-items:center;gap:10px}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -9075,6 +9086,53 @@ function mrW137(M){const W=wf137();const inM=s=>{if(!s)return false;const d=new 
 {const o=mrText10;mrText10=function(M,notes){let t=o(M,notes);try{const W=mrW137(M);const pc=W.pct.toFixed(1).replace(/\.0$/,'');const add=[`• الموظفون على رأس العمل: ${W.n} · نسبة السعودة ${pc}%`,`• الرواتب الشهرية: ${sar137(W.pay)} · التكلفة مع التأمينات: ${sar137(W.cost)}`];if(W.nj.length)add.push(`• انضموا خلال الشهر: ${W.nj.map(x=>x.e.name).join('، ')}`);const L=t.split('\n');const j=L.findIndex(x=>x.startsWith('• بيانات ناقصة'));L.splice(j>=0?j+1:3,0,...add);t=L.join('\n')}catch(e){}return t}}
 
 {const o=render;render=function(){o.apply(this,arguments);try{emp137()}catch(e){console.warn('emp137',e)}}}
+
+/* ===================== v140 · سجل تغييرات الراتب ===================== */
+function salOf140(r){return{b:n137(r.BasicSalary),h:n137(r.Housing),t:n137(r.Transport),o:n137(r.OtherAllow)}}
+const salTot140=x=>x?(x.b||0)+(x.h||0)+(x.t||0)+(x.o||0):0;
+const salEq140=(a,b)=>!!a&&!!b&&['b','h','t','o'].every(k=>(+a[k]||0)===(+b[k]||0));
+const salLog140=id=>((SET10&&SET10.salLog139)||{})[id]||[];
+const ymdT140=()=>ymd(TODAY);
+const dmy140=s=>s?String(s).slice(0,10).split('-').reverse().join('/')+'م':'';
+/* رصد أي تعديل تم خارج المنصة (من القائمة أو الاستيراد) — مرة في كل جلسة */
+let SALCHK140=false;
+async function salDetect140(){if(SALCHK140)return;if(!S||!S.loaded||!['r','s'].includes(S.realMe||S.me)||!(RAW.Employees||[]).length)return;SALCHK140=true;
+ let j=null;try{j=await readSet10()}catch(e){}if(!j)return;
+ const need=s=>{const snap=s.salSnap139||{};return RAW.Employees.filter(r=>r.EmpStatus!=='منتهي').some(r=>{const c=salOf140(r);return salTot140(c)>0&&!salEq140(snap[r.id],c)})};
+ if(!need(j))return;
+ try{await updSet10(s=>{s.salSnap139=s.salSnap139||{};s.salLog139=s.salLog139||{};const today=ymdT140();
+  RAW.Employees.filter(r=>r.EmpStatus!=='منتهي').forEach(r=>{const c=salOf140(r);if(!salTot140(c))return;const p=s.salSnap139[r.id];if(salEq140(p,c))return;const L=s.salLog139[r.id]=s.salLog139[r.id]||[];
+   if(!p)L.push({k:'base',on:today,at:new Date().toISOString(),to:c,why:'الراتب المسجّل عند بدء السجل'});
+   else L.push({k:'ext',on:today,at:new Date().toISOString(),from:p,to:c,why:'تعدّل خارج المنصة (قائمة الموظفين)',by:''});
+   s.salSnap139[r.id]=c})});if(view.route==='emp')render()}catch(e){console.warn('sal140',e)}}
+{const o=build;build=function(){o.apply(this,arguments);if(!SALCHK140)setTimeout(()=>salDetect140(),4000)}}
+
+/* نافذة تعديل الراتب */
+const SALWHY140=['زيادة سنوية','ترقية','تعديل العقد في قوى','تصحيح بيانات','أخرى'];
+function salModal140(id){const r=RAW.Employees.find(x=>x.id==id);if(!r)return;const c=salOf140(r);
+ const f=(k,l,v)=>`<div class="field"><label for="sl140${k}">${l}</label><input id="sl140${k}" class="inp" type="number" min="0" step="1" inputmode="decimal" dir="ltr" value="${v||0}" required></div>`;
+ modal(`<div class="mh"><b>تعديل راتب ${esc(r.Title)}</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><form data-form="sal140:${id}"><div class="mb">
+ <div class="sl140f">${f('b','الأساسي',c.b)}${f('h','السكن',c.h)}${f('t','النقل',c.t)}${f('o','بدلات أخرى',c.o)}</div>
+ <div class="sl140f2"><div class="field"><label for="sl140d">يسري من</label><input id="sl140d" class="inp" type="date" value="${ymdT140()}" required></div><div class="field"><label for="sl140w">السبب</label><select id="sl140w" class="inp">${SALWHY140.map(w=>`<option>${w}</option>`).join('')}</select></div></div>
+ <div class="field"><label for="sl140n">ملاحظة (اختياري)</label><input id="sl140n" class="inp" placeholder="مثلاً: حسب قرار الإدارة"></div>
+ <div class="mini">الراتب الحالي ${sar137(salTot140(c))} · يتحدّث في قائمة الموظفين ويُحفظ التغيير في سجل الراتب بتاريخه · عدّل العقد في قوى بنفس الأرقام</div></div>
+ <div class="mf"><button class="btn pri" type="submit">${ic('tick',16)}حفظ التعديل</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="sal140:"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();salModal140(b.dataset.act.split(':')[1])},true);
+document.addEventListener('submit',e=>{const fm=e.target.closest&&e.target.closest('form[data-form^="sal140:"]');if(!fm)return;e.preventDefault();e.stopImmediatePropagation();
+ const id=fm.dataset.form.split(':')[1];const r=RAW.Employees.find(x=>x.id==id);if(!r)return;const V=k=>Math.max(0,Math.round(+(document.getElementById('sl140'+k)||{}).value||0));
+ const to={b:V('b'),h:V('h'),t:V('t'),o:V('o')};const from=salOf140(r);const on=(document.getElementById('sl140d')||{}).value||ymdT140();const why=(document.getElementById('sl140w')||{}).value||'';const note=((document.getElementById('sl140n')||{}).value||'').trim();
+ if(!to.b){toast('اكتب الراتب الأساسي');return}if(salEq140(from,to)){toast('لم يتغيّر شيء في الراتب');return}
+ act(async()=>{const fl={BasicSalary:to.b,Housing:to.h,Transport:to.t,OtherAllow:to.o};await spPatch('Employees',r.id,fl);Object.assign(r,fl);
+  await updSet10(s=>{s.salLog139=s.salLog139||{};s.salSnap139=s.salSnap139||{};const L=s.salLog139[r.id]=s.salLog139[r.id]||[];if(!L.length)L.push({k:'base',on:ymdT140(),at:new Date().toISOString(),to:from,why:'الراتب المسجّل عند بدء السجل'});L.push({k:'edit',on,at:new Date().toISOString(),from,to,why,note,by:PEOPLE[S.me].name});s.salSnap139[r.id]=to});closeModal()},'حُفظ الراتب الجديد ✓ · عدّله في قوى بنفس الأرقام')},true);
+
+/* سجل الراتب داخل البطاقة + زر التعديل */
+function salHist140(id){const L=salLog140(id).slice().sort((a,b)=>String(b.on).localeCompare(String(a.on))||String(b.at).localeCompare(String(a.at)));
+ if(!L.length)return `<div class="sl140h"><div class="sl140t">سجل الراتب</div><div class="mini">يبدأ السجل تلقائياً، وكل تعديل بعده يُحفظ هنا بتاريخه</div></div>`;
+ const rows=L.map(x=>{if(x.k==='base')return `<li><span class="d">${dmy140(x.on)}</span><div><b>${sar137(salTot140(x.to))}</b><small>${esc(x.why)}</small></div></li>`;
+  const a=salTot140(x.from),b=salTot140(x.to),df=b-a,pc=a?(df/a*100):0;const up=df>=0;
+  return `<li><span class="d">${dmy140(x.on)}</span><div><b>${sar137(a)} ← ${sar137(b)}</b> <span class="pill ${up?'ok':'exp'}" style="margin-inline-start:4px">${up?'+':'−'}${Math.abs(Math.round(df)).toLocaleString('en-US')} (<bdi dir="ltr">${Math.abs(pc).toFixed(1).replace(/\.0$/,'')}%</bdi>)</span><small>${esc(x.why||'')}${x.note?' · '+esc(x.note):''}${x.by?' · '+esc(x.by):''}</small></div></li>`}).join('');
+ return `<div class="sl140h"><div class="sl140t">سجل الراتب <span class="mini">${L.filter(x=>x.k!=='base').length?L.filter(x=>x.k!=='base').length+' تعديل':'بدون تعديلات'}</span></div><ul>${rows}</ul></div>`}
+{const o=emp137;emp137=function(){o();try{const c=document.getElementById('sl137');if(!c||c.querySelector('.sl140h'))return;const id=view.params&&view.params.id;const h=c.querySelector('.ch');if(h&&!h.querySelector('[data-act^="sal140:"]'))h.insertAdjacentHTML('beforeend',`<button class="btn sm" style="margin-inline-start:auto" data-act="sal140:${id}">${ic('edit',14)}تعديل الراتب</button>`);const n=c.querySelector('.sl137n');(n||c.lastElementChild).insertAdjacentHTML('beforebegin',salHist140(id))}catch(e){console.warn('sal140h',e)}}}
 
 boot();
 
