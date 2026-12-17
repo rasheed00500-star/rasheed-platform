@@ -8978,6 +8978,11 @@ try{const st=document.createElement('style');st.id='st108';st.textContent=CSS108
 function dn133(n){n=+n;return n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً'}
 function cM133(n,o){n=+n;return n===1?'مهمة واحدة':n===2?(o?'مهمتين':'مهمتان'):n<=10?n+' مهام':n+' مهمة'}
 
+/* v134 · العدد والمعدود في كل ما يُعرض: «25 يوماً»، «5 أيام»، «17 مهمة» */
+function fx133(s){return s.replace(/(^|[^\d٫.\/])(\d+) يوم(?![\u0600-\u06FF])/g,(m,a,n)=>{n=+n;return n>=3&&n<=10?a+n+' أيام':n>=11?a+n+' يوماً':m}).replace(/(^|[^\d٫.\/])(\d+) مهام(?![\u0600-\u06FF])/g,(m,a,n)=>+n>=11?a+n+' مهمة':m)}
+function fxDom133(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const p=t.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const v=t.nodeValue;if(/\d (يوم|مهام)/.test(v)){const n=fx133(v);if(n!==v)t.nodeValue=n}}}
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)fxDom133(n);else if(n.nodeType===3&&/\d (يوم|مهام)/.test(n.nodeValue)){const v=fx133(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+
 boot();
 
 </script>
