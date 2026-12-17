@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="only light">
 <title>منصة رشيد</title>
-<meta name="theme-color" content="#17694A">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -475,7 +475,7 @@ button.rw{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 .aco .btn{margin-inline-start:auto}
 /* v9 */
 .tpl9{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
-.tpl9-list{padding:10px 12px;position:sticky;top:0;max-height:calc(100vh - 140px);overflow:auto}
+.tpl9-list{padding:10px 12px;position:sticky;top:0;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:auto}
 .tpl9-list .pm-h{margin:12px 6px 4px}
 .tpl9-it{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;border-radius:10px;padding:8px 10px;text-align:right;font-size:13.5px;color:var(--ink2)}
 .tpl9-it span{flex:1}.tpl9-it small{font-size:11px;color:var(--mute)}
@@ -585,7 +585,7 @@ input.cell10.m:focus{outline:0;background:#fff;border:1.5px solid var(--br);box-
 .ws11c .v7h .ci{background:var(--t);color:var(--c)}
 @media (max-width:640px){.who11 span{display:none}.who11{min-width:0}}
 /* ===================== v12 ===================== */
-.th12{display:grid;grid-template-columns:280px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;height:calc(100vh - 210px);min-height:520px}
+.th12{display:grid;grid-template-columns:280px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:520px}
 @container (max-width:760px){.th12{grid-template-columns:1fr;height:auto}.tl12{display:flex;overflow:auto;border-inline-start:0!important;border-bottom:1px solid var(--line)}.tl12 .it12{min-width:200px}}
 .tl12{border-inline-start:1px solid var(--line);overflow:auto;background:#FBFCFC}
 .it12{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid var(--line2);background:none;text-align:right;font:inherit;color:inherit;cursor:pointer}
@@ -1887,6 +1887,12 @@ body{color:#1B2420}
 .pres50row.on .sw50{background:var(--br,#17694A)}.pres50row.on .sw50:after{inset-inline-start:20px}
 
 </style>
+<style id="mn136">/* v136 · mobile-native: إحساس التطبيق على الجوال */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,[role="button"],[data-act],[data-go],label.btn,summary,select{touch-action:manipulation}
+button,[role="button"],.btn,.ib,label.btn,.pill[data-go]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:16px!important}}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -2214,7 +2220,7 @@ function newSvc(){if(!S.clients.length){toast('أضف عميلاً أولاً');
 function newClient(){modal(`<div class="mh"><b>عميل جديد</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><form data-form="newclient"><div class="mb"><div class="field"><label for="nc-n">اسم العميل / الشركة</label><input id="nc-n" class="inp" required></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><div class="field"><label for="nc-c">الشخص المسؤول لديهم</label><input id="nc-c" class="inp"></div><div class="field"><label for="nc-p">جواله</label><input id="nc-p" class="inp" inputmode="tel"></div><div class="field"><label for="nc-e">نحدّثه كل</label><select id="nc-e" class="inp"><option value="3">3 أيام</option><option value="5">5 أيام</option><option value="7" selected>أسبوع</option></select></div><div class="field"><label for="nc-o">المتابعة عند</label><select id="nc-o" class="inp"><option value="رشيد">رشيد</option><option value="خالد">خالد</option></select></div></div></div><div class="mf"><button class="btn pri" type="submit">${ic('plus',16)}إضافة</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
 function newProc(){modal(`<div class="mh"><b>ابدأ إجراء</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><form data-form="newproc"><div class="mb"><div class="field"><label for="np-t">الإجراء</label><select id="np-t" class="inp">${S.templates.map(t=>`<option value="${t.id}">${esc(t.title)} · ${t.steps.length} خطوات</option>`).join('')}</select></div><div class="field"><label for="np-w">على من / تفاصيل</label><input id="np-w" class="inp" placeholder="مثلاً: اسم الموظف"></div></div><div class="mf"><button class="btn pri" type="submit">${ic('plus',16)}ابدأ</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
 function transferModal(id){const t=S.tasks.find(x=>x.id==id);modal(`<div class="mh"><b>تحويل المهمة</b><button class="ib" style="margin-inline-start:auto" data-act="closeov" aria-label="إغلاق">${ic('x',18)}</button></div><form data-form="transfer:${id}"><div class="mb"><div class="mini">«${esc(t.title)}»</div>${Object.values(PEOPLE).filter(p=>p.k!==t.who).map((p,i)=>`<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer"><input type="radio" name="to" value="${p.k}" ${i===0?'checked':''}>${av(p.k)}<div><b style="font-size:13.5px">${p.name}</b><div class="mini">${p.role}</div></div></label>`).join('')}<div class="field"><label for="tr-m">رسالة مع التحويل</label><textarea id="tr-m" class="inp" rows="3" placeholder="ما المطلوب تحديداً؟"></textarea></div>${isFor(t.co)?`<div class="banner">${ic('shield',16,'var(--blu)')}<span>يطّلع خالد على هذه المهمة فقط، وليس على بقية فوريستا</span></div>`:''}</div><div class="mf"><button class="btn pri" type="submit">${ic('left',16)}حوّل</button><button class="btn" type="button" data-act="closeov">إلغاء</button></div></form>`)}
-function searchModal(){modal(`<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line2)">${ic('search',22,'var(--br)')}<input id="q" class="inp" style="border:0;font-size:18px;font-weight:600;height:36px" placeholder="رقم لوحة، اسم موظف، عميل، مهمة…" aria-label="بحث" autocomplete="off"><button class="tag" data-act="closeov" style="border:0">Esc</button></div><div id="qr" style="max-height:60vh;overflow-y:auto"><div class="empty">اكتب رقم لوحة أو اسم</div></div>`);setTimeout(()=>document.getElementById('q')?.focus(),30)}
+function searchModal(){modal(`<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line2)">${ic('search',22,'var(--br)')}<input id="q" class="inp" style="border:0;font-size:18px;font-weight:600;height:36px" placeholder="رقم لوحة، اسم موظف، عميل، مهمة…" aria-label="بحث" autocomplete="off" enterkeyhint="search"><button class="tag" data-act="closeov" style="border:0">Esc</button></div><div id="qr" style="max-height:60vh;overflow-y:auto"><div class="empty">اكتب رقم لوحة أو اسم</div></div>`);setTimeout(()=>document.getElementById('q')?.focus(),30)}
 function doSearch(q){q=q.trim();const box=document.getElementById('qr');if(!q){box.innerHTML='<div class="empty">اكتب رقم لوحة أو اسم</div>';return}const m=s=>String(s||'').includes(q);const Gs=[];
  if(S.me!=='k'){Gs.push(['السيارات',visVeh().filter(v=>m(v.n)||m(v.l)||m(v.m)||m(v.user)).map(v=>['car',`${v.l} ${v.n} · ${v.m}`,`المستخدم: ${v.user||'غير محدد'} · الفحص ${dstat(v.insp)[0]}`,'vehicles'])]);Gs.push(['الموظفين',visEmp().filter(e=>m(e.name)||m(e.job)||m(e.nat)).map(e=>['user',e.name,`${e.job} · الإقامة ${dstat(e.iq)[0]}`,`emp-${e.id}`])])}
  Gs.push(['المهام والإجراءات',S.tasks.filter(t=>canSeeTask(t)&&(m(t.title)||m(t.sub)||m(t.co))).map(t=>['check',t.title,`عند ${PEOPLE[t.who].name}${t.due?' · '+t.due:''}${t.done?' · منجزة':''}`,`${t.steps?'proc':'task'}-${t.id}`])]);
@@ -4126,7 +4132,7 @@ function table18(){const d=ui.d18;const X=expRows();const E=visEmp();const nats=
  const tabs=[['users','الموظفين',E.length,'emp'],['idc','الإقامات',E.filter(e=>!/سعود/.test(e.nat||'')).length,'iq'],['alert','قارب على الانتهاء',X.filter(r=>r.n<=W18k(r.k)).length,'soon'],['car','السيارات',visVeh().length,'veh']];
  const stO=d.tab==='veh'?[['','الكل'],['exp','بها عنصر منتهي'],['ok','سليمة']]:[['','الكل'],['exp','منتهية'],['soon','قريبة الانتهاء'],...(d.tab==='soon'?[]:[['ok','سارية']])];
  return `<div class="cd18" id="tb18"><div class="tb18" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t[3]===d.tab}" class="${t[3]===d.tab?'on':''}" data-act="tab18:${t[3]}">${ic(t[0],17)}${t[1]}<span class="c">${t[2]}</span></button>`).join('')}</div>
- <div class="fl18"><label class="sr">${ic('search',16)}<input id="q18" value="${esc(d.q||'')}" placeholder="${d.tab==='veh'?'ابحث برقم اللوحة أو الموديل أو المستخدم…':'ابحث بالاسم أو رقم الإقامة…'}" autocomplete="off"></label>
+ <div class="fl18"><label class="sr">${ic('search',16)}<input id="q18" enterkeyhint="search" value="${esc(d.q||'')}" placeholder="${d.tab==='veh'?'ابحث برقم اللوحة أو الموديل أو المستخدم…':'ابحث بالاسم أو رقم الإقامة…'}" autocomplete="off"></label>
  <label class="sel">الحالة<select id="st18">${stO.map(o=>`<option value="${o[0]}" ${d.st===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
  ${d.tab==='emp'||d.tab==='iq'?`<label class="sel">الجنسية<select id="nat18"><option value="">الكل</option>${nats.map(n=>`<option ${d.nat===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
  ${btn('كل التفاصيل','left','sm',d.tab==='veh'?'go:vehicles':d.tab==='soon'?'kx16:soon':'go:employees')}</div><div id="tbd18">${tbody18()}</div></div>`}
@@ -7902,7 +7908,7 @@ PAGES.codocs=()=>{if(!coCan30())return noAccess();const ed=S.me!=='k'||grants8('
  const chip=(k,t,n)=>`<button class="ch87 ${f===k?'on':''}" data-act="co87f:${k}">${t} · ${n}</button>`;
  return `<div class="ph"><div><h1>وثائق الشركة</h1><p>${esc(coInfo44().full)} · مرتّبة حسب النوع · اضغط السهم لعرض تفاصيل أي وثيقة · التي تنتهي خلال 35 يوماً تظهر في «الانتهاءات»</p></div>${ed?`<div class="acts"><button class="btn pri" data-act="co30e:0">${ic('plus',16,'#fff')}وثيقة جديدة</button></div>`:''}</div>
  ${L.length?`<div class="od87"><div class="sum87"><div><b>${L.length}</b><small>وثيقة مسجلة</small></div><div><b style="color:#0F7C86">${nOk}</b><small>سارية</small></div><div><b style="color:#B4690E">${nSoon}</b><small>تنتهي خلال 35 يوماً</small></div><div>${nExp?`<b style="color:#C23B32">${nExp}</b><small>منتهية</small>`:`<b style="color:#C23B32" id="co87nf">…</b><small>بلا ملف مرفوع</small>`}</div></div>
- <div class="bar87">${chip('all','الكل',L.length)}${cnt('A')?chip('A','الهوية النظامية',cnt('A')):''}${cnt('B')?chip('B','التراخيص والعلامات',cnt('B')):''}${cnt('C')?chip('C','العقارات والإيجار',cnt('C')):''}<label class="sr87">${ic('search',14)}<input id="co87q" placeholder="ابحث باسم الوثيقة أو رقمها…" value="${esc(ui.coq87||'')}" autocomplete="off"></label></div>
+ <div class="bar87">${chip('all','الكل',L.length)}${cnt('A')?chip('A','الهوية النظامية',cnt('A')):''}${cnt('B')?chip('B','التراخيص والعلامات',cnt('B')):''}${cnt('C')?chip('C','العقارات والإيجار',cnt('C')):''}<label class="sr87">${ic('search',14)}<input id="co87q" enterkeyhint="search" placeholder="ابحث باسم الوثيقة أو رقمها…" value="${esc(ui.coq87||'')}" autocomplete="off"></label></div>
  ${sec('A')}${sec('B')}${sec('C')}<div class="empty" id="co87e" hidden style="padding:24px">لا توجد وثيقة بهذا البحث</div></div>`:`<section class="card"><div class="empty" style="padding:30px">لا توجد وثائق · أضف السجل التجاري والغرفة التجارية وغيرها</div></section>`}`};
 const q87=()=>{const q=String(ui.coq87||'').trim().toLowerCase();let any=0;document.querySelectorAll('.sc87').forEach(s=>{let v=0;s.querySelectorAll('.rw87[data-q87]').forEach(r=>{const ok=!q||r.dataset.q87.includes(q);r.hidden=!ok;const nx=r.nextElementSibling;if(nx&&nx.classList.contains('ex87'))nx.hidden=!ok;if(ok)v++});s.hidden=!v;any+=v});const e=document.getElementById('co87e');if(e)e.hidden=!!any};
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='co87q'){ui.coq87=e.target.value;q87()}});
@@ -8955,7 +8961,7 @@ const CSS108=`
 .t108{position:relative}.t108>button.on{border-bottom-color:transparent!important}
 .in108{position:absolute;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--br);pointer-events:none;display:block}
 /* صفحة الدخول */
-.lg108{flex:1;display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;width:100%;background:#F7F6F3}
+.lg108{flex:1;display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;min-height:100svh;width:100%;background:#F7F6F3}
 .lgb{background:#fff;border-inline-start:1px solid #E7E5E0;padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
 .lgm{display:flex;align-items:center;gap:12px}.lgm .m{width:46px;height:46px;border-radius:13px;background:var(--br);display:grid;place-items:center;flex:none}
 .lgm b{font-size:18px;display:block}.lgm small{font-size:13px;color:#7A8781}
@@ -8982,6 +8988,12 @@ function cM133(n,o){n=+n;return n===1?'مهمة واحدة':n===2?(o?'مهمتي
 function fx133(s){return s.replace(/(^|[^\d٫.\/])(\d+) يوم(?![\u0600-\u06FF])/g,(m,a,n)=>{n=+n;return n>=3&&n<=10?a+n+' أيام':n>=11?a+n+' يوماً':m}).replace(/(^|[^\d٫.\/])(\d+) مهام(?![\u0600-\u06FF])/g,(m,a,n)=>+n>=11?a+n+' مهمة':m)}
 function fxDom133(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const p=t.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const v=t.nodeValue;if(/\d (يوم|مهام)/.test(v)){const n=fx133(v);if(n!==v)t.nodeValue=n}}}
 try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)fxDom133(n);else if(n.nodeType===3&&/\d (يوم|مهام)/.test(n.nodeValue)){const v=fx133(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+
+/* v136 · لمس الجوال: تأثير المرور (hover) لا يعلق بعد اللمس — يُقصر على الفأرة فقط */
+const HV136=new WeakSet();
+function hv136(sh){if(!sh||HV136.has(sh))return;let L;try{L=sh.cssRules}catch(e){return}HV136.add(sh);const walk=(par,rules)=>{for(let i=rules.length-1;i>=0;i--){const r=rules[i];if(r.cssRules&&r.type!==1){walk(r,r.cssRules);continue}if(r.type===1&&/:hover/.test(r.selectorText||'')){const t=r.cssText;try{par.deleteRule(i);par.insertRule('@media (hover:hover) and (pointer:fine){'+t+'}',i)}catch(e){}}}};walk(sh,L)}
+function hvAll136(){for(const sh of document.styleSheets)hv136(sh)}
+try{if(matchMedia('(hover:none),(pointer:coarse)').matches){hvAll136();new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeName==='STYLE'||n.nodeName==='LINK'||(n.querySelector&&n.querySelector('style')))setTimeout(hvAll136,0)}).observe(document.documentElement,{childList:true,subtree:true})}}catch(e){}
 
 boot();
 
