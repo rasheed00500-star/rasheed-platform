@@ -8868,6 +8868,113 @@ async function boot(reload){
     if(reload)toast('تحدّثت البيانات');
   }catch(e){console.error(e);splash('تعذّر تحميل البيانات: '+esc(e.message),`<button class="btn pri" onclick="location.reload()" style="margin-top:6px">حاول مرة أخرى</button>`)}
 }
+/* ===================== v108 · تصميم: لوحة التحكم (ترتيب وأولويات) · إحساس الضغط والحركة · صفحة الدخول · تصحيحات «الخطوة» و«متبقي 0 أيام» ===================== */
+/* --- v107: قوائم الإجراءات في صفحة الموظف وغيرها: الحالة فقط --- */
+function pr107(){try{if(view.route==='proc')return;const m=document.getElementById('main');if(!m)return;
+ m.querySelectorAll('button.li[data-go^="proc-"]').forEach(b=>{if(b.dataset.pr107)return;const p=S.procs.find(x=>'proc-'+x.id===b.dataset.go);if(!p)return;b.dataset.pr107='1';
+  const fin=p.done>=p.steps.length;const st=fin?'<span class="pill t-ok">مكتمل</span>':(p.done>0?'<span class="pill t-info">قيد التنفيذ</span>':'<span class="pill t-gray">لم يتم أي إجراء</span>');
+  b.querySelectorAll('.mini').forEach(x=>{const t=x.textContent.trim();if(/^\d+ من \d+$/.test(t)){x.outerHTML=st;return}
+   const k=t.match(/^الخطوة الحالية: .* · عند (.+)$/);if(k)x.textContent='عند '+k[1];else if(/^الخطوة الحالية:/.test(t))x.remove()});
+  b.querySelectorAll('div').forEach(d=>{const is=d.querySelectorAll(':scope>i');if(is.length&&is.length===d.children.length&&d.children.length>=1&&(d.style.display==='flex'||d.classList.contains('bar')))(d.parentElement&&d.parentElement.children.length===1?d.parentElement:d).remove()});
+  b.querySelectorAll('.bar').forEach(d=>d.remove())})}catch(e){}}
+
+/* --- «خطوة إجراء: اسم الخطوة» في العاجل وأهم 5 ← حالة الإجراء فقط --- */
+const pst108=p=>!p?'':p.done>=p.steps.length?'مكتمل':p.done>0?'الإجراء قيد التنفيذ':'لم يتم أي إجراء';
+const procOf108=go=>{const m=String(go||'').match(/^proc-(\d+)/);return m?S.procs.find(x=>String(x.id)===m[1]):null};
+function stx108(s,p){if(!s)return s;const st=pst108(p)||'إجراء';return String(s).replace(/خطوة إجراء: [^·]+/g,st+' ').replace(/خطوة إجراء · الخطوة \d+ من \d+/g,st).replace(/الخطوة \d+ من \d+: [^·]+/g,st+' ').replace(/ +·/g,' ·').replace(/ {2,}/g,' ')}
+try{const o=urg82;urg82=function(){const R=o.apply(this,arguments);try{R.forEach(r=>{if(/خطوة|الخطوة \d+ من/.test(r.s||''))r.s=stx108(r.s,procOf108(r.go))})}catch(e){}return R}}catch(e){}
+function st108dom(root){try{if(!root||view.route==='proc')return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];while(tw.nextNode())L.push(tw.currentNode);
+ for(const n of L){const v=n.nodeValue;if(!/خطوة إجراء|الخطوة \d+ من \d+:/.test(v))continue;const el=n.parentElement&&n.parentElement.closest('[data-go^="proc-"]');const r=stx108(v,el?procOf108(el.dataset.go):null);if(r!==v)n.nodeValue=r}}catch(e){}}
+
+/* --- «متبقي 0 أيام» ← «ينتهي اليوم» --- */
+try{ctrCard106=function(){const L=ctr106();if(!L.length)return '';const ex=L.filter(x=>x.n<0).length,so=L.length-ex;
+ return `<section class="card c106"><div class="c106h">${ic('file',18)}<b>${ex?'عقود انتهت بدون قرار':'عقود تنتهي قريباً بدون قرار'}</b><span>${[ex?ex+' منتهية':'',so?so+' قريبة':''].filter(Boolean).join(' · ')}</span></div>
+ ${L.map(x=>ctrRow108(x)).join('')}
+ <div class="m106n">«تجديد» يبدأ إجراء تجديد العقد في قوى مباشرة · «عدم تجديد» يبدأ إجراء إنهاء الخدمة والمخالصة · تبقى البطاقة حتى يُتخذ القرار</div></section>`}}catch(e){}
+function ctrRow108(x){const lbl=x.n<0?pill('منتهي','exp',0):x.n===0?pill('ينتهي اليوم','soon',0):pill('متبقي '+(typeof dN100==='function'?dN100(x.n):x.n+' يوم'),'soon',0);
+ return `<div class="c106r"><button class="lnk" data-go="emp-${x.r.id}" style="background:none;border:0;padding:0;text-align:right;flex:1;min-width:0"><b>${esc(x.r.Title)}</b><small>عقد قوى · ${x.n<0?'انتهى '+x.ce+'م · منذ '+dy79(-x.n):x.n===0?'ينتهي اليوم':'ينتهي '+x.ce+'م'}</small></button>${lbl}<div class="m106b">${btn('تجديد','tick','sm pri',`c106y:${x.rid}`)}${btn('عدم تجديد','x','sm c106no',`c106n:${x.rid}`)}</div></div>`}
+
+/* --- لوحة التحكم: «يحتاج قرارك اليوم» في الأعلى · الأرقام شريط واحد · بدون لافتة الترحيب --- */
+function hdDate108(){try{const g=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(TODAY);const h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(TODAY).replace(/\s*هـ$/,'');return `${g}م · ${h}هـ`}catch(e){return ''}}
+function dash108(){try{if(view.route!=='dash')return;const m=document.getElementById('main');if(!m||m.querySelector('#d108w'))return;
+ const C=ctr106(),M=mon106();const n=C.length+M.length;const old=m.querySelector('#c106w');if(old)old.remove();
+ const sec=(t,k,h)=>`<div class="d108s"><span>${t}</span><b>${k}</b></div>${h}`;
+ const mon=M.slice(0,3).map(x=>`<div class="c106r"><button class="lnk" data-go="proc-${x.t.id}" style="background:none;border:0;padding:0;text-align:right;flex:1;min-width:0"><b>${esc(x.t.Title)}</b><small>عند ${esc(x.t.AssignedTo||'')}</small></button><div class="m106b">${btn('تمّت','tick','sm pri',`m106d:${x.t.id}`)}${btn('تُنقل ل'+MN106[TODAY.getMonth()],'repeat','sm',`m106m:${x.t.id}`)}</div></div>`).join('')+(M.length>3?`<button class="d108more" data-go="tasks">+ ${M.length-3===1?'مهمة أخرى':M.length-3===2?'مهمتان أخريان':(M.length-3)+' مهام أخرى'} في «مهامي»</button>`:'');
+ const w=document.createElement('div');w.id='d108w';
+ w.innerHTML=`<div class="hd108"><div><h2>${n?'يحتاج قرارك اليوم · '+n:'لا يوجد ما يحتاج قرارك اليوم'}</h2><p>${hdDate108()}</p></div><button class="btn sm" data-go="dashfull">${ic('chart',15)}اللوحة التفصيلية</button></div>
+ ${n?`<section class="card d108c">${C.length?sec('عقود بدون قرار',C.length,C.map(ctrRow108).join('')):''}${M.length?sec('مهام '+[...new Set(M.map(x=>ymLbl106(x.per)))].join(' و')+' لم تُقفل',M.length,mon):''}</section>`:''}`;
+ const a=m.querySelector(':scope>.tb18');if(a)a.after(w);else m.prepend(w);
+ const b=m.querySelector(':scope>.ban36');if(b)b.remove()}catch(e){console.warn('d108',e)}}
+
+/* --- التبويبات: الخط تحت التبويب ينزلق للتبويب الجديد --- */
+let TB108=null;
+function tb108(){try{const t=document.querySelector('#main>.tb18');if(!t)return;const on=t.querySelector('button.on');if(!on)return;t.classList.add('t108');let bar=t.querySelector(':scope>.in108');if(!bar){bar=document.createElement('i');bar.className='in108';t.appendChild(bar)}
+ const sig=[...t.querySelectorAll('button')].map(b=>b.dataset.go||b.textContent.trim().slice(0,12)).join('|');const nw={l:on.offsetLeft,w:on.offsetWidth};
+ const red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(TB108&&TB108.sig===sig&&(TB108.l!==nw.l)&&!red){bar.style.transition='none';bar.style.left=TB108.l+'px';bar.style.width=TB108.w+'px';void bar.offsetWidth;bar.style.transition='';requestAnimationFrame(()=>{bar.style.left=nw.l+'px';bar.style.width=nw.w+'px'})}
+ else{bar.style.left=nw.l+'px';bar.style.width=nw.w+'px'}TB108={sig,l:nw.l,w:nw.w}}catch(e){}}
+
+/* --- صفحة الدخول --- */
+try{const o=splash;splash=function(msg,btnHtml){if(msg==='سجّل دخولك بحساب الشركة'){const a=document.getElementById('app');if(a){a.innerHTML=login108();return}}return o.apply(this,arguments)}}catch(e){}
+function login108(){const ck=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--br)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`;
+ return `<div class="lg108"><section class="lgb"><div class="lgm"><span class="m">${ic('layers',22,'#fff')}</span><div><b>منصة رشيد</b><small>الموارد البشرية والخدمات</small></div></div>
+ <h1>كل موظف وكل وثيقة<br><span>تحت نظرك قبل أن تنتهي.</span></h1>
+ <p>منصة فريق العمل لمتابعة الموظفين والإقامات والعقود والسيارات للشركات التي تخدمونها.</p>
+ <ul><li>${ck}تنبيه قبل 35 يوماً من انتهاء أي وثيقة، ويبقى حتى تتجدد فعلاً</li><li>${ck}إجراءات قوى ومقيم وتم خطوة بخطوة، ولكل خطوة مسؤول</li><li>${ck}تقارير جاهزة للإدارة بضغطة واحدة</li></ul></section>
+ <section class="lgs"><div class="lgf"><h2>تسجيل الدخول</h2><p>استخدم حساب الشركة في مايكروسوفت · الدخول لفريق العمل فقط</p>
+ <button class="btn pri lgbtn" id="login"><i class="msq"><b style="background:#F25022"></b><b style="background:#7FBA00"></b><b style="background:#00A4EF"></b><b style="background:#FFB900"></b></i>الدخول بحساب مايكروسوفت</button>
+ <div class="lgh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--br)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>إذا طُلب منك تأكيد بالبصمة أو الرمز، فأكّده من جهازك</div></div></section></div>`}
+
+const CSS108=`
+/* لوحة التحكم */
+.hd108{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.hd108 h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--ink,#1B2420)}.hd108 p{margin:3px 0 0;font-size:13px;color:#7A8781}
+.d108c{margin-bottom:16px;overflow:hidden}
+.d108s{display:flex;align-items:center;gap:8px;padding:9px 18px;background:#FAFAF8;border-bottom:1px solid #F0F3F1;font-size:12.5px;font-weight:600;color:#6B746F}
+.d108s b{color:var(--ink,#1B2420);font-weight:700}
+.d108c .c106r:last-child{border-bottom:0}
+.d108more{display:block;width:100%;background:none;border:0;border-bottom:1px solid #F0F3F1;padding:10px;font:inherit;font-size:13px;font-weight:600;color:var(--br);cursor:pointer}
+.d108more:hover{background:#FAFAF8}
+#main>.k36{display:flex!important;flex-wrap:wrap;gap:0!important;background:#fff;border:1px solid #E7EAE8;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(20,32,26,.04)}
+#main>.k36>.kc36{flex:1 1 160px;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;border-inline-start:1px solid #EEF0EE!important;min-height:0!important;padding:14px 18px!important}
+#main>.k36>.kc36:first-child{border-inline-start:0!important}
+#main>.k36>.kc36:hover{background:#FAFAF8!important}
+#main>.k36 .ii,#main>.k36 .rg36{display:none!important}
+#main>.k36 .tx b{font-size:26px!important}
+/* الضغط والحركة */
+@media (prefers-reduced-motion:no-preference){
+ .btn,.ib,button.kc36,.tb18 button,.d108more{transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease,color 150ms ease}
+ .btn:active,.ib:active{transform:scale(.97)}
+ button.kc36:active{transform:scale(.985)}
+ .pop106{animation:pop108 180ms cubic-bezier(.23,1,.32,1);transform-origin:top left}
+ .toast{animation:toast108 240ms cubic-bezier(.23,1,.32,1)}
+ .in108{transition:left 220ms cubic-bezier(.23,1,.32,1),width 220ms cubic-bezier(.23,1,.32,1)}
+}
+@keyframes pop108{from{opacity:0;transform:scale(.95)}}
+@keyframes toast108{from{opacity:0;transform:translate(-50%,14px);filter:blur(2px)}}
+.t108{position:relative}.t108>button.on{border-bottom-color:transparent!important}
+.in108{position:absolute;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--br);pointer-events:none;display:block}
+/* صفحة الدخول */
+.lg108{flex:1;display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;width:100%;background:#F7F6F3}
+.lgb{background:#fff;border-inline-start:1px solid #E7E5E0;padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.lgm{display:flex;align-items:center;gap:12px}.lgm .m{width:46px;height:46px;border-radius:13px;background:var(--br);display:grid;place-items:center;flex:none}
+.lgm b{font-size:18px;display:block}.lgm small{font-size:13px;color:#7A8781}
+.lgb h1{margin:8px 0 0;font-size:clamp(28px,3.2vw,42px);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}.lgb h1 span{color:var(--br)}
+.lgb p{margin:0;font-size:16.5px;line-height:1.85;color:#5A615D;max-width:52ch}
+.lgb ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lgb li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#2F3532}.lgb li svg{flex:none;margin-top:4px}
+.lgs{display:flex;align-items:center;justify-content:center;padding:32px}
+.lgf{width:min(400px,100%);display:flex;flex-direction:column;gap:16px}
+.lgf h2{margin:0;font-size:26px}.lgf p{margin:0;font-size:14.5px;color:#7A8781;line-height:1.8}
+.lgbtn{height:52px!important;justify-content:center;font-size:16px!important;border-radius:12px!important;gap:10px}
+.msq{display:grid;grid-template-columns:9px 9px;gap:2px;font-style:normal}.msq b{display:block;width:9px;height:9px}
+.lgh{display:flex;gap:8px;align-items:center;font-size:13px;color:#6B726E;background:#fff;border:1px solid #E7E5E0;border-radius:12px;padding:12px 14px}
+@media (max-width:820px){.lg108{grid-template-columns:1fr;min-height:auto}.lgb{border:0;border-bottom:1px solid #E7E5E0;padding:28px 20px;gap:16px}.lgb ul{display:none}.lgs{padding:28px 20px}}
+`;
+try{const st=document.createElement('style');st.id='st108';st.textContent=CSS108;document.head.appendChild(st)}catch(e){}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{pr107();dash108();st108dom(document.getElementById('main'));tb108()}catch(e){}return r}}
+
+
 boot();
 
 </script>
