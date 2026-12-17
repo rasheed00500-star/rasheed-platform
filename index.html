@@ -1955,7 +1955,7 @@ const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${S
 const days=s=>s?Math.round((D(s)-TODAY)/864e5):null;
 /* v58 · نافذة «قريب الانتهاء»: الإقامات والجوازات 35 يوماً · بقية الوثائق 60 يوماً */
 const SOON56={iq:35,wp:35,pp:35,op:35,dc:35};const win56=k=>SOON56[k]||35;
-const dstat=(s,k)=>{if(!s)return['—','gray'];const n=days(s);return n<0?['منتهي','exp']:n<=win56(k)?[`متبقي ${n} يوم`,'soon']:['ساري','ok']};
+const dstat=(s,k)=>{if(!s)return['—','gray'];const n=days(s);return n<0?['منتهي','exp']:n<=win56(k)?[n===0?'ينتهي اليوم':`متبقي ${dn133(n)}`,'soon']:['ساري','ok']};
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MONN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const todayLong=()=>`${DAYN[TODAY.getDay()]} ${TODAY.getDate()} ${MONN[TODAY.getMonth()]} ${TODAY.getFullYear()}`;
 
@@ -9005,9 +9005,9 @@ function dn133(n){n=+n;return n===1?'يوم واحد':n===2?'يومان':n<=10?n
 function cM133(n,o){n=+n;return n===1?'مهمة واحدة':n===2?(o?'مهمتين':'مهمتان'):n<=10?n+' مهام':n+' مهمة'}
 
 /* v134 · العدد والمعدود في كل ما يُعرض: «25 يوماً»، «5 أيام»، «17 مهمة» */
-function fx133(s){return s.replace(/(^|[^\d٫.\/])(\d+) يوم(?![\u0600-\u06FF])/g,(m,a,n)=>{n=+n;return n>=3&&n<=10?a+n+' أيام':n>=11?a+n+' يوماً':m}).replace(/(^|[^\d٫.\/])(\d+) مهام(?![\u0600-\u06FF])/g,(m,a,n)=>+n>=11?a+n+' مهمة':m)}
-function fxDom133(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const p=t.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const v=t.nodeValue;if(/\d (يوم|مهام)/.test(v)){const n=fx133(v);if(n!==v)t.nodeValue=n}}}
-try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)fxDom133(n);else if(n.nodeType===3&&/\d (يوم|مهام)/.test(n.nodeValue)){const v=fx133(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+function fx133(s){return s.replace(/متبقي 0 (?:يوم|أيام|يوماً)(?![\u0600-\u06FF])/g,'ينتهي اليوم').replace(/(^|[^\d٫.\/])(\d+) يوم(?![\u0600-\u06FF])/g,(m,a,n)=>{n=+n;return n>=3&&n<=10?a+n+' أيام':n>=11?a+n+' يوماً':m}).replace(/(^|[^\d٫.\/])(\d+) مهام(?![\u0600-\u06FF])/g,(m,a,n)=>+n>=11?a+n+' مهمة':m)}
+function fxDom133(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const p=t.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const v=t.nodeValue;if(/\d (يوم|أيام|مهام)/.test(v)){const n=fx133(v);if(n!==v)t.nodeValue=n}}}
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)fxDom133(n);else if(n.nodeType===3&&/\d (يوم|أيام|مهام)/.test(n.nodeValue)){const v=fx133(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 
 /* v136 · لمس الجوال: تأثير المرور (hover) لا يعلق بعد اللمس — يُقصر على الفأرة فقط */
 const HV136=new WeakSet();
