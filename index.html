@@ -1898,7 +1898,7 @@ button,[role="button"],.btn,.ib,label.btn,.pill[data-go]{-webkit-user-select:non
 .sl137g>div{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}
 .sl137g small,.sl137e small{display:block;font-size:12px;color:var(--mute)}
 .sl137g b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.sl137g .tot{background:var(--brT,#F3ECE4);border-color:transparent}.sl137g .tot b{color:var(--br);font-weight:700}
+.sl137g .tot{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;background:var(--brT,#F3ECE4);border-color:transparent}.sl137g .tot b{color:var(--br);font-weight:700}
 .sl137s{padding:0 20px 12px;font-size:13px;color:var(--ink2,#4B524E)}.sl137s span{display:inline-flex;align-items:center;gap:6px}
 .sl137e{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 14px}
 .sl137e>div{border-radius:12px;padding:10px 12px;background:var(--bg)}
@@ -9034,7 +9034,7 @@ function emp137(){if(view.route!=='emp'||!['r','s'].includes(S.me))return;const 
  `<div class="sl137g">${it('الأساسي',sar137(P.b))}${it('السكن',P.h?sar137(P.h):'—')}${it('النقل',P.t?sar137(P.t):'—')}${P.o?it('بدلات أخرى',sar137(P.o)):''}${it('الإجمالي الشهري',sar137(P.tot),'tot')}</div>
  <div class="sl137s"><span>${ic('clock',15)}مدة الخدمة: <b>${P.svc?P.svc.txt:'—'}</b>${P.join?` · منذ ${P.join}م`:''}</span></div>
  <div class="sl137e"><div><small>نهاية الخدمة إذا انتهى العقد أو أنهته الشركة</small><b>${sar137(P.full)}</b></div><div><small>نهاية الخدمة إذا استقال</small><b>${P.res>0?sar137(P.res):'لا يستحق'}</b>${P.res>0?'':'<i>أقل من سنتين خدمة</i>'}</div></div>
- <div class="sl137c"><span>تكلفته الشهرية على الشركة</span><b>${sar137(P.cost)}</b><small>الإجمالي + حصة الشركة في التأمينات ${sar137(P.gosi)} (${e.saudi?'11.75%':'2%'})</small></div>
+ <div class="sl137c"><span>تكلفته الشهرية على الشركة</span><b>${sar137(P.cost)}</b><small>الإجمالي + حصة الشركة في التأمينات ${sar137(P.gosi)} (<bdi dir="ltr">${e.saudi?'11.75%':'2%'}</bdi>)</small></div>
  <div class="sl137n">تقديري حسب نظام العمل (المادتان 84 و85) على آخر أجر شامل البدلات · التأمينات على الأساسي + السكن</div>`;
  bc.insertAdjacentHTML('afterend',`<section class="card" id="sl137" style="display:flex;flex-direction:column;overflow:hidden"><div class="ch"><h3>الراتب ونهاية الخدمة</h3></div>${body}</section>`)}
 
@@ -9055,7 +9055,7 @@ PAGES.workforce=()=>{if(!['r','s'].includes(S.me))return noAccess();const W=wf13
   <div><small>التكلفة الشهرية مع التأمينات</small><b class="m">${sar137(W.cost)}</b></div>
   <div><small>نهاية الخدمة المتراكمة حتى اليوم</small><b class="m">${sar137(W.eos)}</b></div>
  </div>
- <div class="wf137b"><div class="bar"><i style="width:${W.pct}%"></i></div><div class="lg"><span><i class="s"></i>سعوديون ${W.sa} (${pc}%)${W.sa?` · ذكور ${saM} · إناث ${saF}`:''}</span><span><i></i>غير سعوديين ${W.ns}</span></div></div>
+ <div class="wf137b"><div class="bar"><i style="width:${W.pct}%"></i></div><div class="lg"><span><i class="s"></i>سعوديون ${W.sa} (<bdi dir="ltr">${pc}%</bdi>)${W.sa?` · ذكور ${saM} · إناث ${saF}`:''}</span><span><i></i>غير سعوديين ${W.ns}</span></div></div>
  <div class="wf137r"><div class="tbl"><table><thead><tr><th>الجنسية</th><th>العدد</th><th>النسبة</th><th>الرواتب الشهرية</th></tr></thead><tbody>${NR.map(([k,v])=>`<tr><td><b style="font-weight:600">${esc(k)}</b></td><td>${v.n}</td><td>${(v.n/W.n*100).toFixed(1).replace(/\.0$/,'')}%</td><td>${sar137(v.pay)}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="m106n">النطاق في نطاقات يُحسب في منصة قوى حسب نشاط المنشأة وحجمها، وهذه النسبة للمتابعة الداخلية · التأمينات تقديرية: 11.75% للسعودي و2% لغير السعودي على الأساسي + السكن (حتى 45,000)، وقد تزيد قليلاً للسعوديين المشمولين بنظام التأمينات الجديد · نهاية الخدمة حسب المادة 84 على الأجر الشامل${W.miss?` · ${W.miss} بدون راتب مسجّل`:''}</div></section>
  <section class="card" style="overflow:hidden"><div class="ch"><h3>تكلفة كل موظف</h3><span class="s">الأعلى تكلفة أولاً</span></div><div class="tbl"><table><thead><tr><th>الموظف</th><th>الإجمالي الشهري</th><th>التأمينات (الشركة)</th><th>التكلفة الشهرية</th><th>مدة الخدمة</th><th>نهاية الخدمة المتراكمة</th></tr></thead><tbody>
@@ -9071,7 +9071,7 @@ setTimeout(()=>{try{ins137(FOR64)}catch(e){}},0);
 function mrW137(M){const W=wf137();const inM=s=>{if(!s)return false;const d=new Date(String(s).slice(0,10)+'T12:00:00');return d>=M.a&&d<=M.b};const nj=W.L.filter(x=>inM(((RAW.Employees||[]).find(r=>r.id==x.e.id)||{}).JoinDate));return{...W,nj}}
 {const o=mrHtml10;mrHtml10=function(M,notes){let h=o(M,notes);try{const W=mrW137(M);const pc=W.pct.toFixed(1).replace(/\.0$/,'');
  const sec=`<h4>الموظفون والرواتب</h4><div class="mr10k"><div><b>${W.n}</b><span>موظف على رأس العمل</span></div><div><b>${pc}%</b><span>نسبة السعودة (${W.sa} سعودي)</span></div><div><b>${Math.round(W.pay).toLocaleString('en-US')}</b><span>الرواتب الشهرية (ريال)</span></div><div><b>${Math.round(W.cost).toLocaleString('en-US')}</b><span>التكلفة مع التأمينات (ريال)</span></div><div><b>${W.nj.length}</b><span>انضموا خلال الشهر</span></div></div>${W.nj.length?`<p class="mr10p">انضموا: ${W.nj.map(x=>esc(x.e.name)).join('، ')}</p>`:''}`;
- const k='<h4>الوثائق التي جُدّدت';const i=h.indexOf(k);h=i>=0?h.slice(0,i)+sec+'  '+h.slice(i):h+sec}catch(e){console.warn('mr137',e)}return h}}
+ const i0=h.indexOf('<p class="mr10p">');const i=i0>=0?h.indexOf('</p>',i0)+4:-1;h=i>3?h.slice(0,i)+sec+h.slice(i):h+sec}catch(e){console.warn('mr137',e)}return h}}
 {const o=mrText10;mrText10=function(M,notes){let t=o(M,notes);try{const W=mrW137(M);const pc=W.pct.toFixed(1).replace(/\.0$/,'');const add=[`• الموظفون على رأس العمل: ${W.n} · نسبة السعودة ${pc}%`,`• الرواتب الشهرية: ${sar137(W.pay)} · التكلفة مع التأمينات: ${sar137(W.cost)}`];if(W.nj.length)add.push(`• انضموا خلال الشهر: ${W.nj.map(x=>x.e.name).join('، ')}`);const L=t.split('\n');const j=L.findIndex(x=>x.startsWith('• بيانات ناقصة'));L.splice(j>=0?j+1:3,0,...add);t=L.join('\n')}catch(e){}return t}}
 
 {const o=render;render=function(){o.apply(this,arguments);try{emp137()}catch(e){console.warn('emp137',e)}}}
