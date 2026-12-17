@@ -1893,6 +1893,26 @@ button,a,[role="button"],[data-act],[data-go],label.btn,summary,select{touch-act
 button,[role="button"],.btn,.ib,label.btn,.pill[data-go]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (pointer:coarse){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:16px!important}}
 </style>
+<style id="sl137css">/* v137 · الراتب ونهاية الخدمة + السعودة والتكلفة */
+.sl137g{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;padding:4px 20px 14px}
+.sl137g>div{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}
+.sl137g small,.sl137e small{display:block;font-size:12px;color:var(--mute)}
+.sl137g b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.sl137g .tot{background:var(--brT,#F3ECE4);border-color:transparent}.sl137g .tot b{color:var(--br);font-weight:700}
+.sl137s{padding:0 20px 12px;font-size:13px;color:var(--ink2,#4B524E)}.sl137s span{display:inline-flex;align-items:center;gap:6px}
+.sl137e{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 14px}
+.sl137e>div{border-radius:12px;padding:10px 12px;background:var(--bg)}
+.sl137e b{display:block;font-size:17px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.sl137e i{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.sl137c{margin:0 20px 12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sl137c span{font-size:13px;color:var(--mute)}.sl137c b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.sl137c small{flex-basis:100%;font-size:12px;color:var(--mute)}
+.sl137n{font-size:11.5px;color:var(--mute);padding:0 20px 16px;line-height:1.7}
+@media (max-width:520px){.sl137e{grid-template-columns:1fr}}
+.wf137 .g106k b.m{font-size:18px;font-variant-numeric:tabular-nums}
+.wf137b{padding:2px 18px 14px}.wf137b .bar{height:12px;border-radius:99px;background:#E7E3DC;overflow:hidden}.wf137b .bar i{display:block;height:100%;background:var(--br);border-radius:99px}
+.wf137b .lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--ink2,#4B524E)}.wf137b .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#E7E3DC;margin-inline-end:6px;vertical-align:-1px}.wf137b .lg i.s{background:var(--br)}
+.wf137r{padding:0 18px 6px}.wf137r .tbl{border:1px solid var(--line);border-radius:12px}
+tr.wf137t td{background:var(--bg)}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -3354,7 +3374,7 @@ function mrHtml10(M,notes){const T=(h,rows,cols)=>rows.length?`<table class="mr1
  <h4>الإجراءات المنجزة</h4>${T(['الإجراء','تاريخ الإنجاز'],M.pd.map(r=>[r.t,r.on]))}
  <h4>ينتهي الشهر القادم (${M.nlabel})</h4>${T(['النوع','الاسم','تاريخ الانتهاء'],M.nxt.map(r=>[expLbl(r.k),r.owner,r.date]))}
  <h4>منتهي ويحتاج متابعة</h4>${T(['النوع','الاسم','تاريخ الانتهاء','منتهي من'],M.exp.slice(0,25).map(r=>[expLbl(r.k),r.owner,r.date,dy79(-r.n)]))}${M.exp.length>25?`<div class="mr10e">و${M.exp.length-25} بند آخر</div>`:''}
- <h4>الرواتب</h4>${T(['الإجراء','الحالة'],M.pay.map(p=>[p.title,p.done>=p.steps.length?'مكتمل':'الخطوة '+(p.done+1)+' من '+p.steps.length+(p.task.curStep?' · '+p.task.curStep.t:'')]))}`}
+ <h4>الرواتب</h4>${T(['الإجراء','الحالة'],M.pay.map(p=>[p.title,p.done>=p.steps.length?'مكتمل':(p.done>0?'الإجراء قيد التنفيذ':'لم يتم أي إجراء')]))}`}
 function mrText10(M,notes){const L=[`السلام عليكم ورحمة الله،`,`نرفع لكم التقرير الشهري للموارد البشرية عن ${M.label}:`,'',`• إجراءات ومهام منجزة: ${M.pd.length+M.td}`,`• وثائق تجدّدت: ${M.ren.length}`,`• منتهي حالياً ويحتاج متابعة: ${M.exp.length}`,`• ينتهي في ${M.nlabel}: ${M.nxt.length}`,`• بيانات ناقصة: ${M.miss}`];if(M.nxt.length){L.push('',`أبرز ما ينتهي في ${M.nlabel}:`);M.nxt.slice(0,8).forEach(r=>L.push(`- ${expLbl(r.k)} · ${r.owner} (${r.date})`))}if(notes)L.push('','ملاحظات:',notes);L.push('','وتقبلوا تحياتنا،','قسم الموارد البشرية');return L.join('\n')}
 PAGES.mreport=()=>{if(S.me==='k')return noAccess();const k=ui.mrk||'m';const M=mrData10(k);ui._mr=M;
  return `<div class="ph"><div><h1>التقرير الشهري</h1><p>تقرير جاهز لإدارة فوريستا · ${M.label}</p></div><div class="acts">${btn('نسخ كنص','copy','','mr10copy')}${btn('تحميل PDF / طباعة','print','pri','mr10print')}</div></div>
@@ -8994,6 +9014,67 @@ const HV136=new WeakSet();
 function hv136(sh){if(!sh||HV136.has(sh))return;let L;try{L=sh.cssRules}catch(e){return}HV136.add(sh);const walk=(par,rules)=>{for(let i=rules.length-1;i>=0;i--){const r=rules[i];if(r.cssRules&&r.type!==1){walk(r,r.cssRules);continue}if(r.type===1&&/:hover/.test(r.selectorText||'')){const t=r.cssText;try{par.deleteRule(i);par.insertRule('@media (hover:hover) and (pointer:fine){'+t+'}',i)}catch(e){}}}};walk(sh,L)}
 function hvAll136(){for(const sh of document.styleSheets)hv136(sh)}
 try{if(matchMedia('(hover:none),(pointer:coarse)').matches){hvAll136();new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeName==='STYLE'||n.nodeName==='LINK'||(n.querySelector&&n.querySelector('style')))setTimeout(hvAll136,0)}).observe(document.documentElement,{childList:true,subtree:true})}}catch(e){}
+
+/* ===================== v137 · بطاقة الراتب ونهاية الخدمة · السعودة وتكلفة الموظفين · التقرير الشهري ===================== */
+const GR137={sa:0.1175,nsa:0.02,cap:45000};
+function n137(v){const x=parseFloat(String(v==null?'':v).replace(/[,\s]/g,''));return isNaN(x)?0:x}
+function sar137(v){return Math.round(v).toLocaleString('en-US')+' ريال'}
+function yrs137(n){return n===1?'سنة':n===2?'سنتان':n<=10?n+' سنوات':n+' سنة'}
+function mos137(n){return n===1?'شهر':n===2?'شهران':n<=10?n+' أشهر':n+' شهراً'}
+function svc137(join){if(!join)return null;const a=new Date(String(join).slice(0,10)+'T12:00:00');const b=new Date(TODAY);if(isNaN(a)||a>b)return{y:0,m:0,yrs:0,txt:'أقل من شهر'};let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;m=Math.max(0,m);const y=Math.floor(m/12),mm=m%12;const yrs=(b-a)/(365.25*864e5);const txt=y&&mm?yrs137(y)+' و'+mos137(mm):y?yrs137(y):mm?mos137(mm):'أقل من شهر';return{y,m:mm,yrs,txt}}
+function pay137(e){const r=(RAW.Employees||[]).find(x=>x.id==e.id)||{};const b=n137(r.BasicSalary),h=n137(r.Housing),t=n137(r.Transport),o=n137(r.OtherAllow);const tot=b+h+t+o;const sub=Math.min(b+h,GR137.cap);const gosi=sub*(e.saudi?GR137.sa:GR137.nsa);const s=svc137(r.JoinDate);const yrs=s?s.yrs:0;const full=yrs<=5?tot*0.5*yrs:tot*(2.5+(yrs-5));const res=yrs<2?0:yrs<5?full/3:yrs<10?full*2/3:full;return{b,h,t,o,tot,gosi,cost:tot+gosi,svc:s,full,res,join:r.JoinDate?iso2(r.JoinDate):'',has:tot>0,g:r.Gender||''}}
+
+/* ---------- 1) ملف الموظف: بطاقة الراتب ونهاية الخدمة + إخفاء «لا ينطبق» للسعوديين ---------- */
+function emp137(){if(view.route!=='emp'||!['r','s'].includes(S.me))return;const M=document.getElementById('main');if(!M||M.querySelector('#sl137'))return;const id=view.params&&view.params.id;const e=S.employees.find(x=>x.id==id);if(!e)return;
+ const cards=[...M.querySelectorAll('section.card')];
+ if(e.saudi){const dc=cards.find(c=>{const h=c.querySelector('h3');return h&&h.textContent.trim()==='الوثائق'});if(dc)dc.querySelectorAll('.li').forEach(li=>{const b=li.querySelector('b');if(b&&/^(الإقامة|رخصة العمل)$/.test(b.textContent.trim()))li.remove()})}
+ const bc=cards.find(c=>{const h=c.querySelector('h3');return h&&h.textContent.trim()==='البيانات الأساسية'});if(!bc)return;const P=pay137(e);
+ const it=(l,v,c='')=>`<div class="${c}"><small>${l}</small><b>${v}</b></div>`;
+ const body=!P.has?`<div class="empty" style="padding:18px">الراتب غير مسجّل لهذا الموظف</div>`:
+ `<div class="sl137g">${it('الأساسي',sar137(P.b))}${it('السكن',P.h?sar137(P.h):'—')}${it('النقل',P.t?sar137(P.t):'—')}${P.o?it('بدلات أخرى',sar137(P.o)):''}${it('الإجمالي الشهري',sar137(P.tot),'tot')}</div>
+ <div class="sl137s"><span>${ic('clock',15)}مدة الخدمة: <b>${P.svc?P.svc.txt:'—'}</b>${P.join?` · منذ ${P.join}م`:''}</span></div>
+ <div class="sl137e"><div><small>نهاية الخدمة إذا انتهى العقد أو أنهته الشركة</small><b>${sar137(P.full)}</b></div><div><small>نهاية الخدمة إذا استقال</small><b>${P.res>0?sar137(P.res):'لا يستحق'}</b>${P.res>0?'':'<i>أقل من سنتين خدمة</i>'}</div></div>
+ <div class="sl137c"><span>تكلفته الشهرية على الشركة</span><b>${sar137(P.cost)}</b><small>الإجمالي + حصة الشركة في التأمينات ${sar137(P.gosi)} (${e.saudi?'11.75%':'2%'})</small></div>
+ <div class="sl137n">تقديري حسب نظام العمل (المادتان 84 و85) على آخر أجر شامل البدلات · التأمينات على الأساسي + السكن</div>`;
+ bc.insertAdjacentHTML('afterend',`<section class="card" id="sl137" style="display:flex;flex-direction:column;overflow:hidden"><div class="ch"><h3>الراتب ونهاية الخدمة</h3></div>${body}</section>`)}
+
+/* ---------- 2) صفحة «السعودة وتكلفة الموظفين» ---------- */
+function wf137(){const E=visEmp().filter(e=>typeof isHR44!=='function'||isHR44(e.co||'فوريستا'));const L=E.map(e=>({e,P:pay137(e)}));const n=L.length,sa=L.filter(x=>x.e.saudi).length;
+ const sum=k=>L.reduce((s,x)=>s+x.P[k],0);return{L,n,sa,ns:n-sa,pct:n?sa/n*100:0,pay:sum('tot'),gosi:sum('gosi'),cost:sum('cost'),eos:sum('full'),miss:L.filter(x=>!x.P.has).length}}
+PAGES.workforce=()=>{if(!['r','s'].includes(S.me))return noAccess();const W=wf137();const pc=W.pct.toFixed(1).replace(/\.0$/,'');
+ const byN={};W.L.forEach(x=>{const k=x.e.saudi?'سعودي':(x.e.nat||'غير محدد');(byN[k]=byN[k]||{n:0,pay:0}).n++;byN[k].pay+=x.P.tot});const NR=Object.entries(byN).sort((a,b)=>(b[0]==='سعودي')-(a[0]==='سعودي')||b[1].n-a[1].n);
+ const saM=W.L.filter(x=>x.e.saudi&&x.P.g==='ذكر').length,saF=W.L.filter(x=>x.e.saudi&&x.P.g==='أنثى').length;
+ const rows=W.L.slice().sort((a,b)=>b.P.cost-a.P.cost);
+ return `<div class="ph"><div><h1>السعودة وتكلفة الموظفين</h1><p>نسبة السعودة وتكلفة الرواتب والتأمينات ومكافآت نهاية الخدمة · ${esc(CUR44())} · ${fmt(TODAY)}م</p></div></div>
+ <section class="card wf137"><div class="g106k">
+  <div><small>الموظفون على رأس العمل</small><b>${W.n}</b></div>
+  <div><small>نسبة السعودة</small><b style="color:var(--br)">${pc}%</b></div>
+  <div><small>السعوديون</small><b>${W.sa}</b></div>
+  <div><small>غير السعوديين</small><b>${W.ns}</b></div>
+  <div><small>الرواتب الشهرية</small><b class="m">${sar137(W.pay)}</b></div>
+  <div><small>التكلفة الشهرية مع التأمينات</small><b class="m">${sar137(W.cost)}</b></div>
+  <div><small>نهاية الخدمة المتراكمة حتى اليوم</small><b class="m">${sar137(W.eos)}</b></div>
+ </div>
+ <div class="wf137b"><div class="bar"><i style="width:${W.pct}%"></i></div><div class="lg"><span><i class="s"></i>سعوديون ${W.sa} (${pc}%)${W.sa?` · ذكور ${saM} · إناث ${saF}`:''}</span><span><i></i>غير سعوديين ${W.ns}</span></div></div>
+ <div class="wf137r"><div class="tbl"><table><thead><tr><th>الجنسية</th><th>العدد</th><th>النسبة</th><th>الرواتب الشهرية</th></tr></thead><tbody>${NR.map(([k,v])=>`<tr><td><b style="font-weight:600">${esc(k)}</b></td><td>${v.n}</td><td>${(v.n/W.n*100).toFixed(1).replace(/\.0$/,'')}%</td><td>${sar137(v.pay)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="m106n">النطاق في نطاقات يُحسب في منصة قوى حسب نشاط المنشأة وحجمها، وهذه النسبة للمتابعة الداخلية · التأمينات تقديرية: 11.75% للسعودي و2% لغير السعودي على الأساسي + السكن (حتى 45,000)، وقد تزيد قليلاً للسعوديين المشمولين بنظام التأمينات الجديد · نهاية الخدمة حسب المادة 84 على الأجر الشامل${W.miss?` · ${W.miss} بدون راتب مسجّل`:''}</div></section>
+ <section class="card" style="overflow:hidden"><div class="ch"><h3>تكلفة كل موظف</h3><span class="s">الأعلى تكلفة أولاً</span></div><div class="tbl"><table><thead><tr><th>الموظف</th><th>الإجمالي الشهري</th><th>التأمينات (الشركة)</th><th>التكلفة الشهرية</th><th>مدة الخدمة</th><th>نهاية الخدمة المتراكمة</th></tr></thead><tbody>
+ ${rows.map(({e,P})=>`<tr><td><button class="lnk" data-go="emp-${e.id}" style="background:none;border:0;padding:0;text-align:right"><b style="font-weight:600">${esc(e.name)}</b></button><span class="sub">${esc(e.job||'')} · ${esc(e.saudi?'سعودي':e.nat||'')}</span></td><td>${P.has?sar137(P.tot):'—'}</td><td>${P.has?sar137(P.gosi):'—'}</td><td><b style="font-weight:600">${P.has?sar137(P.cost):'—'}</b></td><td>${P.svc?P.svc.txt:'—'}</td><td>${P.has?sar137(P.full):'—'}</td></tr>`).join('')}
+ <tr class="wf137t"><td><b>الإجمالي (${W.n})</b></td><td><b>${sar137(W.pay)}</b></td><td><b>${sar137(W.gosi)}</b></td><td><b>${sar137(W.cost)}</b></td><td></td><td><b>${sar137(W.eos)}</b></td></tr></tbody></table></div></section>`};
+try{Object.assign(CR,{workforce:['فوريستا','السعودة والتكلفة']});Object.assign(PAGEI,{workforce:'users'});Object.assign(SECT,{workforce:'t'})}catch(e){}
+try{['r','s'].forEach(u=>{const N=NAV[u];if(!N||N.some(n=>Array.isArray(n)&&n[2]==='workforce'))return;let i=N.findIndex(n=>Array.isArray(n)&&n[2]==='gosi');if(i<0)i=N.findIndex(n=>Array.isArray(n)&&n[2]==='codocs');N.splice(i>=0?i+1:N.length,0,['users','السعودة والتكلفة','workforce',()=>0])})}catch(e){}
+function ins137(A){if(A&&!A.includes('workforce')){let i=A.indexOf('gosi');if(i<0)i=A.indexOf('codocs');A.splice(i>=0?i+1:A.length,0,'workforce')}}
+try{ins137(RT64.hr)}catch(e){}try{const g=GRP35.find(x=>x[0]==='فوريستا');if(g)ins137(g[1])}catch(e){}
+setTimeout(()=>{try{ins137(FOR64)}catch(e){}},0);
+
+/* ---------- 3) التقرير الشهري: قسم «الموظفون والرواتب» ---------- */
+function mrW137(M){const W=wf137();const inM=s=>{if(!s)return false;const d=new Date(String(s).slice(0,10)+'T12:00:00');return d>=M.a&&d<=M.b};const nj=W.L.filter(x=>inM(((RAW.Employees||[]).find(r=>r.id==x.e.id)||{}).JoinDate));return{...W,nj}}
+{const o=mrHtml10;mrHtml10=function(M,notes){let h=o(M,notes);try{const W=mrW137(M);const pc=W.pct.toFixed(1).replace(/\.0$/,'');
+ const sec=`<h4>الموظفون والرواتب</h4><div class="mr10k"><div><b>${W.n}</b><span>موظف على رأس العمل</span></div><div><b>${pc}%</b><span>نسبة السعودة (${W.sa} سعودي)</span></div><div><b>${Math.round(W.pay).toLocaleString('en-US')}</b><span>الرواتب الشهرية (ريال)</span></div><div><b>${Math.round(W.cost).toLocaleString('en-US')}</b><span>التكلفة مع التأمينات (ريال)</span></div><div><b>${W.nj.length}</b><span>انضموا خلال الشهر</span></div></div>${W.nj.length?`<p class="mr10p">انضموا: ${W.nj.map(x=>esc(x.e.name)).join('، ')}</p>`:''}`;
+ const k='<h4>الوثائق التي جُدّدت';const i=h.indexOf(k);h=i>=0?h.slice(0,i)+sec+'  '+h.slice(i):h+sec}catch(e){console.warn('mr137',e)}return h}}
+{const o=mrText10;mrText10=function(M,notes){let t=o(M,notes);try{const W=mrW137(M);const pc=W.pct.toFixed(1).replace(/\.0$/,'');const add=[`• الموظفون على رأس العمل: ${W.n} · نسبة السعودة ${pc}%`,`• الرواتب الشهرية: ${sar137(W.pay)} · التكلفة مع التأمينات: ${sar137(W.cost)}`];if(W.nj.length)add.push(`• انضموا خلال الشهر: ${W.nj.map(x=>x.e.name).join('، ')}`);const L=t.split('\n');const j=L.findIndex(x=>x.startsWith('• بيانات ناقصة'));L.splice(j>=0?j+1:3,0,...add);t=L.join('\n')}catch(e){}return t}}
+
+{const o=render;render=function(){o.apply(this,arguments);try{emp137()}catch(e){console.warn('emp137',e)}}}
 
 boot();
 
